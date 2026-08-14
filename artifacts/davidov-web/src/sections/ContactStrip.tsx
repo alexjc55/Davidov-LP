@@ -11,11 +11,11 @@ const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp
 const MAX_SIZE = 10 * 1024 * 1024;
 
 const inputClass =
-  'w-full bg-white border border-black/15 px-4 py-3 text-[#0A0A0A] text-[15px] placeholder:text-black/30 focus:border-[#B8890A] focus:outline-none transition-colors';
+  'w-full bg-white border-2 border-[#0A0A0A] px-4 py-3 text-[#0A0A0A] text-[15px] placeholder:text-black/30 focus:border-[#B8890A] focus:outline-none transition-colors';
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: string }) {
   return (
-    <label htmlFor={htmlFor} className="block font-mono text-[11px] tracking-[0.15em] text-black/50 mb-2">
+    <label htmlFor={htmlFor} className="block text-[14px] font-black tracking-wide text-[#0A0A0A] mb-2">
       {children}
     </label>
   );
@@ -238,11 +238,11 @@ export function ContactStrip() {
                             const f = e.dataTransfer.files?.[0];
                             if (f) acceptFile(f);
                           }}
-                          className={`w-full border border-dashed px-4 py-5 text-center transition-colors ${
-                            dragOver ? 'border-[#B8890A] bg-[#B8890A]/5' : 'border-black/25 hover:border-black/45'
+                          className={`w-full border-2 border-dashed px-4 py-5 text-center transition-colors ${
+                            dragOver ? 'border-[#B8890A] bg-[#B8890A]/5' : 'border-[#0A0A0A]/60 hover:border-[#0A0A0A]'
                           }`}
                         >
-                          <span className="block text-black/70 text-[14px] font-bold">צרפו שרטוט או חומר נוסף</span>
+                          <span className="block text-[#0A0A0A] text-[15px] font-black">צרפו שרטוט או חומר נוסף</span>
                           <span className="block font-mono text-[11px] tracking-[0.2em] text-black/40 mt-1.5">PDF / JPG / PNG / WEBP — עד 10MB</span>
                         </button>
                       )}
