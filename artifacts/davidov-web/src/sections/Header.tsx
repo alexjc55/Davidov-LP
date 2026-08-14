@@ -49,7 +49,7 @@ export function Header() {
               <img
                 src="/logos/logo-light.png"
                 alt="DAVIDOV & Co. Ltd"
-                className="h-8 md:h-9 w-auto object-contain brightness-0 invert hover:opacity-80 transition-opacity"
+                className="h-10 md:h-12 w-auto object-contain hover:opacity-80 transition-opacity"
               />
             </Link>
           </div>
