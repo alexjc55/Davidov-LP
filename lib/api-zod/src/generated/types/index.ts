@@ -12,6 +12,8 @@ export * from './healthStatus';
 export * from './heroContent';
 export * from './lifecycleStep';
 export * from './positioningContent';
+export * from './productJourneyStage';
+export * from './productJourneyStageStage';
 export * from './project';
 export * from './siteSettings';
 export * from './statusIndicator';

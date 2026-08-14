@@ -390,7 +390,7 @@ export function Projects() {
           className="mb-10 lg:mb-12"
         >
           <div className="flex items-center gap-4 mb-4">
-            <span className="font-mono text-sm text-[#F5B400] tracking-[0.2em]">{'{ 05 }'}</span>
+            <span className="font-mono text-sm text-[#F5B400] tracking-[0.2em]">{'{ 06 }'}</span>
             <span className="w-12 h-px bg-[#F5B400]" />
             <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0A0A0A]/40">
               SELECTED WORKS

@@ -101,6 +101,22 @@ paths:
                 items:
                   $ref: "#/components/schemas/CoreDomain"
 
+  /content/product-journey:
+    get:
+      operationId: listProductJourneyStages
+      tags: [content]
+      summary: List published product journey stages
+      description: Returns the published "drawing to product" stages ordered by display order
+      responses:
+        "200":
+          description: List of product journey stages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductJourneyStage"
+
   /projects:
     get:
       operationId: listProjects
@@ -176,6 +192,31 @@ components:
         order:
           type: number
       required: [id, title, description, accentLabel, statistics, order]
+
+    ProductJourneyStage:
+      type: object
+      properties:
+        id:
+          type: number
+        projectId:
+          type: number
+          nullable: true
+        stage:
+          type: string
+          enum: [drawing, "3d", production, finished]
+        title:
+          type: string
+        description:
+          type: string
+        image:
+          type: string
+          nullable: true
+        technicalFile:
+          type: string
+          nullable: true
+        order:
+          type: number
+      required: [id, stage, title, description, order]
 
     TechnicalDrawing:
       type: object

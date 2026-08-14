@@ -97,6 +97,23 @@ export const ListCoreDomainsResponse = zod.array(ListCoreDomainsResponseItem)
 
 
 /**
+ * Returns the published "drawing to product" stages ordered by display order
+ * @summary List published product journey stages
+ */
+export const ListProductJourneyStagesResponseItem = zod.object({
+  "id": zod.number(),
+  "projectId": zod.number().nullish(),
+  "stage": zod.enum(['drawing', '3d', 'production', 'finished']),
+  "title": zod.string(),
+  "description": zod.string(),
+  "image": zod.string().nullish(),
+  "technicalFile": zod.string().nullish(),
+  "order": zod.number()
+})
+export const ListProductJourneyStagesResponse = zod.array(ListProductJourneyStagesResponseItem)
+
+
+/**
  * Returns all published projects ordered by display order
  * @summary List published portfolio projects
  */

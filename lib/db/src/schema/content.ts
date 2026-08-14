@@ -95,6 +95,31 @@ export const insertCoreDomainSchema = createInsertSchema(coreDomainsTable).omit(
 export type InsertCoreDomain = z.infer<typeof insertCoreDomainSchema>;
 export type CoreDomain = typeof coreDomainsTable.$inferSelect;
 
+// ---------- Product Journey ("מהשרטוט למוצר" — drawing → 3D → production → finished) ----------
+
+export const productJourneyStagesTable = pgTable("product_journey_stages", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id"),
+  stage: text("stage").notNull(), // drawing | 3d | production | finished
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  image: text("image"),
+  technicalFile: text("technical_file"),
+  order: integer("order").notNull().default(0),
+  published: boolean("published").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertProductJourneyStageSchema = createInsertSchema(
+  productJourneyStagesTable
+)
+  .omit({ id: true, updatedAt: true })
+  .extend({
+    stage: z.enum(["drawing", "3d", "production", "finished"]),
+  });
+export type InsertProductJourneyStage = z.infer<typeof insertProductJourneyStageSchema>;
+export type ProductJourneyStage = typeof productJourneyStagesTable.$inferSelect;
+
 // ---------- Site Settings ----------
 
 export const siteSettingsTable = pgTable("site_settings", {

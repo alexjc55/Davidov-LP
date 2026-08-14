@@ -21,6 +21,7 @@ import type {
   HeroContent,
   LifecycleStep,
   PositioningContent,
+  ProductJourneyStage,
   Project,
   SiteSettings
 } from './api.schemas';
@@ -508,6 +509,84 @@ export function useListCoreDomains<TData = Awaited<ReturnType<typeof listCoreDom
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getListCoreDomainsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListProductJourneyStagesUrl = () => {
+
+
+
+
+  return `/api/content/product-journey`
+}
+
+/**
+ * Returns the published "drawing to product" stages ordered by display order
+ * @summary List published product journey stages
+ */
+export const listProductJourneyStages = async ( options?: Parameters<typeof customFetch>[1]): Promise<ProductJourneyStage[]> => {
+
+  return customFetch<ProductJourneyStage[]>(getListProductJourneyStagesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListProductJourneyStagesQueryKey = () => {
+    return [
+    `/api/content/product-journey`
+    ] as const;
+    }
+
+
+export const getListProductJourneyStagesQueryOptions = <TData = Awaited<ReturnType<typeof listProductJourneyStages>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProductJourneyStages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListProductJourneyStagesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProductJourneyStages>>> = ({ signal }) => listProductJourneyStages({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProductJourneyStages>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListProductJourneyStagesQueryResult = NonNullable<Awaited<ReturnType<typeof listProductJourneyStages>>>
+export type ListProductJourneyStagesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List published product journey stages
+ */
+
+export function useListProductJourneyStages<TData = Awaited<ReturnType<typeof listProductJourneyStages>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProductJourneyStages>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListProductJourneyStagesQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

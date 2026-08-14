@@ -131,7 +131,7 @@ export function CoreDomains() {
           className="mb-14 lg:mb-20"
         >
           <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#F5B400] tracking-[0.2em]">
-            <span>{'{ 06 }'}</span>
+            <span>{'{ 07 }'}</span>
             <span className="w-12 h-px bg-[#F5B400]" />
             <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">
               ENGINEERING + MANUFACTURING + EXECUTION

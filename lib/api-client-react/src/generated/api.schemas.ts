@@ -22,6 +22,27 @@ export interface CoreDomain {
   order: number;
 }
 
+export type ProductJourneyStageStage = typeof ProductJourneyStageStage[keyof typeof ProductJourneyStageStage];
+
+
+export const ProductJourneyStageStage = {
+  drawing: 'drawing',
+  '3d': '3d',
+  production: 'production',
+  finished: 'finished',
+} as const;
+
+export interface ProductJourneyStage {
+  id: number;
+  projectId?: number | null;
+  stage: ProductJourneyStageStage;
+  title: string;
+  description: string;
+  image?: string | null;
+  technicalFile?: string | null;
+  order: number;
+}
+
 export type TechnicalDrawingType = typeof TechnicalDrawingType[keyof typeof TechnicalDrawingType];
 
 

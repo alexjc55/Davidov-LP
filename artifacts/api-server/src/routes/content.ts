@@ -6,6 +6,7 @@ import {
   lifecycleStepsTable,
   siteSettingsTable,
   coreDomainsTable,
+  productJourneyStagesTable,
 } from "@workspace/db";
 import { asc, eq } from "drizzle-orm";
 
@@ -100,6 +101,33 @@ router.get("/core-domains", async (req, res) => {
     );
   } catch (err) {
     req.log.error({ err }, "Failed to fetch core domains");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/product-journey
+router.get("/product-journey", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(productJourneyStagesTable)
+      .where(eq(productJourneyStagesTable.published, true))
+      .orderBy(asc(productJourneyStagesTable.order));
+
+    return res.json(
+      rows.map((row) => ({
+        id: row.id,
+        projectId: row.projectId ?? null,
+        stage: row.stage,
+        title: row.title,
+        description: row.description,
+        image: row.image ?? null,
+        technicalFile: row.technicalFile ?? null,
+        order: row.order,
+      }))
+    );
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch product journey stages");
     return res.status(500).json({ error: "Internal server error" });
   }
 });

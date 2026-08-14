@@ -1,6 +1,7 @@
 import { Header } from '../sections/Header';
 import { Hero } from '../sections/Hero';
 import { Positioning } from '../sections/Positioning';
+import { DrawingToProduct } from '../sections/DrawingToProduct';
 import { CoreDomains } from '../sections/CoreDomains';
 import { Lifecycle } from '../sections/Lifecycle';
 import { Advantages } from '../sections/Advantages';
@@ -19,6 +20,7 @@ export default function Home() {
         <CapabilitiesStrip />
         <Positioning />
         <Lifecycle />
+        <DrawingToProduct />
         <Advantages />
         <Projects />
         <CoreDomains />
