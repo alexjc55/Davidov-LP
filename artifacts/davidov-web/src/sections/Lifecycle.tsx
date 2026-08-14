@@ -1,14 +1,149 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
-import { useListLifecycleSteps } from '@workspace/api-client-react';
-import { defaultLifecycleSteps } from '../data/defaults';
+
+// Full lifecycle content — 11 steps, structured text shown on selection.
+type LifecycleStep = {
+  order: number;
+  labelHe: string;
+  labelEn: string;
+  paragraphs: string[];
+  bullets?: string[];
+  closing?: string;
+};
+
+const STEPS: LifecycleStep[] = [
+  {
+    order: 1,
+    labelHe: 'ניהול פרויקט',
+    labelEn: 'PROJECT MANAGEMENT',
+    paragraphs: [
+      'כל פרויקט מקבל מנהל פרויקט אישי המלווה את הלקוח לאורך כל הדרך.',
+      'מנהל הפרויקט מרכז את התהליך מול הלקוח, האדריכל, צוות המדידות, המחלקה ההנדסית, הייצור, הלוגיסטיקה וההתקנה.',
+    ],
+    closing: 'גורם אחראי אחד שמכיר את הפרויקט ויכול לספק תמונת מצב עדכנית בכל שלב.',
+  },
+  {
+    order: 2,
+    labelHe: 'מדידות',
+    labelEn: 'MEASUREMENTS',
+    paragraphs: [
+      'המדידות מבוצעות על ידי אנשי מקצוע העובדים עם החברה.',
+      'הנתונים שנאספים באתר משמשים כבסיס לתכנון ההנדסי ולייצור.',
+      'במקרים מורכבים ניתן לבצע בחינה טכנית של הפתרון באתר עצמו.',
+    ],
+  },
+  {
+    order: 3,
+    labelHe: 'ייעוץ הנדסי',
+    labelEn: 'ENGINEERING CONSULTING',
+    paragraphs: [
+      'לפני תחילת הייצור נבחן הפתרון מבחינה מקצועית.',
+      'הצוות הטכנולוגי מסייע בהתאמת הפתרון לדרישות הפרויקט, לתכנון האדריכלי, למיקום ההתקנה ולדרישות הבטיחות.',
+    ],
+    closing: 'לפתור בעיות טכניות בשלב התכנון ולא באתר בזמן ההתקנה.',
+  },
+  {
+    order: 4,
+    labelHe: 'תכנון קונסטרוקטיבי',
+    labelEn: 'STRUCTURAL DESIGN',
+    paragraphs: [
+      'הפרויקט מתורגם לפתרון קונסטרוקטיבי מפורט. נבחנים:',
+    ],
+    bullets: ['מידות', 'גיאומטריה', 'חיבורים', 'נקודות עיגון', 'אלמנטים קונסטרוקטיביים', 'התאמה למבנה'],
+    closing: 'העבודה מתבצעת באמצעות כלים מקצועיים לתכנון הנדסי.',
+  },
+  {
+    order: 5,
+    labelHe: 'תכנון 3D',
+    labelEn: '3D DESIGN',
+    paragraphs: [
+      'כל מוצר עובר תכנון מפורט בתלת־ממד לפני העברתו לייצור.',
+      'המודל מאפשר לבדוק מראש את המידות, הגיאומטריה, החיבורים ונקודות העיגון.',
+      'במידת הצורך החומר מוצג לאדריכל/לקוח לצורך אישור.',
+    ],
+    closing: 'לא מייצרים לפני שהפתרון ברור.',
+  },
+  {
+    order: 6,
+    labelHe: 'ייצור',
+    labelEn: 'PRODUCTION',
+    paragraphs: [
+      'לאחר אישור התכנון, ההזמנה מועברת לייצור.',
+      'DAVIDOV & CO LTD עובדת עם רשת של 4 מפעלי ייצור מתמחים. המודל מאפשר לנהל מספר פרויקטים במקביל ולשמור על זמני ייצור ואספקה.',
+      'כל מוצר מיוצר בהתאם למסמכי העבודה ולשרטוטים שאושרו.',
+    ],
+  },
+  {
+    order: 7,
+    labelHe: 'בקרת איכות',
+    labelEn: 'QUALITY CONTROL',
+    paragraphs: [
+      'לפני העברת המוצר לשלב הבא מתבצעת בקרת איכות. נבדקים בין היתר:',
+    ],
+    bullets: ['התאמה לשרטוטים', 'מידות', 'גיאומטריה', 'איכות החיבורים', 'איכות העבודה', 'איכות הציפוי'],
+    closing: 'לזהות ולפתור בעיות לפני שהמוצר מגיע לאתר.',
+  },
+  {
+    order: 8,
+    labelHe: 'לוגיסטיקה',
+    labelEn: 'LOGISTICS',
+    paragraphs: [
+      'החברה מנהלת את הלוגיסטיקה והאספקה לאתר.',
+      'מערך הלוגיסטיקה כולל משאית של החברה ושותפים קבועים עם משאיות המצוידות במנופי זרוע.',
+      'ההובלה מתוכננת בהתאם לתנאי האתר וללוח הזמנים של הפרויקט.',
+    ],
+  },
+  {
+    order: 9,
+    labelHe: 'אספקה',
+    labelEn: 'DELIVERY',
+    paragraphs: [
+      'המוצרים מגיעים לאתר בהתאם לתוכנית האספקה.',
+      'תיאום האספקה נעשה מול מנהל הפרויקט והגורמים באתר.',
+    ],
+    closing: 'להביא את המוצר הנכון, בזמן הנכון ובתנאים המתאימים להתקנה.',
+  },
+  {
+    order: 10,
+    labelHe: 'התקנה',
+    labelEn: 'INSTALLATION',
+    paragraphs: [
+      'ההתקנה מתבצעת על ידי צוותי ההתקנה המקצועיים של החברה.',
+      'DAVIDOV & CO LTD מפעילה 6 צוותי התקנה מקצועיים.',
+      'היכולת להפעיל מספר צוותים מאפשרת לבצע התקנות במספר אתרים במקביל ולנהל את משאבי ההתקנה בהתאם ללוחות הזמנים.',
+    ],
+  },
+  {
+    order: 11,
+    labelHe: 'מסירה',
+    labelEn: 'HANDOVER',
+    paragraphs: [
+      'לאחר השלמת ההתקנה מתבצעת קבלה של העבודה.',
+      'מנהל הפרויקט ונציג הלקוח בודקים את העבודה ומוודאים התאמה לדרישות ולתכנון שאושר.',
+      'לאחר השלמת הבדיקה נחתם פרוטוקול מסירת העבודה.',
+    ],
+    closing: 'זהו השלב שבו האחריות עוברת לתוצאה הסופית שהלקוח אישר.',
+  },
+];
+
+// The digital layer that runs through the whole cycle
+const DIGITAL_LAYER = [
+  { en: 'CRM', he: 'ניהול לקוח ותקשורת' },
+  { en: 'AI', he: 'סיוע בתהליכי העבודה' },
+  { en: 'ERP', he: 'ניהול ההזמנה והייצור' },
+  { en: 'ENGINEERING', he: 'תכנון' },
+  { en: 'PRODUCTION', he: 'ייצור' },
+  { en: 'LOGISTICS', he: 'לוגיסטיקה' },
+  { en: 'INSTALLATION', he: 'התקנה' },
+  { en: 'HANDOVER', he: 'מסירה' },
+];
 
 // Group the 11 steps into 3 phases so the eye gets natural "chapters"
 // instead of one monotonous list.
 const PHASES = [
-  { title: 'תכנון והנדסה', en: 'PLANNING & ENGINEERING', from: 0, to: 5, img: '/images/phase-planning.jpg' },
-  { title: 'ייצור ובקרה', en: 'PRODUCTION & QC', from: 6, to: 7, img: '/images/phase-production.jpg' },
-  { title: 'אספקה והתקנה', en: 'DELIVERY & INSTALLATION', from: 8, to: 10, img: '/images/phase-installation.jpg' },
+  { title: 'תכנון והנדסה', en: 'PLANNING & ENGINEERING', from: 0, to: 4, img: '/images/phase-planning.jpg' },
+  { title: 'ייצור ובקרה', en: 'PRODUCTION & QC', from: 5, to: 6, img: '/images/phase-production.jpg' },
+  { title: 'אספקה והתקנה', en: 'DELIVERY & INSTALLATION', from: 7, to: 10, img: '/images/phase-installation.jpg' },
 ];
 
 function phaseOf(idx: number) {
@@ -16,7 +151,7 @@ function phaseOf(idx: number) {
 }
 
 export function Lifecycle() {
-  const { data: steps = defaultLifecycleSteps } = useListLifecycleSteps();
+  const steps = STEPS;
   const [activeStep, setActiveStep] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -101,7 +236,7 @@ export function Lifecycle() {
                 const isPhaseStart = phase.from === idx;
 
                 return (
-                  <div key={step.id}>
+                  <div key={step.order}>
                     {/* Phase divider — breaks the monotony of 11 identical rows */}
                     {isPhaseStart && (
                       <div className={`flex items-center gap-4 pt-10 pb-4 lg:pr-16 ${idx === 0 ? 'pt-0' : ''}`}>
@@ -155,9 +290,28 @@ export function Lifecycle() {
                                 exit={{ height: 0, opacity: 0 }}
                                 transition={{ duration: 0.35, ease: 'easeOut' }}
                               >
-                                <p className="text-[#0A0A0A]/70 leading-relaxed font-medium pt-3 pb-1">
-                                  {step.description}
-                                </p>
+                                <div className="pt-3 pb-1 space-y-2.5">
+                                  {step.paragraphs.map((p, i) => (
+                                    <p key={i} className="text-[#0A0A0A]/70 text-[15px] leading-relaxed font-medium">
+                                      {p}
+                                    </p>
+                                  ))}
+                                  {step.bullets && (
+                                    <ul className="space-y-1.5">
+                                      {step.bullets.map((b, i) => (
+                                        <li key={i} className="flex items-start gap-2.5 text-[#0A0A0A]/70 text-[14px] font-medium leading-relaxed">
+                                          <span className="mt-[8px] w-[5px] h-[5px] rotate-45 bg-[#F5B400] flex-none" aria-hidden="true" />
+                                          <span>{b}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                  {step.closing && (
+                                    <p className="text-[#0A0A0A] text-[15px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-3">
+                                      {step.closing}
+                                    </p>
+                                  )}
+                                </div>
                               </motion.div>
                             )}
                           </AnimatePresence>
@@ -217,8 +371,8 @@ export function Lifecycle() {
                     {String(steps[activeStep]?.order ?? 1).padStart(2, '0')}
                   </div>
 
-                  <div>
-                    <div className="flex items-center gap-3 mb-8">
+                  <div className="flex-1 min-h-0 flex flex-col">
+                    <div className="flex items-center gap-3 mb-8 flex-none">
                       <span className="font-mono text-[11px] text-[#F5B400] tracking-[0.25em] uppercase font-bold">
                         {activePhase.en}
                       </span>
@@ -228,13 +382,32 @@ export function Lifecycle() {
                       </span>
                     </div>
 
-                    <h3 className="text-[40px] xl:text-[48px] font-black text-[#0A0A0A] mb-6 leading-[1.1]">
+                    <h3 className="flex-none text-[32px] xl:text-[38px] font-black text-[#0A0A0A] mb-5 leading-[1.1]">
                       {steps[activeStep]?.labelHe}
                     </h3>
 
-                    <p className="text-[20px] xl:text-[22px] text-[#0A0A0A]/65 leading-relaxed font-medium max-w-md">
-                      {steps[activeStep]?.description}
-                    </p>
+                    <div className="max-w-xl space-y-3 flex-1 min-h-0 overflow-y-auto pl-2">
+                      {steps[activeStep]?.paragraphs.map((p, i) => (
+                        <p key={i} className="text-[15px] xl:text-[16px] text-[#0A0A0A]/65 leading-relaxed font-medium">
+                          {p}
+                        </p>
+                      ))}
+                      {steps[activeStep]?.bullets && (
+                        <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                          {steps[activeStep].bullets!.map((b, i) => (
+                            <li key={i} className="flex items-start gap-2.5 text-[#0A0A0A]/65 text-[14px] xl:text-[15px] font-medium leading-relaxed">
+                              <span className="mt-[8px] w-[5px] h-[5px] rotate-45 bg-[#F5B400] flex-none" aria-hidden="true" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {steps[activeStep]?.closing && (
+                        <p className="text-[#0A0A0A] text-[15px] xl:text-[16px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-3">
+                          {steps[activeStep].closing}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-between mt-auto pt-8 border-t border-[#0A0A0A]/10 relative z-10">
@@ -251,6 +424,52 @@ export function Lifecycle() {
           </div>
 
         </div>
+
+        {/* Digital layer — the system that connects all stages behind the scenes */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="mt-20 lg:mt-28 border border-[#0A0A0A]/10 bg-white"
+        >
+          <div className="px-6 md:px-10 pt-8 pb-2 flex items-center gap-4">
+            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold">
+              DIGITAL LAYER
+            </span>
+            <span className="text-[15px] font-black text-[#0A0A0A]">
+              מערכת דיגיטלית אחת מחברת את כל השלבים
+            </span>
+            <span className="flex-1 h-px bg-[#0A0A0A]/10" />
+          </div>
+          <div className="px-6 md:px-10 pb-8 pt-4 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8">
+            {DIGITAL_LAYER.map((item, i) => (
+              <div key={item.en} className="relative py-3 pl-3">
+                {/* connector line between items on desktop */}
+                {i < DIGITAL_LAYER.length - 1 && (
+                  <span className="hidden xl:block absolute top-1/2 left-0 w-3 h-px bg-[#F5B400]/50" aria-hidden="true" />
+                )}
+                <div className="font-mono text-[12px] tracking-[0.15em] text-[#0A0A0A] font-bold">
+                  {item.en}
+                </div>
+                <div className="text-[13px] text-[#0A0A0A]/55 font-medium mt-1">
+                  {item.he}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Closing message */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-14 text-center text-[24px] md:text-[32px] font-black text-[#0A0A0A] leading-tight"
+        >
+          כל שלבי הפרויקט. <span className="text-[#F5B400]">מערכת אחת.</span> אחריות אחת.
+        </motion.p>
       </div>
     </section>
   );
