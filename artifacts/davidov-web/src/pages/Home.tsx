@@ -18,10 +18,10 @@ export default function Home() {
         <Hero />
         <CapabilitiesStrip />
         <Positioning />
-        <CoreDomains />
         <Lifecycle />
         <Advantages />
         <Projects />
+        <CoreDomains />
         <ContactStrip />
       </main>
     </div>

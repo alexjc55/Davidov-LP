@@ -187,7 +187,7 @@ export function Lifecycle() {
               transition={{ duration: 0.6 }}
               className="font-mono text-sm tracking-[0.3em] text-[#0A0A0A]/50 mb-6 flex items-center gap-4 uppercase"
             >
-              <span>{'{ 04 }'}</span>
+              <span>{'{ 03 }'}</span>
               <span className="w-12 h-px bg-[#0A0A0A]/20" />
               <span className="text-[#0A0A0A]/60">LIFECYCLE</span>
             </motion.div>

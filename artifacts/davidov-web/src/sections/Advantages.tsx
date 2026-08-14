@@ -285,7 +285,7 @@ export function Advantages() {
               transition={{ duration: 0.6 }}
               className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase"
             >
-              <span>{'{ 05 }'}</span>
+              <span>{'{ 04 }'}</span>
               <span className="w-12 h-px bg-[#F5B400]/50" />
               <span className="text-white/70">WHY DAVIDOV</span>
             </motion.div>
