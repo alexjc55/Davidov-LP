@@ -129,6 +129,18 @@ export const ListCapabilityStatsResponse = zod.array(ListCapabilityStatsResponse
 
 
 /**
+ * Returns the published project type options for the contact form
+ * @summary List published lead project types
+ */
+export const ListLeadProjectTypesResponseItem = zod.object({
+  "id": zod.number(),
+  "label": zod.string(),
+  "order": zod.number()
+})
+export const ListLeadProjectTypesResponse = zod.array(ListLeadProjectTypesResponseItem)
+
+
+/**
  * Returns all published projects ordered by display order
  * @summary List published portfolio projects
  */

@@ -20,6 +20,7 @@ import type {
   CoreDomain,
   HealthStatus,
   HeroContent,
+  LeadProjectType,
   LifecycleStep,
   PositioningContent,
   ProductJourneyStage,
@@ -666,6 +667,84 @@ export function useListCapabilityStats<TData = Awaited<ReturnType<typeof listCap
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getListCapabilityStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListLeadProjectTypesUrl = () => {
+
+
+
+
+  return `/api/content/lead-project-types`
+}
+
+/**
+ * Returns the published project type options for the contact form
+ * @summary List published lead project types
+ */
+export const listLeadProjectTypes = async ( options?: Parameters<typeof customFetch>[1]): Promise<LeadProjectType[]> => {
+
+  return customFetch<LeadProjectType[]>(getListLeadProjectTypesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeadProjectTypesQueryKey = () => {
+    return [
+    `/api/content/lead-project-types`
+    ] as const;
+    }
+
+
+export const getListLeadProjectTypesQueryOptions = <TData = Awaited<ReturnType<typeof listLeadProjectTypes>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLeadProjectTypes>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeadProjectTypesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeadProjectTypes>>> = ({ signal }) => listLeadProjectTypes({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeadProjectTypes>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListLeadProjectTypesQueryResult = NonNullable<Awaited<ReturnType<typeof listLeadProjectTypes>>>
+export type ListLeadProjectTypesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List published lead project types
+ */
+
+export function useListLeadProjectTypes<TData = Awaited<ReturnType<typeof listLeadProjectTypes>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLeadProjectTypes>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListLeadProjectTypesQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

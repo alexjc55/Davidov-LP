@@ -140,6 +140,44 @@ export const insertCapabilityStatSchema = createInsertSchema(capabilityStatsTabl
 export type InsertCapabilityStat = z.infer<typeof insertCapabilityStatSchema>;
 export type CapabilityStat = typeof capabilityStatsTable.$inferSelect;
 
+// ---------- Leads ("בואו נדבר על הפרויקט" — project inquiries) ----------
+
+export const leadProjectTypesTable = pgTable("lead_project_types", {
+  id: serial("id").primaryKey(),
+  label: text("label").notNull(),
+  order: integer("order").notNull().default(0),
+  published: boolean("published").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertLeadProjectTypeSchema = createInsertSchema(leadProjectTypesTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertLeadProjectType = z.infer<typeof insertLeadProjectTypeSchema>;
+export type LeadProjectType = typeof leadProjectTypesTable.$inferSelect;
+
+export const leadsTable = pgTable("leads", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  company: text("company"),
+  phone: text("phone").notNull(),
+  email: text("email").notNull(),
+  projectType: text("project_type").notNull(),
+  message: text("message"),
+  attachment: text("attachment"),
+  status: text("status").notNull().default("new"), // new | contacted | inProgress | closed
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertLeadSchema = createInsertSchema(leadsTable)
+  .omit({ id: true, createdAt: true })
+  .extend({
+    status: z.enum(["new", "contacted", "inProgress", "closed"]).default("new"),
+  });
+export type InsertLead = z.infer<typeof insertLeadSchema>;
+export type Lead = typeof leadsTable.$inferSelect;
+
 // ---------- Site Settings ----------
 
 export const siteSettingsTable = pgTable("site_settings", {

@@ -8,6 +8,7 @@ import {
   coreDomainsTable,
   productJourneyStagesTable,
   capabilityStatsTable,
+  leadProjectTypesTable,
 } from "@workspace/db";
 import { asc, eq } from "drizzle-orm";
 
@@ -154,6 +155,22 @@ router.get("/capability-stats", async (req, res) => {
     );
   } catch (err) {
     req.log.error({ err }, "Failed to fetch capability stats");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/lead-project-types
+router.get("/lead-project-types", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(leadProjectTypesTable)
+      .where(eq(leadProjectTypesTable.published, true))
+      .orderBy(asc(leadProjectTypesTable.order));
+
+    return res.json(rows.map((r) => ({ id: r.id, label: r.label, order: r.order })));
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch lead project types");
     return res.status(500).json({ error: "Internal server error" });
   }
 });

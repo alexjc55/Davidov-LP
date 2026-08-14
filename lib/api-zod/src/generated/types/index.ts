@@ -11,6 +11,7 @@ export * from './coreDomain';
 export * from './coreDomainStatistic';
 export * from './healthStatus';
 export * from './heroContent';
+export * from './leadProjectType';
 export * from './lifecycleStep';
 export * from './positioningContent';
 export * from './productJourneyStage';

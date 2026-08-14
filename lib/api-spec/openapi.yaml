@@ -133,6 +133,22 @@ paths:
                 items:
                   $ref: "#/components/schemas/CapabilityStat"
 
+  /content/lead-project-types:
+    get:
+      operationId: listLeadProjectTypes
+      tags: [content]
+      summary: List published lead project types
+      description: Returns the published project type options for the contact form
+      responses:
+        "200":
+          description: List of project types
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeadProjectType"
+
   /projects:
     get:
       operationId: listProjects
@@ -208,6 +224,17 @@ components:
         order:
           type: number
       required: [id, title, description, accentLabel, statistics, order]
+
+    LeadProjectType:
+      type: object
+      properties:
+        id:
+          type: number
+        label:
+          type: string
+        order:
+          type: number
+      required: [id, label, order]
 
     CapabilityStat:
       type: object

@@ -22,6 +22,12 @@ export interface CoreDomain {
   order: number;
 }
 
+export interface LeadProjectType {
+  id: number;
+  label: string;
+  order: number;
+}
+
 export interface CapabilityStat {
   id: number;
   number: string;
