@@ -120,6 +120,26 @@ export const insertProductJourneyStageSchema = createInsertSchema(
 export type InsertProductJourneyStage = z.infer<typeof insertProductJourneyStageSchema>;
 export type ProductJourneyStage = typeof productJourneyStagesTable.$inferSelect;
 
+// ---------- Capability Stats ("המספרים שמאחורי היכולת") ----------
+
+export const capabilityStatsTable = pgTable("capability_stats", {
+  id: serial("id").primaryKey(),
+  number: text("number").notNull(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  shortLabel: text("short_label"),
+  order: integer("order").notNull().default(0),
+  published: boolean("published").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertCapabilityStatSchema = createInsertSchema(capabilityStatsTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertCapabilityStat = z.infer<typeof insertCapabilityStatSchema>;
+export type CapabilityStat = typeof capabilityStatsTable.$inferSelect;
+
 // ---------- Site Settings ----------
 
 export const siteSettingsTable = pgTable("site_settings", {

@@ -7,6 +7,7 @@ import {
   siteSettingsTable,
   coreDomainsTable,
   productJourneyStagesTable,
+  capabilityStatsTable,
 } from "@workspace/db";
 import { asc, eq } from "drizzle-orm";
 
@@ -128,6 +129,31 @@ router.get("/product-journey", async (req, res) => {
     );
   } catch (err) {
     req.log.error({ err }, "Failed to fetch product journey stages");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/capability-stats
+router.get("/capability-stats", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(capabilityStatsTable)
+      .where(eq(capabilityStatsTable.published, true))
+      .orderBy(asc(capabilityStatsTable.order));
+
+    return res.json(
+      rows.map((row) => ({
+        id: row.id,
+        number: row.number,
+        title: row.title,
+        description: row.description,
+        shortLabel: row.shortLabel ?? null,
+        order: row.order,
+      }))
+    );
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch capability stats");
     return res.status(500).json({ error: "Internal server error" });
   }
 });

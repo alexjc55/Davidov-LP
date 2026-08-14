@@ -22,6 +22,15 @@ export interface CoreDomain {
   order: number;
 }
 
+export interface CapabilityStat {
+  id: number;
+  number: string;
+  title: string;
+  description: string;
+  shortLabel?: string | null;
+  order: number;
+}
+
 export type ProductJourneyStageStage = typeof ProductJourneyStageStage[keyof typeof ProductJourneyStageStage];
 
 

@@ -117,6 +117,22 @@ paths:
                 items:
                   $ref: "#/components/schemas/ProductJourneyStage"
 
+  /content/capability-stats:
+    get:
+      operationId: listCapabilityStats
+      tags: [content]
+      summary: List published capability stats
+      description: Returns the published capability statistics ordered by display order
+      responses:
+        "200":
+          description: List of capability stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CapabilityStat"
+
   /projects:
     get:
       operationId: listProjects
@@ -192,6 +208,24 @@ components:
         order:
           type: number
       required: [id, title, description, accentLabel, statistics, order]
+
+    CapabilityStat:
+      type: object
+      properties:
+        id:
+          type: number
+        number:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        shortLabel:
+          type: string
+          nullable: true
+        order:
+          type: number
+      required: [id, number, title, description, order]
 
     ProductJourneyStage:
       type: object

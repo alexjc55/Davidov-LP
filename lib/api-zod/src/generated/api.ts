@@ -114,6 +114,21 @@ export const ListProductJourneyStagesResponse = zod.array(ListProductJourneyStag
 
 
 /**
+ * Returns the published capability statistics ordered by display order
+ * @summary List published capability stats
+ */
+export const ListCapabilityStatsResponseItem = zod.object({
+  "id": zod.number(),
+  "number": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "shortLabel": zod.string().nullish(),
+  "order": zod.number()
+})
+export const ListCapabilityStatsResponse = zod.array(ListCapabilityStatsResponseItem)
+
+
+/**
  * Returns all published projects ordered by display order
  * @summary List published portfolio projects
  */

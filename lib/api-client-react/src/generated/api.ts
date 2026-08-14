@@ -16,6 +16,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  CapabilityStat,
   CoreDomain,
   HealthStatus,
   HeroContent,
@@ -587,6 +588,84 @@ export function useListProductJourneyStages<TData = Awaited<ReturnType<typeof li
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getListProductJourneyStagesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListCapabilityStatsUrl = () => {
+
+
+
+
+  return `/api/content/capability-stats`
+}
+
+/**
+ * Returns the published capability statistics ordered by display order
+ * @summary List published capability stats
+ */
+export const listCapabilityStats = async ( options?: Parameters<typeof customFetch>[1]): Promise<CapabilityStat[]> => {
+
+  return customFetch<CapabilityStat[]>(getListCapabilityStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCapabilityStatsQueryKey = () => {
+    return [
+    `/api/content/capability-stats`
+    ] as const;
+    }
+
+
+export const getListCapabilityStatsQueryOptions = <TData = Awaited<ReturnType<typeof listCapabilityStats>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCapabilityStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCapabilityStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCapabilityStats>>> = ({ signal }) => listCapabilityStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCapabilityStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCapabilityStatsQueryResult = NonNullable<Awaited<ReturnType<typeof listCapabilityStats>>>
+export type ListCapabilityStatsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List published capability stats
+ */
+
+export function useListCapabilityStats<TData = Awaited<ReturnType<typeof listCapabilityStats>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCapabilityStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCapabilityStatsQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
