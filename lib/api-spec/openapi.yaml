@@ -85,8 +85,124 @@ paths:
               schema:
                 $ref: "#/components/schemas/SiteSettings"
 
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List published portfolio projects
+      description: Returns all published projects ordered by display order
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/{slug}:
+    get:
+      operationId: getProjectBySlug
+      tags: [projects]
+      summary: Get a single published project by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Project detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Project not found
+
 components:
   schemas:
+    TechnicalDrawing:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [image, pdf]
+        url:
+          type: string
+      required: [title, type, url]
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          type: string
+        location:
+          type: string
+          nullable: true
+        shortDescription:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        coverImage:
+          type: string
+          nullable: true
+        gallery:
+          type: array
+          items:
+            type: string
+        technicalDrawings:
+          type: array
+          items:
+            $ref: "#/components/schemas/TechnicalDrawing"
+        year:
+          type: number
+          nullable: true
+        projectType:
+          type: string
+          nullable: true
+        services:
+          type: array
+          items:
+            type: string
+        planning:
+          type: string
+          nullable: true
+        production:
+          type: string
+          nullable: true
+        logistics:
+          type: string
+          nullable: true
+        installation:
+          type: string
+          nullable: true
+        scope:
+          type: string
+          nullable: true
+        order:
+          type: number
+      required:
+        - id
+        - title
+        - slug
+        - category
+        - gallery
+        - technicalDrawings
+        - services
+        - order
     HealthStatus:
       type: object
       properties:

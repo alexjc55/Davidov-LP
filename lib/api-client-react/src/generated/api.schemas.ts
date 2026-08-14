@@ -5,6 +5,42 @@
  * DAVIDOV & CO LTD — API specification
  * OpenAPI spec version: 0.1.0
  */
+export type TechnicalDrawingType = typeof TechnicalDrawingType[keyof typeof TechnicalDrawingType];
+
+
+export const TechnicalDrawingType = {
+  image: 'image',
+  pdf: 'pdf',
+} as const;
+
+export interface TechnicalDrawing {
+  title: string;
+  type: TechnicalDrawingType;
+  url: string;
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  category: string;
+  location?: string | null;
+  shortDescription?: string | null;
+  description?: string | null;
+  coverImage?: string | null;
+  gallery: string[];
+  technicalDrawings: TechnicalDrawing[];
+  year?: number | null;
+  projectType?: string | null;
+  services: string[];
+  planning?: string | null;
+  production?: string | null;
+  logistics?: string | null;
+  installation?: string | null;
+  scope?: string | null;
+  order: number;
+}
+
 export interface HealthStatus {
   status: string;
 }

@@ -75,3 +75,69 @@ export const GetSiteSettingsResponse = zod.object({
 })
 
 
+/**
+ * Returns all published projects ordered by display order
+ * @summary List published portfolio projects
+ */
+export const ListProjectsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "category": zod.string(),
+  "location": zod.string().nullish(),
+  "shortDescription": zod.string().nullish(),
+  "description": zod.string().nullish(),
+  "coverImage": zod.string().nullish(),
+  "gallery": zod.array(zod.string()),
+  "technicalDrawings": zod.array(zod.object({
+  "title": zod.string(),
+  "type": zod.enum(['image', 'pdf']),
+  "url": zod.string()
+})),
+  "year": zod.number().nullish(),
+  "projectType": zod.string().nullish(),
+  "services": zod.array(zod.string()),
+  "planning": zod.string().nullish(),
+  "production": zod.string().nullish(),
+  "logistics": zod.string().nullish(),
+  "installation": zod.string().nullish(),
+  "scope": zod.string().nullish(),
+  "order": zod.number()
+})
+export const ListProjectsResponse = zod.array(ListProjectsResponseItem)
+
+
+/**
+ * @summary Get a single published project by slug
+ */
+export const GetProjectBySlugParams = zod.object({
+  "slug": zod.coerce.string()
+})
+
+export const GetProjectBySlugResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "category": zod.string(),
+  "location": zod.string().nullish(),
+  "shortDescription": zod.string().nullish(),
+  "description": zod.string().nullish(),
+  "coverImage": zod.string().nullish(),
+  "gallery": zod.array(zod.string()),
+  "technicalDrawings": zod.array(zod.object({
+  "title": zod.string(),
+  "type": zod.enum(['image', 'pdf']),
+  "url": zod.string()
+})),
+  "year": zod.number().nullish(),
+  "projectType": zod.string().nullish(),
+  "services": zod.array(zod.string()),
+  "planning": zod.string().nullish(),
+  "production": zod.string().nullish(),
+  "logistics": zod.string().nullish(),
+  "installation": zod.string().nullish(),
+  "scope": zod.string().nullish(),
+  "order": zod.number()
+})
+
+

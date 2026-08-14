@@ -10,5 +10,8 @@ export * from './healthStatus';
 export * from './heroContent';
 export * from './lifecycleStep';
 export * from './positioningContent';
+export * from './project';
 export * from './siteSettings';
 export * from './statusIndicator';
+export * from './technicalDrawing';
+export * from './technicalDrawingType';

@@ -3,6 +3,7 @@ import { Hero } from '../sections/Hero';
 import { Positioning } from '../sections/Positioning';
 import { Lifecycle } from '../sections/Lifecycle';
 import { Advantages } from '../sections/Advantages';
+import { Projects } from '../sections/Projects';
 import { Preloader } from '../components/Preloader';
 import { CapabilitiesStrip } from '../components/CapabilitiesStrip';
 import { ContactStrip } from '../sections/ContactStrip';
@@ -18,6 +19,7 @@ export default function Home() {
         <Positioning />
         <Lifecycle />
         <Advantages />
+        <Projects />
         <ContactStrip />
       </main>
     </div>
