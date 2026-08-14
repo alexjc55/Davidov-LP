@@ -11,7 +11,7 @@ const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp
 const MAX_SIZE = 10 * 1024 * 1024;
 
 const inputClass =
-  'w-full bg-white border-2 border-[#0A0A0A] px-4 py-3 text-[#0A0A0A] text-[15px] placeholder:text-black/30 focus:border-[#B8890A] focus:outline-none transition-colors';
+  'w-full bg-white border border-[#0A0A0A]/70 px-4 py-3 text-[#0A0A0A] text-[15px] placeholder:text-black/30 focus:border-[#B8890A] focus:outline-none transition-colors';
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: string }) {
   return (
@@ -238,7 +238,7 @@ export function ContactStrip() {
                             const f = e.dataTransfer.files?.[0];
                             if (f) acceptFile(f);
                           }}
-                          className={`w-full border-2 border-dashed px-4 py-5 text-center transition-colors ${
+                          className={`w-full border border-dashed px-4 py-5 text-center transition-colors ${
                             dragOver ? 'border-[#B8890A] bg-[#B8890A]/5' : 'border-[#0A0A0A]/60 hover:border-[#0A0A0A]'
                           }`}
                         >
