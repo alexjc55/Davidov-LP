@@ -181,7 +181,7 @@ export function Lifecycle() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease: 'easeOut' }}
-                  className="absolute inset-0 pointer-events-none select-none"
+                  className="absolute inset-0 z-0 pointer-events-none select-none"
                   aria-hidden="true"
                 >
                   <img
@@ -210,7 +210,7 @@ export function Lifecycle() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="h-full p-12 xl:p-16 flex flex-col justify-between"
+                  className="relative z-10 h-full p-12 xl:p-16 flex flex-col justify-between"
                 >
                   {/* Big quiet number */}
                   <div className="absolute -bottom-8 left-8 text-[180px] font-black text-[#0A0A0A]/[0.04] leading-none tabular-nums font-mono select-none pointer-events-none">
