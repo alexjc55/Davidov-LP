@@ -20,10 +20,10 @@ export default function Home() {
         <CapabilitiesStrip />
         <Positioning />
         <Lifecycle />
-        <DrawingToProduct />
         <Advantages />
         <Projects />
         <CoreDomains />
+        <DrawingToProduct />
         <ContactStrip />
       </main>
     </div>
