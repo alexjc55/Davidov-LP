@@ -270,6 +270,7 @@ export function DarkPhotoGrid() {
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
           gap: 0,
+          direction: 'rtl',
         }}
       >
         {CAPABILITIES.map((cap) => (
