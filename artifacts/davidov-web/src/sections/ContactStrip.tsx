@@ -11,11 +11,11 @@ const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp
 const MAX_SIZE = 10 * 1024 * 1024;
 
 const inputClass =
-  'w-full bg-transparent border border-white/15 px-4 py-3 text-white text-[15px] placeholder:text-white/30 focus:border-[#F5B400] focus:outline-none transition-colors';
+  'w-full bg-white border border-black/15 px-4 py-3 text-[#0A0A0A] text-[15px] placeholder:text-black/30 focus:border-[#B8890A] focus:outline-none transition-colors';
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: string }) {
   return (
-    <label htmlFor={htmlFor} className="block font-mono text-[11px] tracking-[0.15em] text-white/50 mb-2">
+    <label htmlFor={htmlFor} className="block font-mono text-[11px] tracking-[0.15em] text-black/50 mb-2">
       {children}
     </label>
   );
@@ -128,7 +128,7 @@ export function ContactStrip() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="border border-white/10 p-6 md:p-10 relative"
+            className="bg-[#F5F5F3] p-6 md:p-10 relative"
           >
             <AnimatePresence mode="wait">
               {submitted ? (
@@ -140,13 +140,13 @@ export function ContactStrip() {
                   className="py-16 text-center"
                   role="status"
                 >
-                  <div className="w-3 h-3 bg-[#F5B400] mx-auto mb-8" aria-hidden="true" />
-                  <p className="text-[26px] md:text-[32px] font-black text-white leading-tight">
+                  <div className="w-3 h-3 bg-[#B8890A] mx-auto mb-8" aria-hidden="true" />
+                  <p className="text-[26px] md:text-[32px] font-black text-[#0A0A0A] leading-tight">
                     תודה.
                     <br />
                     פרטי הפרויקט התקבלו בהצלחה.
                   </p>
-                  <p className="mt-6 text-white/55 text-[16px]">הצוות שלנו יחזור אליכם בהמשך.</p>
+                  <p className="mt-6 text-black/55 text-[16px]">הצוות שלנו יחזור אליכם בהמשך.</p>
                 </motion.div>
               ) : (
                 <motion.form
@@ -175,7 +175,7 @@ export function ContactStrip() {
                     </div>
                     <div className="sm:col-span-2">
                       <FieldLabel htmlFor="lead-type">סוג הפרויקט *</FieldLabel>
-                      <select id="lead-type" name="projectType" required defaultValue="" className={`${inputClass} appearance-none cursor-pointer [&>option]:bg-[#141414]`}>
+                      <select id="lead-type" name="projectType" required defaultValue="" className={`${inputClass} appearance-none cursor-pointer [&>option]:bg-white`}>
                         <option value="" disabled>
                           בחרו סוג פרויקט
                         </option>
@@ -208,17 +208,17 @@ export function ContactStrip() {
                         }}
                       />
                       {file ? (
-                        <div className="flex items-center justify-between gap-4 border border-[#F5B400]/40 px-4 py-3">
+                        <div className="flex items-center justify-between gap-4 border border-[#B8890A]/50 bg-white px-4 py-3">
                           <div className="min-w-0">
-                            <p className="text-white text-[14px] font-bold truncate" dir="ltr" style={{ textAlign: 'right' }}>
+                            <p className="text-[#0A0A0A] text-[14px] font-bold truncate" dir="ltr" style={{ textAlign: 'right' }}>
                               {file.name}
                             </p>
-                            <p className="font-mono text-[11px] text-white/40 mt-0.5">{(file.size / 1024 / 1024).toFixed(1)}MB</p>
+                            <p className="font-mono text-[11px] text-black/40 mt-0.5">{(file.size / 1024 / 1024).toFixed(1)}MB</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => setFile(null)}
-                            className="font-mono text-[11px] tracking-widest text-white/50 hover:text-[#F5B400] transition-colors flex-none"
+                            className="font-mono text-[11px] tracking-widest text-black/50 hover:text-[#B8890A] transition-colors flex-none"
                           >
                             הסרה ✕
                           </button>
@@ -239,15 +239,15 @@ export function ContactStrip() {
                             if (f) acceptFile(f);
                           }}
                           className={`w-full border border-dashed px-4 py-5 text-center transition-colors ${
-                            dragOver ? 'border-[#F5B400] bg-[#F5B400]/5' : 'border-white/20 hover:border-white/40'
+                            dragOver ? 'border-[#B8890A] bg-[#B8890A]/5' : 'border-black/25 hover:border-black/45'
                           }`}
                         >
-                          <span className="block text-white/70 text-[14px] font-bold">צרפו שרטוט או חומר נוסף</span>
-                          <span className="block font-mono text-[11px] tracking-[0.2em] text-white/35 mt-1.5">PDF / JPG / PNG / WEBP — עד 10MB</span>
+                          <span className="block text-black/70 text-[14px] font-bold">צרפו שרטוט או חומר נוסף</span>
+                          <span className="block font-mono text-[11px] tracking-[0.2em] text-black/40 mt-1.5">PDF / JPG / PNG / WEBP — עד 10MB</span>
                         </button>
                       )}
                       {fileError && (
-                        <p className="mt-2 text-[13px] text-[#F5B400]" role="alert">
+                        <p className="mt-2 text-[13px] text-[#8A6400]" role="alert">
                           {fileError}
                         </p>
                       )}
@@ -255,7 +255,7 @@ export function ContactStrip() {
                   </div>
 
                   {submitError && (
-                    <p className="mt-6 text-[14px] text-[#F5B400]" role="alert">
+                    <p className="mt-6 text-[14px] text-[#8A6400]" role="alert">
                       {submitError}
                     </p>
                   )}
@@ -263,12 +263,12 @@ export function ContactStrip() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-8 w-full bg-[#F5B400] text-[#0A0A0A] font-black text-[16px] py-4 hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="mt-8 w-full bg-[#F5B400] text-[#0A0A0A] font-black text-[16px] py-4 hover:bg-[#0A0A0A] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {submitting ? 'שולח…' : 'שלחו את פרטי הפרויקט'}
                   </button>
 
-                  <p className="mt-4 font-mono text-[10.5px] text-white/30 tracking-wide text-center">
+                  <p className="mt-4 font-mono text-[10.5px] text-black/40 tracking-wide text-center">
                     הפרטים שנמסרו משמשים לצורך יצירת קשר בנוגע לפנייה בלבד.
                   </p>
                 </motion.form>
