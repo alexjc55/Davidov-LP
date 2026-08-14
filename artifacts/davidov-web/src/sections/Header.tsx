@@ -6,7 +6,6 @@ import { Menu, X } from 'lucide-react';
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -15,15 +14,6 @@ export function Header() {
   }, []);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    
-    // Hide header when scrolling down, show when scrolling up
-    if (latest > previous && latest > 150) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
-    
     // Solid background when scrolled
     if (latest > 50) {
       setIsScrolled(true);
@@ -34,13 +24,7 @@ export function Header() {
 
   return (
     <>
-      <motion.header
-        variants={{
-          visible: { y: 0 },
-          hidden: { y: "-100%" }
-        }}
-        animate={hidden ? "hidden" : "visible"}
-        transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
+      <header
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 border-b ${
           isScrolled 
             ? 'bg-[#0A0A0A]/90 backdrop-blur-xl border-white/5 py-4' 
@@ -93,7 +77,7 @@ export function Header() {
           </div>
 
         </div>
-      </motion.header>
+      </header>
 
       {/* Mobile Menu */}
       <AnimatePresence>
