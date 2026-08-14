@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import './CapabilitiesStrip.css';
 
 const CAPABILITIES = [
@@ -59,9 +60,19 @@ const CAPABILITIES = [
   },
 ];
 
-function Card({ cap }: { cap: typeof CAPABILITIES[number] }) {
+function Card({ cap, index }: { cap: typeof CAPABILITIES[number]; index: number }) {
   return (
-    <div className="caps-card">
+    <motion.div
+      className="caps-card"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{
+        duration: 0.55,
+        ease: [0.22, 1, 0.36, 1],
+        delay: (index % 4) * 0.1 + Math.floor(index / 4) * 0.2,
+      }}
+    >
       {/* ── Content (right in RTL) ── */}
       <div className="caps-content">
         <div className="caps-number">
@@ -86,7 +97,7 @@ function Card({ cap }: { cap: typeof CAPABILITIES[number] }) {
         <div className="caps-photo-gradient" />
         <div className="caps-triangle" />
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -102,8 +113,8 @@ export function CapabilitiesStrip() {
 
       {/* 4 × 2 grid */}
       <div className="caps-grid">
-        {CAPABILITIES.map((cap) => (
-          <Card key={cap.id} cap={cap} />
+        {CAPABILITIES.map((cap, i) => (
+          <Card key={cap.id} cap={cap} index={i} />
         ))}
       </div>
     </section>
