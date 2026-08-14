@@ -236,10 +236,10 @@ function ProjectCard({
           </div>
         </div>
         <div className="pt-3 flex items-baseline justify-between gap-3">
-          <h3 className="text-white text-[15px] md:text-[16px] font-black leading-tight group-hover:text-[#F5B400] transition-colors duration-300">
+          <h3 className="text-[#0A0A0A] text-[15px] md:text-[16px] font-black leading-tight group-hover:text-[#B8890A] transition-colors duration-300">
             {project.title}
           </h3>
-          <span className="text-[12px] text-white/40 font-medium truncate">{project.category}</span>
+          <span className="text-[12px] text-[#0A0A0A]/45 font-medium truncate">{project.category}</span>
         </div>
       </button>
     </motion.article>
@@ -262,7 +262,7 @@ export function Projects() {
   const openProject = openSlug ? projects.find((p) => p.slug === openSlug) ?? null : null;
 
   return (
-    <section id="projects" className="bg-[#0A0A0A] py-16 lg:py-20 overflow-hidden" dir="rtl">
+    <section id="projects" className="bg-[#F5F5F3] py-16 lg:py-20 overflow-hidden" dir="rtl">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Section header */}
         <motion.div
@@ -275,11 +275,11 @@ export function Projects() {
           <div className="flex items-center gap-4 mb-4">
             <span className="font-mono text-sm text-[#F5B400] tracking-[0.2em]">{'{ 05 }'}</span>
             <span className="w-12 h-px bg-[#F5B400]" />
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">
+            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0A0A0A]/40">
               SELECTED WORKS
             </span>
           </div>
-          <h2 className="text-[30px] md:text-[40px] font-black text-white leading-[1.05]">
+          <h2 className="text-[30px] md:text-[40px] font-black text-[#0A0A0A] leading-[1.05]">
             פרויקטים נבחרים
           </h2>
         </motion.div>
@@ -298,7 +298,7 @@ export function Projects() {
                 className={`px-4 py-2 text-[13px] font-bold border transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400] ${
                   filter === cat
                     ? 'bg-[#F5B400] border-[#F5B400] text-[#0A0A0A]'
-                    : 'border-white/20 text-white/60 hover:border-[#F5B400] hover:text-white'
+                    : 'border-[#0A0A0A]/20 text-[#0A0A0A]/60 hover:border-[#F5B400] hover:text-[#0A0A0A]'
                 }`}
               >
                 {cat ?? 'הכול'}
@@ -309,11 +309,11 @@ export function Projects() {
 
         {/* Grid / empty state */}
         {isLoading ? null : visible.length === 0 ? (
-          <div className="border border-white/10 py-16 px-8 text-center">
-            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] mb-4">
+          <div className="border border-[#0A0A0A]/10 py-16 px-8 text-center">
+            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#B8890A] mb-4">
               PORTFOLIO — IN PREPARATION
             </div>
-            <p className="text-white/60 text-[17px] font-medium max-w-md mx-auto leading-relaxed">
+            <p className="text-[#0A0A0A]/60 text-[17px] font-medium max-w-md mx-auto leading-relaxed">
               תיק הפרויקטים נמצא בהכנה. פרויקטים נבחרים של החברה יוצגו כאן בקרוב.
             </p>
           </div>
