@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useListProductJourneyStages } from '@workspace/api-client-react';
 import type { ProductJourneyStage } from '@workspace/api-client-react';
 
-// { 07 } — "מהשרטוט למוצר": drawing → 3D → production → finished product.
+// { 06 } — "מהשרטוט למוצר": drawing → 3D → production → finished product.
 // Interactive stage switcher with one large sticky image. Content is DB-driven
 // (product_journey_stages table) and replaceable via Admin in the future.
 
@@ -156,7 +156,7 @@ export function DrawingToProduct() {
           className="mb-12 lg:mb-16"
         >
           <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#F5B400] tracking-[0.2em]">
-            <span>{'{ 07 }'}</span>
+            <span>{'{ 06 }'}</span>
             <span className="w-12 h-px bg-[#F5B400]" />
             <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">
               DRAWING → 3D → PRODUCTION → PRODUCT

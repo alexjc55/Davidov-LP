@@ -10,6 +10,7 @@ import { Projects } from '../sections/Projects';
 import { Preloader } from '../components/Preloader';
 import { CapabilitiesStrip } from '../components/CapabilitiesStrip';
 import { ContactStrip } from '../sections/ContactStrip';
+import { Footer } from '../sections/Footer';
 
 export default function Home() {
   return (
@@ -20,13 +21,14 @@ export default function Home() {
         <Hero />
         <CapabilitiesStrip />
         <Positioning />
+        <CoreDomains />
+        <CapabilityStats />
         <Lifecycle />
+        <DrawingToProduct />
         <Advantages />
         <Projects />
-        <CoreDomains />
-        <DrawingToProduct />
-        <CapabilityStats />
         <ContactStrip />
+        <Footer />
       </main>
     </div>
   );

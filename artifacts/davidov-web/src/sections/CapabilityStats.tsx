@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useListCapabilityStats } from '@workspace/api-client-react';
 import type { CapabilityStat } from '@workspace/api-client-react';
 
-// { 08 } — "המספרים שמאחורי היכולת": four verified capability figures.
+// { 04 } — "המספרים שמאחורי היכולת": four verified capability figures.
 // Editorial, technical-specification feel — not generic stat cards.
 // Content is DB-driven (capability_stats table), Admin-ready.
 
@@ -66,7 +66,7 @@ export function CapabilityStats() {
           className="mb-14 lg:mb-18"
         >
           <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#B8890A] tracking-[0.2em]">
-            <span>{'{ 08 }'}</span>
+            <span>{'{ 04 }'}</span>
             <span className="w-12 h-px bg-[#B8890A]" />
             <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-black/40">
               CAPACITY — VERIFIED FIGURES

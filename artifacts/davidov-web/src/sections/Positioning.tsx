@@ -106,7 +106,7 @@ export function Positioning() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 1, delay: 0.2, ease: [0.25, 1, 0.5, 1] }}
             className="w-full lg:w-[55%] relative scroll-mt-24"
-            id="projects"
+            id="positioning-carousel"
           >
             {/* The carousel viewport */}
             <div className="overflow-hidden" ref={emblaRef} dir="rtl">

@@ -80,7 +80,7 @@ export function Preloader() {
 
           {/* Bottom text */}
           <div className="w-full text-center font-mono text-xs text-white/30 tracking-widest uppercase">
-            HEAVY INDUSTRY ENGINEERING
+            ENGINEERING / FABRICATION / EXECUTION
           </div>
         </motion.div>
       )}

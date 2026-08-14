@@ -72,7 +72,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1, ease: [0.25, 1, 0.5, 1] }}
-            className="text-[50px] sm:text-[70px] md:text-[90px] lg:text-[110px] font-black leading-[1.05] tracking-tight text-white mb-2"
+            className="text-[42px] sm:text-[56px] md:text-[70px] lg:text-[80px] font-black leading-[1.05] tracking-tight text-white mb-2"
           >
             {isLoading ? '...' : data.headline}
           </motion.h1>
@@ -81,7 +81,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.15, ease: [0.25, 1, 0.5, 1] }}
-            className="text-[40px] sm:text-[50px] md:text-[70px] lg:text-[80px] font-black leading-[1.05] tracking-tight text-metallic mb-10"
+            className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[54px] font-black leading-[1.05] tracking-tight text-metallic mb-10"
           >
             {isLoading ? '...' : data.subheadline}
           </motion.h2>
@@ -102,14 +102,18 @@ export function Hero() {
             <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right" />
           </a>
 
-          <div className="flex gap-10 border-r border-white/20 pr-8">
+          <div className="flex gap-10 border-r border-white/20 pr-8" dir="rtl">
             <div className="flex flex-col">
-              <span className="text-white text-2xl font-bold font-mono tabular-nums">15+</span>
-              <span className="text-white/40 text-xs font-mono uppercase tracking-wider">שנות ניסיון</span>
+              <span className="text-white text-2xl font-bold font-mono tabular-nums">5</span>
+              <span className="text-white/40 text-xs font-mono tracking-wider">מתכננים מקצועיים</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-white text-2xl font-bold font-mono tabular-nums">200+</span>
-              <span className="text-white/40 text-xs font-mono uppercase tracking-wider">פרויקטים מורכבים</span>
+              <span className="text-white text-2xl font-bold font-mono tabular-nums">4</span>
+              <span className="text-white/40 text-xs font-mono tracking-wider">מפעלי ייצור</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white text-2xl font-bold font-mono tabular-nums">6</span>
+              <span className="text-white/40 text-xs font-mono tracking-wider">צוותי התקנה</span>
             </div>
           </div>
         </motion.div>

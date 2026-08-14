@@ -10,7 +10,6 @@ type Advantage = {
   bulletsTitle?: string;
   bullets?: string[];
   closing?: string;
-  stat?: { value: string; label: string };
 };
 
 const ADVANTAGES: Advantage[] = [
@@ -45,7 +44,6 @@ const ADVANTAGES: Advantage[] = [
     title: 'תכנון מקצועי בתלת־ממד',
     intro: 'לכל מוצר מפותחים שרטוטים מפורטים בתלת־ממד, המאושרים לפני הייצור.',
     paragraphs: [
-      'בחברה עובדים 5 מתכננים מקצועיים.',
       'לכל מוצר מפותחים שרטוטים מפורטים בתלת־ממד. לפני העברת המוצר לייצור, השרטוטים נשלחים לאדריכל לאישור.',
       'כך ניתן לבדוק מראש:',
     ],
@@ -57,14 +55,13 @@ const ADVANTAGES: Advantage[] = [
       'את ההתאמה לקונספט האדריכלי של הפרויקט',
     ],
     closing: 'הייצור מתחיל רק לאחר שהפתרון תוכנן ואושר.',
-    stat: { value: '5', label: 'מתכננים מקצועיים' },
   },
   {
     id: '04',
-    title: 'יכולות ייצור ללא מגבלה',
-    intro: 'החברה עובדת עם 4 מפעלי ייצור מתמחים בסטנדרט אחיד.',
+    title: 'כושר ייצור גמיש',
+    intro: 'רשת מפעלי ייצור מתמחים הפועלים בסטנדרט אחיד.',
     paragraphs: [
-      'לביצוע הפרויקטים החברה עובדת עם 4 מפעלי ייצור מתמחים, הפועלים בהתאם לסטנדרטים אחידים של DAVIDOV & CO LTD.',
+      'לביצוע הפרויקטים החברה עובדת עם רשת מפעלי ייצור מתמחים, הפועלים בהתאם לסטנדרטים אחידים של DAVIDOV & CO LTD.',
       'כל המוצרים מיוצרים בהתאם לשרטוטי התלת־ממד ולמסמכי העבודה שאושרו.',
       'מודל הייצור הזה מאפשר:',
     ],
@@ -75,7 +72,6 @@ const ADVANTAGES: Advantage[] = [
       'לשמור על רמת איכות אחידה ללא קשר להיקף העבודה',
       'לשמור על עתודת כושר ייצור גם בתקופות עומס',
     ],
-    stat: { value: '4', label: 'מפעלי ייצור מתמחים' },
   },
   {
     id: '05',
@@ -95,7 +91,6 @@ const ADVANTAGES: Advantage[] = [
       'בהתאם לדרישות השימוש במעקות מתכת בתנאי האקלים בישראל',
     ],
     closing: 'התוצאה: ציפוי עמיד לאורך זמן, איכות יציבה וביטחון נוסף עבור הלקוח.',
-    stat: { value: '15', label: 'שנות אחריות על הציפוי' },
   },
   {
     id: '06',
@@ -114,11 +109,11 @@ const ADVANTAGES: Advantage[] = [
   },
   {
     id: '07',
-    title: 'צוותי התקנה מקצועיים',
-    intro: '6 צוותי התקנה המתמחים בקונסטרוקציות מתכת בבנייה רוויה.',
+    title: 'ליווי התקנה מקצועי',
+    intro: 'צוותי התקנה המתמחים בקונסטרוקציות מתכת בבנייה רוויה.',
     paragraphs: [
-      'ב-DAVIDOV & CO LTD פועלים 6 צוותי התקנה מקצועיים המתמחים בהתקנת קונסטרוקציות מתכת בפרויקטים למגורים בבנייה רוויה.',
-      '6 הצוותים מאפשרים:',
+      'ב-DAVIDOV & CO LTD פועלים צוותי התקנה מקצועיים המתמחים בהתקנת קונסטרוקציות מתכת בפרויקטים למגורים בבנייה רוויה.',
+      'הצוותים מאפשרים:',
     ],
     bullets: [
       'לבצע התקנות במספר אתרי בנייה במקביל',
@@ -127,7 +122,6 @@ const ADVANTAGES: Advantage[] = [
       'לשמור על סטנדרט התקנה אחיד',
       'לא להיות תלויים בקבלני משנה מזדמנים',
     ],
-    stat: { value: '6', label: 'צוותי התקנה מקצועיים' },
   },
   {
     id: '08',
@@ -228,16 +222,6 @@ function AdvantageRow({ adv, isOpen, onToggle }: { adv: Advantage; isOpen: boole
             className="overflow-hidden"
           >
             <div className="px-2 md:px-4 pb-8 md:pb-10 pr-[calc(0.5rem+1rem+1rem)] md:pr-[calc(1rem+1.25rem+1.25rem)]">
-              {adv.stat && (
-                <div className="inline-flex items-baseline gap-3 border border-[#F5B400]/40 px-5 py-3 mb-5 relative">
-                  <div className="absolute top-0 left-0 w-2.5 h-2.5 bg-[#F5B400]" />
-                  <span className="font-mono text-[36px] md:text-[42px] font-bold text-[#F5B400] leading-none tabular-nums">
-                    {adv.stat.value}
-                  </span>
-                  <span className="text-white font-bold text-[14px]">{adv.stat.label}</span>
-                </div>
-              )}
-
               {adv.paragraphs.map((p, i) => (
                 <p key={i} className="text-white/70 text-[15px] md:text-[16px] leading-relaxed font-medium mb-3">
                   {p}
@@ -285,7 +269,7 @@ export function Advantages() {
               transition={{ duration: 0.6 }}
               className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase"
             >
-              <span>{'{ 04 }'}</span>
+              <span>{'{ 07 }'}</span>
               <span className="w-12 h-px bg-[#F5B400]/50" />
               <span className="text-white/70">WHY DAVIDOV</span>
             </motion.div>

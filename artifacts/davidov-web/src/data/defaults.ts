@@ -30,9 +30,9 @@ export const defaultPositioningContent: PositioningContent = {
 
 export const defaultLifecycleSteps: LifecycleStep[] = [
   { id: 1, key: "crm", labelHe: "קליטת פרויקט", labelEn: "CRM", order: 1, description: "מערכת ניהול לקוחות חכמה לקליטת דרישות הפרויקט והגדרת יעדים." },
-  { id: 2, key: "ai", labelHe: "ניתוח נתונים", labelEn: "AI", order: 2, description: "שימוש בבינה מלאכותית לניתוח הנדסי ואופטימיזציה של חומרי הגלם." },
+  { id: 2, key: "ai", labelHe: "סיוע דיגיטלי", labelEn: "AI", order: 2, description: "סוכן AI מסייע בעיבוד מידע, הכנת מסמכים, מעקב משימות ואוטומציה של תהליכי עבודה שוטפים." },
   { id: 3, key: "pm", labelHe: "ניהול פרויקט", labelEn: "ERP", order: 3, description: "הקצאת משאבים ולוחות זמנים דרך מערכת ה-ERP המרכזית." },
-  { id: 4, key: "measure", labelHe: "מדידות", labelEn: "MEASUREMENTS", order: 4, description: "מדידות שטח מדויקות באמצעות לייזר טריקר וטכנולוגיות סריקה." },
+  { id: 4, key: "measure", labelHe: "מדידות", labelEn: "MEASUREMENTS", order: 4, description: "מדידות שטח מדויקות באמצעות לייזר טרקר וטכנולוגיות סריקה." },
   { id: 5, key: "engineering", labelHe: "הנדסה", labelEn: "ENGINEERING", order: 5, description: "תכנון קונסטרוקטיבי ואישור מהנדס מוסמך בהתאם לתקן." },
   { id: 6, key: "3d", labelHe: "מידול תלת מימד", labelEn: "3D MODELING", order: 6, description: "הכנת תוכניות ייצור מפורטות ב-SOLIDWORKS ו-AutoCAD." },
   { id: 7, key: "production", labelHe: "ייצור", labelEn: "PRODUCTION", order: 7, description: "חיתוך, כיפוף, ריתוך והרכבה במפעל תוך שימוש במכונות CNC." },
