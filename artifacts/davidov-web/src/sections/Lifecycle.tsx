@@ -6,9 +6,9 @@ import { defaultLifecycleSteps } from '../data/defaults';
 // Group the 11 steps into 3 phases so the eye gets natural "chapters"
 // instead of one monotonous list.
 const PHASES = [
-  { title: 'תכנון והנדסה', en: 'PLANNING & ENGINEERING', from: 0, to: 5 },
-  { title: 'ייצור ובקרה', en: 'PRODUCTION & QC', from: 6, to: 7 },
-  { title: 'אספקה והתקנה', en: 'DELIVERY & INSTALLATION', from: 8, to: 10 },
+  { title: 'תכנון והנדסה', en: 'PLANNING & ENGINEERING', from: 0, to: 5, img: '/images/phase-planning.jpg' },
+  { title: 'ייצור ובקרה', en: 'PRODUCTION & QC', from: 6, to: 7, img: '/images/phase-production.jpg' },
+  { title: 'אספקה והתקנה', en: 'DELIVERY & INSTALLATION', from: 8, to: 10, img: '/images/phase-installation.jpg' },
 ];
 
 function phaseOf(idx: number) {
@@ -173,6 +173,26 @@ export function Lifecycle() {
           {/* Left Column - Detail Panel (Desktop Sticky) — light, calm card */}
           <div className="hidden lg:block w-[55%] sticky top-[28vh] h-[46vh] max-h-[480px]">
             <div className="relative h-full bg-white border border-[#0A0A0A]/10 overflow-hidden">
+              {/* Thematic phase photo — soft background, fades toward the text side */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePhase.en}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                  className="absolute inset-0 pointer-events-none select-none"
+                  aria-hidden="true"
+                >
+                  <img
+                    src={activePhase.img}
+                    alt=""
+                    className="w-full h-full object-cover opacity-[0.16] grayscale"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-l from-white via-white/75 to-white/25" />
+                </motion.div>
+              </AnimatePresence>
+
               {/* Yellow phase progress bar on top */}
               <div className="absolute top-0 right-0 left-0 h-[3px] bg-[#0A0A0A]/5">
                 <motion.div
