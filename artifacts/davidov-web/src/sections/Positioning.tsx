@@ -6,53 +6,53 @@ export function Positioning() {
   const { data = defaultPositioningContent } = useGetPositioningContent();
 
   return (
-    <section className="bg-[#0A0A0A] text-white py-32 md:py-48 relative overflow-hidden">
-      
-      {/* Subtle typographic background element */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.02]">
-        <div className="text-[15vw] font-black leading-none whitespace-nowrap">
-          DAVIDOV & CO
-        </div>
-      </div>
-
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
+    <section className="bg-[#0A0A0A] py-32 md:py-48 flex items-center min-h-[80vh]">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="flex flex-col md:flex-row gap-16 md:gap-24 items-center">
           
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <h2 className="text-3xl md:text-5xl font-light text-white/70 mb-8">
+          {/* Text Content - Right side in RTL (First in DOM) */}
+          <div className="w-full md:w-[60%] flex flex-col justify-center order-1">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="text-[40px] md:text-[52px] font-light text-white mb-6 leading-tight"
+            >
               {data.headline}
-            </h2>
-          </motion.div>
+            </motion.h2>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          >
-            <h3 className="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.1] mb-16 tracking-tight">
+            <motion.h3 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+              className="text-[36px] md:text-[42px] font-black text-white leading-[1.2] mb-12"
+            >
               {data.subheadline}
-            </h3>
-          </motion.div>
+            </motion.h3>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="inline-flex items-center justify-center gap-6 px-8 py-4 border border-primary/30 bg-primary/5 rounded-none"
-          >
-            <div className="w-2 h-2 bg-primary rotate-45"></div>
-            <p className="text-xl md:text-2xl font-bold text-primary tracking-wide">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="text-[18px] text-primary tracking-wide font-bold"
+            >
               {data.tagline}
-            </p>
-            <div className="w-2 h-2 bg-primary rotate-45"></div>
-          </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Architectural Line / Space - Left side in RTL (Second in DOM) */}
+          <div className="hidden md:flex md:w-[40%] justify-center h-full min-h-[300px] order-2 relative">
+            <motion.div 
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+              className="w-[1px] h-full bg-primary/40 origin-top absolute top-0 bottom-0"
+            />
+          </div>
 
         </div>
       </div>

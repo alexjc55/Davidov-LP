@@ -1,0 +1,444 @@
+IMPORTANT DESIGN REVISION
+
+STOP.
+
+The current implementation demonstrates that the visual direction has gone too far into "dark futuristic engineering dashboard".
+
+We need to substantially redesign the visual direction BEFORE continuing with the rest of the website.
+
+The current result is too dark, too typographic, too repetitive and too UI-like.
+
+The website must feel like a PREMIUM ENGINEERING + ARCHITECTURE + MANUFACTURING COMPANY.
+
+NOT a SaaS product.
+NOT a dashboard.
+NOT a futuristic AI website.
+NOT a generic corporate template.
+
+==================================================
+1. MAIN PROBLEM WITH CURRENT DESIGN
+==================================================
+
+The current design relies too heavily on:
+
+- giant typography
+- black backgrounds
+- grey text
+- yellow technical lines
+- grids
+- status panels
+- dots
+- technical labels
+- artificial HUD elements
+
+This creates a "futuristic interface" aesthetic.
+
+That is NOT the desired direction.
+
+We want TECHNOLOGICAL ELEGANCE, not "technology decoration".
+
+Technology should be communicated through the company's real capabilities, real processes, real people, real engineering and real production.
+
+==================================================
+2. NEW ART DIRECTION
+==================================================
+
+Think:
+
+premium architectural studio
++
+high-end engineering company
++
+industrial manufacturing
++
+modern digital technology
+
+Visual references should feel closer to:
+
+architecture
+industrial design
+engineering
+premium construction
+high-end manufacturing
+
+and NOT:
+
+SaaS
+gaming
+cyberpunk
+AI dashboards
+crypto
+futuristic interfaces
+
+==================================================
+3. LIGHT + DARK BALANCE
+==================================================
+
+Do NOT make the entire website black.
+
+Use a sophisticated combination of:
+
+WHITE / OFF-WHITE
++
+CHARCOAL
++
+BLACK
++
+ENGINEERING YELLOW
+
+Recommended rhythm:
+
+LIGHT
+→ DARK
+→ LIGHT
+→ DARK
+→ LIGHT
+→ DARK
+
+The dark sections should create emphasis.
+
+They should NOT dominate the entire website.
+
+Use warm off-white backgrounds rather than pure white where appropriate.
+
+==================================================
+4. TYPOGRAPHY
+==================================================
+
+The current Hebrew typography is MUCH TOO LARGE.
+
+Reduce the visual scale significantly.
+
+The typography should still be bold and confident, but it must allow:
+
+photography
+architecture
+engineering drawings
+white space
+and visual details
+
+to participate in the composition.
+
+The main hero headline should NOT occupy most of the viewport.
+
+As a general direction:
+
+Desktop hero headline:
+approximately 60–90px depending on viewport and font.
+
+Do not create 150–200px headlines simply to look impressive.
+
+Use large typography selectively.
+
+Create hierarchy:
+
+Eyebrow:
+12–14px
+
+Section heading:
+42–64px
+
+Major headline:
+60–90px
+
+Body:
+18–21px
+
+Technical labels:
+10–13px
+
+These are guidelines, not rigid values.
+
+==================================================
+5. REAL IMAGERY MUST BECOME CENTRAL
+==================================================
+
+The company has real visual material:
+
+- employees
+- project managers
+- measurement engineers
+- construction sites
+- technical measurements
+- engineering work
+- production
+- installation
+- technical drawings
+
+These assets are MUCH more valuable than decorative UI elements.
+
+The website should visually communicate:
+
+PEOPLE
++
+ENGINEERING
++
+PRODUCTION
++
+PROJECTS
+
+Do not hide the company behind typography.
+
+If image assets are available in the project, use them.
+
+If they are not available, create proper image slots and compositions for them.
+
+DO NOT generate fake corporate photography.
+
+==================================================
+6. HERO REDESIGN
+==================================================
+
+Redesign the hero completely.
+
+The hero should contain a strong real visual.
+
+Possible composition:
+
+Large project / construction / engineering image occupying approximately 50–60% of the visual area.
+
+Text occupies the remaining area.
+
+Example:
+
+--------------------------------
+
+[ LARGE REAL PROJECT IMAGE ]
+
+                הנדסה.
+                ייצור.
+                ניהול.
+
+                הכול תחת קורת גג אחת.
+
+                Short professional description
+
+                [ בואו נדבר על הפרויקט ]
+
+--------------------------------
+
+The exact composition is up to you.
+
+The important thing is that the image and typography work together.
+
+The hero should feel like an architecture / engineering portfolio.
+
+==================================================
+7. TECHNICAL UI ELEMENTS
+==================================================
+
+Reduce technical decorative elements by approximately 70%.
+
+Technical labels can remain.
+
+But they should be subtle.
+
+For example:
+
+PROJECT 0248
+3D ENGINEERING
+STATUS: IN PROGRESS
+
+This is enough.
+
+Do not fill the screen with:
+
+grids
+crosshairs
+dots
+status panels
+lines
+coordinates
+HUD elements
+
+Technology should be felt, not shouted.
+
+==================================================
+8. PROJECT LIFECYCLE
+==================================================
+
+The current timeline:
+
+01 CRM
+02 AI
+03 PROJECT MANAGEMENT
+...
+
+is too generic and looks like a UI component.
+
+Redesign it as an EXPERIENCE.
+
+The lifecycle should communicate that a REAL PROJECT moves through the company's system.
+
+Use the concept:
+
+CRM
+↓
+AI
+↓
+ניהול פרויקט
+↓
+מדידות
+↓
+הנדסה
+↓
+3D
+↓
+ייצור
+↓
+בקרת איכות
+↓
+לוגיסטיקה
+↓
+התקנה
+↓
+מסירה
+
+But visually connect these stages to a PROJECT.
+
+For example:
+
+A project drawing / 3D model / technical object can progressively transform as the user scrolls.
+
+The process should feel physical and real.
+
+==================================================
+9. IMPORTANT CONTENT PRINCIPLE
+==================================================
+
+Do not turn the 13 company advantages into 13 generic cards.
+
+We will later organize them into larger narrative sections.
+
+The website should feel like a story, not a database of features.
+
+==================================================
+10. VISUAL RHYTHM
+==================================================
+
+Every section should have a different visual composition.
+
+Avoid:
+
+same background
+same typography
+same centered heading
+same card
+same line
+same spacing
+
+repeated 10 times.
+
+Create rhythm through:
+
+- full-width photography
+- split layouts
+- large editorial typography
+- technical drawings
+- close-up details
+- numbers
+- process visualization
+- dark sections
+- light sections
+- asymmetric layouts
+- full-screen moments
+
+==================================================
+11. DESIGN PRINCIPLE
+==================================================
+
+The website should look expensive because of:
+
+composition
+photography
+typography
+spacing
+materials
+engineering details
+motion
+craftsmanship
+
+NOT because of:
+
+glowing effects
+dark backgrounds
+huge text
+random technical UI
+
+==================================================
+12. BRAND
+==================================================
+
+Preserve the company's visual DNA:
+
+BLACK
+WHITE
+ENGINEERING YELLOW
+
+But elevate it.
+
+Yellow should be an ACCENT.
+
+It should NOT become the dominant color.
+
+Think:
+
+architectural editorial design
+with engineering precision.
+
+==================================================
+13. IMPORTANT
+==================================================
+
+Do not simply modify colors of the existing design.
+
+The current composition itself needs revision.
+
+Rebuild:
+
+1. Header
+2. Hero
+3. Positioning section
+4. Project lifecycle section
+
+from the new art direction.
+
+The previous implementation should be treated as a prototype that demonstrated what NOT to do.
+
+==================================================
+14. QUALITY TEST
+==================================================
+
+Before considering this revision complete, ask:
+
+Would this website look appropriate for a company responsible for large commercial construction projects?
+
+Would an architect feel comfortable sending a client to this website?
+
+Does it look like a company with serious engineering and production capabilities?
+
+Does it look expensive?
+
+Does it feel custom-designed?
+
+Does the photography have equal importance to typography?
+
+If the answer is no, continue refining.
+
+The final result must feel:
+
+PREMIUM
+ENGINEERED
+CONFIDENT
+MODERN
+REAL
+ARCHITECTURAL
+TECHNOLOGICAL
+
+but NOT:
+
+DARK
+FUTURISTIC
+GIMMICKY
+GENERIC
+AI-GENERATED
