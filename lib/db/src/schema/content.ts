@@ -69,6 +69,32 @@ export const insertLifecycleStepSchema = createInsertSchema(lifecycleStepsTable)
 export type InsertLifecycleStep = z.infer<typeof insertLifecycleStepSchema>;
 export type LifecycleStep = typeof lifecycleStepsTable.$inferSelect;
 
+// ---------- Core Domains (3 core capability areas) ----------
+
+export const coreDomainsTable = pgTable("core_domains", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  subtitle: text("subtitle"),
+  description: text("description").notNull(),
+  emphasis: text("emphasis"),
+  image: text("image"),
+  accentLabel: text("accent_label").notNull(),
+  statistics: jsonb("statistics")
+    .notNull()
+    .$type<Array<{ value: string; label: string }>>()
+    .default([]),
+  order: integer("order").notNull().default(0),
+  published: boolean("published").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertCoreDomainSchema = createInsertSchema(coreDomainsTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertCoreDomain = z.infer<typeof insertCoreDomainSchema>;
+export type CoreDomain = typeof coreDomainsTable.$inferSelect;
+
 // ---------- Site Settings ----------
 
 export const siteSettingsTable = pgTable("site_settings", {

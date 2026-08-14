@@ -16,6 +16,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  CoreDomain,
   HealthStatus,
   HeroContent,
   LifecycleStep,
@@ -429,6 +430,84 @@ export function useGetSiteSettings<TData = Awaited<ReturnType<typeof getSiteSett
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetSiteSettingsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListCoreDomainsUrl = () => {
+
+
+
+
+  return `/api/content/core-domains`
+}
+
+/**
+ * Returns the published core capability domains ordered by display order
+ * @summary List published core domains
+ */
+export const listCoreDomains = async ( options?: Parameters<typeof customFetch>[1]): Promise<CoreDomain[]> => {
+
+  return customFetch<CoreDomain[]>(getListCoreDomainsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCoreDomainsQueryKey = () => {
+    return [
+    `/api/content/core-domains`
+    ] as const;
+    }
+
+
+export const getListCoreDomainsQueryOptions = <TData = Awaited<ReturnType<typeof listCoreDomains>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCoreDomains>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCoreDomainsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCoreDomains>>> = ({ signal }) => listCoreDomains({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCoreDomains>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCoreDomainsQueryResult = NonNullable<Awaited<ReturnType<typeof listCoreDomains>>>
+export type ListCoreDomainsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List published core domains
+ */
+
+export function useListCoreDomains<TData = Awaited<ReturnType<typeof listCoreDomains>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCoreDomains>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCoreDomainsQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

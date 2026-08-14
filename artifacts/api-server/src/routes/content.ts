@@ -5,8 +5,9 @@ import {
   positioningContentTable,
   lifecycleStepsTable,
   siteSettingsTable,
+  coreDomainsTable,
 } from "@workspace/db";
-import { asc } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 
 const router = Router();
 
@@ -71,6 +72,34 @@ router.get("/lifecycle-steps", async (req, res) => {
     );
   } catch (err) {
     req.log.error({ err }, "Failed to fetch lifecycle steps");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/core-domains
+router.get("/core-domains", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(coreDomainsTable)
+      .where(eq(coreDomainsTable.published, true))
+      .orderBy(asc(coreDomainsTable.order));
+
+    return res.json(
+      rows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        subtitle: row.subtitle ?? null,
+        description: row.description,
+        emphasis: row.emphasis ?? null,
+        image: row.image ?? null,
+        accentLabel: row.accentLabel,
+        statistics: row.statistics,
+        order: row.order,
+      }))
+    );
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch core domains");
     return res.status(500).json({ error: "Internal server error" });
   }
 });

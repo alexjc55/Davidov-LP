@@ -76,6 +76,27 @@ export const GetSiteSettingsResponse = zod.object({
 
 
 /**
+ * Returns the published core capability domains ordered by display order
+ * @summary List published core domains
+ */
+export const ListCoreDomainsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "subtitle": zod.string().nullish(),
+  "description": zod.string(),
+  "emphasis": zod.string().nullish(),
+  "image": zod.string().nullish(),
+  "accentLabel": zod.string(),
+  "statistics": zod.array(zod.object({
+  "value": zod.string(),
+  "label": zod.string()
+})),
+  "order": zod.number()
+})
+export const ListCoreDomainsResponse = zod.array(ListCoreDomainsResponseItem)
+
+
+/**
  * Returns all published projects ordered by display order
  * @summary List published portfolio projects
  */

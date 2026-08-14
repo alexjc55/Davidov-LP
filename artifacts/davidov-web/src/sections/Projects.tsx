@@ -11,19 +11,42 @@ const MIN_PROJECTS_FOR_FILTERS = 4;
 type Drawing = NonNullable<Project['technicalDrawings']>[number];
 
 function PdfViewer({ drawing, onClose }: { drawing: Drawing; onClose: () => void }) {
+  const viewerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
         onClose();
       }
+      if (e.key === 'Tab' && viewerRef.current) {
+        const focusables = viewerRef.current.querySelectorAll<HTMLElement>(
+          'button, a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const current = document.activeElement;
+        if (e.shiftKey && (current === first || !viewerRef.current.contains(current))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (current === last || !viewerRef.current.contains(current))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      opener?.focus();
+    };
   }, [onClose]);
 
   return (
     <motion.div
+      ref={viewerRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -85,12 +108,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   const drawings = project.technicalDrawings ?? [];
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const drawingOpenRef = useRef(false);
+  drawingOpenRef.current = openDrawing != null;
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
+      // While the drawing viewer (nested dialog) is open, it owns the keyboard.
+      if (drawingOpenRef.current) return;
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') setActive((a) => (a + 1) % Math.max(images.length, 1));
       if (e.key === 'ArrowRight') setActive((a) => (a - 1 + images.length) % Math.max(images.length, 1));
@@ -363,7 +390,7 @@ export function Projects() {
           className="mb-10 lg:mb-12"
         >
           <div className="flex items-center gap-4 mb-4">
-            <span className="font-mono text-sm text-[#F5B400] tracking-[0.2em]">{'{ 05 }'}</span>
+            <span className="font-mono text-sm text-[#F5B400] tracking-[0.2em]">{'{ 06 }'}</span>
             <span className="w-12 h-px bg-[#F5B400]" />
             <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0A0A0A]/40">
               SELECTED WORKS

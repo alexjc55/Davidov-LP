@@ -5,6 +5,23 @@
  * DAVIDOV & CO LTD — API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface CoreDomainStatistic {
+  value: string;
+  label: string;
+}
+
+export interface CoreDomain {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  description: string;
+  emphasis?: string | null;
+  image?: string | null;
+  accentLabel: string;
+  statistics: CoreDomainStatistic[];
+  order: number;
+}
+
 export type TechnicalDrawingType = typeof TechnicalDrawingType[keyof typeof TechnicalDrawingType];
 
 

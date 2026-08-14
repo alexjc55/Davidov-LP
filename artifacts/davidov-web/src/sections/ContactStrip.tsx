@@ -17,7 +17,7 @@ export function ContactStrip() {
         >
           <div>
             <div className="font-mono text-sm tracking-[0.3em] text-white/40 mb-6 flex items-center gap-4 uppercase">
-              <span>{'{ 04 }'}</span>
+              <span>{'{ 07 }'}</span>
               <span className="w-12 h-px bg-white/20" />
               <span>CONTACT</span>
             </div>
