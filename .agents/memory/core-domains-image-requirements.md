@@ -13,4 +13,4 @@ User iterated many rounds on the EXECUTION (installation) image. If regenerating
 - Weld shots (FABRICATION): weld must be at a logical joint (post-to-rail junction), big hall visible, modern welder unit.
 
 **Why:** user rejected 6+ generations for logic/safety/proportion errors; these are the accumulated fixes.
-**How to apply:** include all points verbatim in any regeneration prompt for these images.
+**How to apply:** include all points verbatim in any regeneration prompt for these images. Full regeneration cannot control exact railing length vs opening width — for length/fit fixes, use `editImage` on the best existing shot ("extend/shorten the railing, keep everything else unchanged") instead of regenerating from scratch.
