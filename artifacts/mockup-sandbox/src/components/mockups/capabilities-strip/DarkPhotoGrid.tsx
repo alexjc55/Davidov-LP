@@ -1,18 +1,22 @@
-import React from 'react';
+/**
+ * DarkPhotoGrid — mirrored from HTML reference:
+ * Photo LEFT (42%) | Content RIGHT (58%)
+ * Card direction: rtl so first DOM column (content) lands on the right.
+ */
 
 const CAPABILITIES = [
   {
     id: '01',
     he: 'הנדסה מקיפה',
     en: 'ENGINEERING',
-    desc: 'ניהול ובקרת תהליכים מהתחלת הפרויקט ועד סופו',
+    desc: 'תכנון הנדסי מתקדם וניהול תהליכים מתחילת הפרויקט ועד סופו',
     img: '/__mockup/images/cap-engineering.jpg',
   },
   {
     id: '02',
     he: 'תכנון קונסטרוקטיבי',
     en: 'DESIGN',
-    desc: 'תכנון מדויק מהשלד ועד הפרט הקטן',
+    desc: 'תכנון מדויק מהשלד ועד הפרט הקטן ביותר',
     img: '/__mockup/images/cap-design.jpg',
   },
   {
@@ -59,113 +63,240 @@ const CAPABILITIES = [
   },
 ];
 
-export function DarkPhotoGrid() {
+/* ─── single card ─── */
+function ServiceCard({ cap }: { cap: typeof CAPABILITIES[number] }) {
   return (
-    <section className="bg-[#0A0A0A] w-full">
-      {/* Metadata row */}
-      <div className="px-6 md:px-12 py-5 flex items-center justify-between font-mono text-[10px] tracking-[0.28em] text-[#F5F5F3]/38 uppercase border-b border-[#1e1e1e]">
-        <span>UNITS 08</span>
-        <span className="hidden md:block">DAVIDOV — SPEC. NO. 0248</span>
-        <span>FULL-CYCLE / מחזור מלא</span>
+    <div
+      style={{
+        position: 'relative',
+        overflow: 'hidden',
+        background: '#111415',
+        border: '1px solid rgba(255,255,255,0.10)',
+        display: 'grid',
+        /* RTL card: column-1 (content) → right, column-2 (photo) → left */
+        gridTemplateColumns: '58% 42%',
+        direction: 'rtl',
+        height: 240,
+      }}
+      className="group"
+    >
+      {/* ── CONTENT (right side in RTL) ── */}
+      <div
+        style={{
+          position: 'relative',
+          padding: '26px 28px',
+          direction: 'rtl',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          zIndex: 3,
+        }}
+      >
+        {/* Large outline number — absolute, outer-right corner of content zone */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 18,
+            right: 22,
+            fontSize: 52,
+            lineHeight: 1,
+            fontWeight: 700,
+            letterSpacing: -3,
+            fontFamily: 'monospace',
+            color: 'transparent',
+            WebkitTextStroke: '1px rgba(255,255,255,0.5)',
+          }}
+        >
+          <span style={{ color: '#F5B400', WebkitTextStroke: 0 }}>{cap.id}</span>
+          <span style={{ WebkitTextStroke: '1px rgba(255,255,255,0.5)' }}>.</span>
+        </div>
+
+        {/* Spacer so title/desc settle to the bottom */}
+        <div style={{ flex: 1, minHeight: 68 }} />
+
+        {/* Title + description */}
+        <div>
+          <div
+            style={{
+              fontSize: 22,
+              fontWeight: 700,
+              lineHeight: 1.15,
+              color: '#F5F5F3',
+              marginBottom: 8,
+              transition: 'color .3s',
+            }}
+            className="group-hover:text-[#F5B400]"
+          >
+            {cap.he}
+          </div>
+          <div
+            style={{
+              fontSize: 11,
+              letterSpacing: '0.22em',
+              textTransform: 'uppercase',
+              color: 'rgba(245,245,243,0.38)',
+              fontFamily: 'monospace',
+              marginBottom: 8,
+              direction: 'ltr',
+              textAlign: 'right',
+            }}
+          >
+            {cap.en}
+          </div>
+          <div
+            style={{
+              fontSize: 13,
+              lineHeight: 1.65,
+              color: 'rgba(255,255,255,0.52)',
+              maxWidth: 220,
+              transition: 'color .3s',
+            }}
+            className="group-hover:!text-[rgba(255,255,255,0.78)]"
+          >
+            {cap.desc}
+          </div>
+        </div>
+
+        {/* Arrow button — bottom-left of content zone (inner edge, near photo) */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 22,
+            left: 24,
+            width: 34,
+            height: 34,
+            border: '1px solid #F5B400',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#F5B400',
+            fontSize: 16,
+            transition: 'all .3s ease',
+          }}
+          className="group-hover:bg-[#F5B400] group-hover:text-[#111]"
+        >
+          →
+        </div>
       </div>
 
-      {/* 4 × 2 grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 border-b border-[#1e1e1e]">
-        {CAPABILITIES.map((cap) => (
-          <Card key={cap.id} cap={cap} />
-        ))}
+      {/* ── PHOTO (left side in RTL) ── */}
+      <div
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          direction: 'ltr',
+        }}
+      >
+        {/* Dot grid — top-left of photo */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 18,
+            top: 18,
+            width: 50,
+            height: 50,
+            backgroundImage: 'radial-gradient(#F5B400 1.5px, transparent 1.5px)',
+            backgroundSize: '9px 9px',
+            opacity: 0.65,
+            zIndex: 4,
+          }}
+        />
+
+        {/* Diagonal yellow line */}
+        <div
+          style={{
+            position: 'absolute',
+            right: -12,
+            top: 28,
+            width: 90,
+            height: 2,
+            background: '#F5B400',
+            transform: 'rotate(-55deg)',
+            zIndex: 4,
+          }}
+        />
+
+        {/* Photo */}
+        <img
+          src={cap.img}
+          alt=""
+          aria-hidden="true"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: 'grayscale(100%) contrast(1.15) brightness(0.65)',
+            transition: 'transform .6s ease',
+            display: 'block',
+          }}
+          className="group-hover:scale-105"
+        />
+
+        {/* Gradient: dark on RIGHT (junction with content), fades left */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 2,
+            background:
+              'linear-gradient(270deg, #111415 0%, rgba(17,20,21,0.55) 15%, rgba(17,20,21,0.05) 50%, rgba(0,0,0,0.15) 100%)',
+          }}
+        />
+
+        {/* Yellow triangle — bottom-left corner (mirrored from reference) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: -22,
+            bottom: -32,
+            width: 80,
+            height: 80,
+            background: '#F5B400',
+            clipPath: 'polygon(0 0, 0 100%, 100% 100%)',
+            zIndex: 3,
+          }}
+        />
       </div>
-    </section>
+    </div>
   );
 }
 
-function Card({ cap }: { cap: typeof CAPABILITIES[number] }) {
+/* ─── 4 × 2 grid wrapper ─── */
+export function DarkPhotoGrid() {
   return (
-    <div className="relative overflow-hidden border-r border-b border-[#1e1e1e] last:border-r-0 group"
-         style={{ minHeight: 230 }}>
-
-      {/* ── PHOTO: full-card background ── */}
-      <img
-        src={cap.img}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ filter: 'grayscale(85%) brightness(0.55) contrast(1.1)' }}
-      />
-
-      {/*
-        ── GRADIENT: covers left ~60% with near-black so text is legible.
-           Right ~40% lets the photo show through clearly.
-           Direction: to right = dark-left → transparent-right
-      ──*/}
+    <section style={{ background: '#0b0d0e', color: '#fff', width: '100%' }}>
+      {/* Metadata row */}
       <div
-        className="absolute inset-0"
         style={{
-          background:
-            'linear-gradient(to left, #0A0A0A 0%, #0A0A0A 42%, rgba(10,10,10,0.82) 56%, rgba(10,10,10,0.30) 72%, transparent 100%)',
+          padding: '18px 40px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontFamily: 'monospace',
+          fontSize: 10,
+          letterSpacing: '0.28em',
+          textTransform: 'uppercase',
+          color: 'rgba(245,245,243,0.36)',
+          borderBottom: '1px solid #1e1e1e',
         }}
-      />
-
-      {/*
-        ── YELLOW DIAGONAL ACCENT LINES
-           Positioned at the junction of text area and photo (right edge of text zone)
-      ──*/}
-      <svg
-        className="absolute pointer-events-none"
-        style={{ top: 0, left: '38%', width: 48, height: 48, opacity: 0.72 }}
-        viewBox="0 0 48 48"
       >
-        <line x1="0" y1="14" x2="14" y2="0" stroke="#F5B400" strokeWidth="1.8" />
-        <line x1="0" y1="28" x2="28" y2="0" stroke="#F5B400" strokeWidth="1.8" />
-        <line x1="0" y1="42" x2="42" y2="0" stroke="#F5B400" strokeWidth="1.8" />
-      </svg>
-
-      {/*
-        ── TEXT CONTENT
-           LTR card layout; Hebrew text uses dir=rtl internally.
-           Width ~60% covers the dark gradient zone.
-      ──*/}
-      <div
-        className="relative z-10 flex flex-col h-full p-5 md:p-[22px]"
-        style={{ minHeight: 230 }}
-        dir="rtl"
-      >
-        {/* Number */}
-        <span
-          className="font-mono font-bold text-[#F5B400] leading-none tracking-wider"
-          style={{ fontSize: 22 }}
-        >
-          {cap.id}.
-        </span>
-
-        {/* Push title+desc to bottom */}
-        <div className="flex-1" />
-
-        {/* Title */}
-        <h3
-          className="font-black text-[#F5F5F3] leading-snug mb-[6px] group-hover:text-[#F5B400] transition-colors duration-300"
-          style={{ fontSize: 20 }}
-        >
-          {cap.he}
-        </h3>
-
-        {/* EN label */}
-        <span
-          className="font-mono text-[#F5F5F3]/38 tracking-[0.2em] uppercase mb-[6px]"
-          style={{ fontSize: 10 }}
-          dir="ltr"
-        >
-          {cap.en}
-        </span>
-
-        {/* Description */}
-        <p
-          className="text-[#F5F5F3]/55 leading-relaxed group-hover:text-[#F5F5F3]/80 transition-colors duration-300"
-          style={{ fontSize: 12, maxWidth: '90%' }}
-        >
-          {cap.desc}
-        </p>
+        <span>UNITS 08</span>
+        <span>DAVIDOV — SPEC. NO. 0248</span>
+        <span>FULL-CYCLE / מחזור מלא</span>
       </div>
-    </div>
+
+      {/* Grid */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          gap: 0,
+        }}
+      >
+        {CAPABILITIES.map((cap) => (
+          <ServiceCard key={cap.id} cap={cap} />
+        ))}
+      </div>
+    </section>
   );
 }
