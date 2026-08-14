@@ -192,28 +192,28 @@ function AdvantageRow({ adv, isOpen, onToggle }: { adv: Advantage; isOpen: boole
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full text-right py-7 md:py-8 px-2 md:px-6 flex items-center gap-5 md:gap-8 group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
+        className="w-full text-right py-5 md:py-6 px-2 md:px-4 flex items-center gap-4 md:gap-5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
       >
-        <span className={`font-mono text-lg md:text-xl tabular-nums transition-colors duration-300 ${isOpen ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
+        <span className={`font-mono text-base md:text-lg tabular-nums transition-colors duration-300 ${isOpen ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
           {adv.id}
         </span>
 
         <span className="flex-1 min-w-0">
-          <span className={`block text-[20px] md:text-[26px] font-black leading-tight transition-colors duration-300 ${isOpen ? 'text-white' : 'text-white/75 group-hover:text-white'}`}>
+          <span className={`block text-[18px] md:text-[20px] font-black leading-tight transition-colors duration-300 ${isOpen ? 'text-white' : 'text-white/75 group-hover:text-white'}`}>
             {adv.title}
           </span>
-          <span className={`block text-[14px] md:text-[16px] mt-1 font-medium transition-colors duration-300 ${isOpen ? 'text-white/60' : 'text-white/35'}`}>
+          <span className={`block text-[13px] md:text-[14px] mt-1 font-medium transition-colors duration-300 ${isOpen ? 'text-white/60' : 'text-white/35'}`}>
             {adv.intro}
           </span>
         </span>
 
         <span
-          className={`flex-none w-10 h-10 md:w-12 md:h-12 border flex items-center justify-center transition-all duration-300 ${
+          className={`flex-none w-9 h-9 md:w-10 md:h-10 border flex items-center justify-center transition-all duration-300 ${
             isOpen ? 'bg-[#F5B400] border-[#F5B400] text-[#0A0A0A] rotate-45' : 'border-white/20 text-white/60 group-hover:border-[#F5B400] group-hover:text-[#F5B400]'
           }`}
           aria-hidden="true"
         >
-          <Plus size={20} />
+          <Plus size={18} />
         </span>
       </button>
 
@@ -227,55 +227,39 @@ function AdvantageRow({ adv, isOpen, onToggle }: { adv: Advantage; isOpen: boole
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="px-2 md:px-6 pb-10 md:pb-12 pr-[calc(0.5rem+1.25rem+1.25rem)] md:pr-[calc(1.5rem+1.75rem+2rem)]">
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10">
+            <div className="px-2 md:px-4 pb-8 md:pb-10 pr-[calc(0.5rem+1rem+1rem)] md:pr-[calc(1rem+1.25rem+1.25rem)]">
+              {adv.stat && (
+                <div className="inline-flex items-baseline gap-3 border border-[#F5B400]/40 px-5 py-3 mb-5 relative">
+                  <div className="absolute top-0 left-0 w-2.5 h-2.5 bg-[#F5B400]" />
+                  <span className="font-mono text-[36px] md:text-[42px] font-bold text-[#F5B400] leading-none tabular-nums">
+                    {adv.stat.value}
+                  </span>
+                  <span className="text-white font-bold text-[14px]">{adv.stat.label}</span>
+                </div>
+              )}
 
-                {/* Text */}
-                <div className="max-w-2xl">
-                  {adv.paragraphs.map((p, i) => (
-                    <p key={i} className="text-white/70 text-[16px] md:text-[17px] leading-relaxed font-medium mb-4">
-                      {p}
-                    </p>
+              {adv.paragraphs.map((p, i) => (
+                <p key={i} className="text-white/70 text-[15px] md:text-[16px] leading-relaxed font-medium mb-3">
+                  {p}
+                </p>
+              ))}
+
+              {adv.bullets && (
+                <ul className="mb-4 space-y-2">
+                  {adv.bullets.map((b, i) => (
+                    <li key={i} className="flex items-start gap-3 text-white/70 text-[14px] md:text-[15px] font-medium leading-relaxed">
+                      <span className="mt-[8px] w-[6px] h-[6px] rotate-45 bg-[#F5B400] flex-none" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
                   ))}
+                </ul>
+              )}
 
-                  {adv.bullets && (
-                    <ul className="mb-5 space-y-2.5">
-                      {adv.bullets.map((b, i) => (
-                        <li key={i} className="flex items-start gap-3 text-white/70 text-[15px] md:text-[16px] font-medium leading-relaxed">
-                          <span className="mt-[9px] w-[7px] h-[7px] rotate-45 bg-[#F5B400] flex-none" aria-hidden="true" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {adv.closing && (
-                    <p className="text-white text-[16px] md:text-[17px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-4 mt-6">
-                      {adv.closing}
-                    </p>
-                  )}
-                </div>
-
-                {/* Side: stat + visual placeholder */}
-                <div className="flex flex-col gap-6">
-                  {adv.stat && (
-                    <div className="border border-[#F5B400]/40 p-6 relative">
-                      <div className="absolute top-0 left-0 w-3 h-3 bg-[#F5B400]" />
-                      <div className="font-mono text-[64px] md:text-[72px] font-bold text-[#F5B400] leading-none tabular-nums">
-                        {adv.stat.value}
-                      </div>
-                      <div className="text-white font-bold text-[16px] mt-2">{adv.stat.label}</div>
-                    </div>
-                  )}
-
-                  {/* Image placeholder — to be replaced with a real photo */}
-                  <div className="hidden lg:flex aspect-[4/3] border border-white/10 bg-[repeating-linear-gradient(-45deg,transparent,transparent_10px,rgba(255,255,255,0.03)_10px,rgba(255,255,255,0.03)_11px)] items-center justify-center">
-                    <span className="font-mono text-[10px] tracking-[0.25em] text-white/25 uppercase">
-                      Photo — {adv.id}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              {adv.closing && (
+                <p className="text-white text-[15px] md:text-[16px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-4 mt-4">
+                  {adv.closing}
+                </p>
+              )}
             </div>
           </motion.div>
         )}
@@ -328,21 +312,25 @@ export function Advantages() {
           </motion.p>
         </div>
 
-        {/* Accordion list */}
+        {/* Accordion — two columns on desktop */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="border-t border-white/10"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 items-start"
         >
-          {ADVANTAGES.map((adv) => (
-            <AdvantageRow
-              key={adv.id}
-              adv={adv}
-              isOpen={openId === adv.id}
-              onToggle={() => setOpenId(openId === adv.id ? null : adv.id)}
-            />
+          {[ADVANTAGES.slice(0, 5), ADVANTAGES.slice(5)].map((column, colIdx) => (
+            <div key={colIdx} className="border-t border-white/10">
+              {column.map((adv) => (
+                <AdvantageRow
+                  key={adv.id}
+                  adv={adv}
+                  isOpen={openId === adv.id}
+                  onToggle={() => setOpenId(openId === adv.id ? null : adv.id)}
+                />
+              ))}
+            </div>
           ))}
         </motion.div>
       </div>
