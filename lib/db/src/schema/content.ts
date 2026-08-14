@@ -1,0 +1,90 @@
+import {
+  pgTable,
+  serial,
+  text,
+  boolean,
+  integer,
+  timestamp,
+  jsonb,
+} from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod/v4";
+
+// ---------- Hero Content ----------
+
+export const heroContentTable = pgTable("hero_content", {
+  id: serial("id").primaryKey(),
+  headline: text("headline").notNull(),
+  subheadline: text("subheadline").notNull(),
+  primaryCtaLabel: text("primary_cta_label").notNull(),
+  secondaryCtaLabel: text("secondary_cta_label").notNull(),
+  projectBadge: text("project_badge"),
+  statusIndicators: jsonb("status_indicators")
+    .notNull()
+    .$type<Array<{ stage: string; status: string; isActive: boolean }>>()
+    .default([]),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertHeroContentSchema = createInsertSchema(heroContentTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertHeroContent = z.infer<typeof insertHeroContentSchema>;
+export type HeroContent = typeof heroContentTable.$inferSelect;
+
+// ---------- Positioning Content ----------
+
+export const positioningContentTable = pgTable("positioning_content", {
+  id: serial("id").primaryKey(),
+  headline: text("headline").notNull(),
+  subheadline: text("subheadline").notNull(),
+  tagline: text("tagline").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertPositioningContentSchema = createInsertSchema(
+  positioningContentTable
+).omit({ id: true, updatedAt: true });
+export type InsertPositioningContent = z.infer<typeof insertPositioningContentSchema>;
+export type PositioningContent = typeof positioningContentTable.$inferSelect;
+
+// ---------- Lifecycle Steps ----------
+
+export const lifecycleStepsTable = pgTable("lifecycle_steps", {
+  id: serial("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  labelHe: text("label_he").notNull(),
+  labelEn: text("label_en").notNull(),
+  order: integer("order").notNull(),
+  description: text("description"),
+  isVisible: boolean("is_visible").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertLifecycleStepSchema = createInsertSchema(lifecycleStepsTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertLifecycleStep = z.infer<typeof insertLifecycleStepSchema>;
+export type LifecycleStep = typeof lifecycleStepsTable.$inferSelect;
+
+// ---------- Site Settings ----------
+
+export const siteSettingsTable = pgTable("site_settings", {
+  id: serial("id").primaryKey(),
+  companyName: text("company_name").notNull(),
+  companyTagline: text("company_tagline").notNull(),
+  phone: text("phone").notNull(),
+  email: text("email").notNull(),
+  address: text("address"),
+  logoUrl: text("logo_url"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertSiteSettingsSchema = createInsertSchema(siteSettingsTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertSiteSettings = z.infer<typeof insertSiteSettingsSchema>;
+export type SiteSettings = typeof siteSettingsTable.$inferSelect;

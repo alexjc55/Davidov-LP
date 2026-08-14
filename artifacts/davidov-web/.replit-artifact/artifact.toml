@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "DAVIDOV & CO LTD — Corporate Website"
+description = "Premium corporate website for DAVIDOV & CO LTD, an engineering and full-cycle metal manufacturing company. RTL Hebrew, premium industrial visual identity (black/white/engineering yellow), sophisticated animations, content architecture for future CMS/admin panel. First stage: header, hero, positioning, and project lifecycle sections."
+version = "1.0.0"
+id = "artifacts/davidov-web"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22341
+
+[services.development]
+run = "pnpm --filter @workspace/davidov-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/davidov-web", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/davidov-web/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22341"
+BASE_PATH = "/"

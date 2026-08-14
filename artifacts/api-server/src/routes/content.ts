@@ -1,0 +1,100 @@
+import { Router } from "express";
+import { db } from "@workspace/db";
+import {
+  heroContentTable,
+  positioningContentTable,
+  lifecycleStepsTable,
+  siteSettingsTable,
+} from "@workspace/db";
+import { asc } from "drizzle-orm";
+
+const router = Router();
+
+// GET /api/content/hero
+router.get("/hero", async (req, res) => {
+  try {
+    const rows = await db.select().from(heroContentTable).limit(1);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Hero content not found" });
+    }
+    const row = rows[0];
+    return res.json({
+      headline: row.headline,
+      subheadline: row.subheadline,
+      primaryCtaLabel: row.primaryCtaLabel,
+      secondaryCtaLabel: row.secondaryCtaLabel,
+      projectBadge: row.projectBadge ?? undefined,
+      statusIndicators: row.statusIndicators,
+    });
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch hero content");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/positioning
+router.get("/positioning", async (req, res) => {
+  try {
+    const rows = await db.select().from(positioningContentTable).limit(1);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Positioning content not found" });
+    }
+    const row = rows[0];
+    return res.json({
+      headline: row.headline,
+      subheadline: row.subheadline,
+      tagline: row.tagline,
+    });
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch positioning content");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/lifecycle-steps
+router.get("/lifecycle-steps", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(lifecycleStepsTable)
+      .orderBy(asc(lifecycleStepsTable.order));
+
+    return res.json(
+      rows.map((row) => ({
+        id: row.id,
+        key: row.key,
+        labelHe: row.labelHe,
+        labelEn: row.labelEn,
+        order: row.order,
+        description: row.description ?? null,
+      }))
+    );
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch lifecycle steps");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/settings
+router.get("/settings", async (req, res) => {
+  try {
+    const rows = await db.select().from(siteSettingsTable).limit(1);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Site settings not found" });
+    }
+    const row = rows[0];
+    return res.json({
+      companyName: row.companyName,
+      companyTagline: row.companyTagline,
+      phone: row.phone,
+      email: row.email,
+      address: row.address ?? null,
+      logoUrl: row.logoUrl ?? null,
+    });
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch site settings");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+export default router;

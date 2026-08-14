@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: DAVIDOV & CO LTD — API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: content
+    description: CMS content operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,65 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /content/hero:
+    get:
+      operationId: getHeroContent
+      tags: [content]
+      summary: Get hero section content
+      description: Returns the hero section content for the landing page
+      responses:
+        "200":
+          description: Hero content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HeroContent"
+
+  /content/positioning:
+    get:
+      operationId: getPositioningContent
+      tags: [content]
+      summary: Get positioning section content
+      description: Returns the positioning section content
+      responses:
+        "200":
+          description: Positioning content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PositioningContent"
+
+  /content/lifecycle-steps:
+    get:
+      operationId: listLifecycleSteps
+      tags: [content]
+      summary: List project lifecycle steps
+      description: Returns all project lifecycle steps in order
+      responses:
+        "200":
+          description: List of lifecycle steps
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LifecycleStep"
+
+  /content/settings:
+    get:
+      operationId: getSiteSettings
+      tags: [content]
+      summary: Get site-wide settings
+      description: Returns site-wide settings including contact info, SEO, etc.
+      responses:
+        "200":
+          description: Site settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +95,112 @@ components:
       required:
         - status
 
+    HeroContent:
+      type: object
+      properties:
+        headline:
+          type: string
+          description: Main Hebrew headline
+        subheadline:
+          type: string
+          description: Supporting Hebrew text
+        primaryCtaLabel:
+          type: string
+          description: Primary CTA button text
+        secondaryCtaLabel:
+          type: string
+          description: Secondary CTA button text
+        projectBadge:
+          type: string
+          description: Engineering project badge text (e.g. PROJECT 0248)
+        statusIndicators:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusIndicator"
+      required:
+        - headline
+        - subheadline
+        - primaryCtaLabel
+        - secondaryCtaLabel
+        - statusIndicators
+
+    StatusIndicator:
+      type: object
+      properties:
+        stage:
+          type: string
+          description: Stage name in English
+        status:
+          type: string
+          description: Status text
+        isActive:
+          type: boolean
+      required:
+        - stage
+        - status
+        - isActive
+
+    PositioningContent:
+      type: object
+      properties:
+        headline:
+          type: string
+          description: Main Hebrew positioning headline
+        subheadline:
+          type: string
+          description: Secondary Hebrew positioning statement
+        tagline:
+          type: string
+          description: Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.)
+      required:
+        - headline
+        - subheadline
+        - tagline
+
+    LifecycleStep:
+      type: object
+      properties:
+        id:
+          type: number
+        key:
+          type: string
+          description: Internal key identifier (e.g. crm, ai, engineering)
+        labelHe:
+          type: string
+          description: Hebrew label for the step
+        labelEn:
+          type: string
+          description: English label (for technical terms like CRM, AI)
+        order:
+          type: number
+          description: Display order (1-indexed)
+        description:
+          type: ["string", "null"]
+          description: Optional Hebrew description of this step
+      required:
+        - id
+        - key
+        - labelHe
+        - labelEn
+        - order
+
+    SiteSettings:
+      type: object
+      properties:
+        companyName:
+          type: string
+        companyTagline:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        address:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+      required:
+        - companyName
+        - companyTagline
+        - phone
+        - email

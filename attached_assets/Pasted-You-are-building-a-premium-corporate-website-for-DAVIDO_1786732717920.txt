@@ -1,0 +1,712 @@
+You are building a premium corporate website for DAVIDOV & CO LTD.
+
+IMPORTANT:
+This is NOT a request to create a generic landing page.
+
+The primary goal is to create a sophisticated, premium, highly custom digital experience for a serious engineering and metal manufacturing company.
+
+If the result looks like a typical AI-generated landing page, generic SaaS template, Tilda template, Bootstrap template, or a collection of standard cards, the task has failed.
+
+We could build a simple website in Tilda. We are using Replit specifically because we want something much more sophisticated, custom, interactive and technologically advanced.
+
+==================================================
+1. COMPANY POSITIONING
+==================================================
+
+Company:
+
+DAVIDOV & CO LTD
+
+Existing brand descriptor:
+
+ENGINEERING METAL PROJECTS
+
+Core positioning:
+
+DAVIDOV & CO LTD is a technology-driven engineering and full-cycle metal manufacturing company.
+
+The company does not simply manufacture or install metal structures.
+
+It manages the complete lifecycle of a project:
+
+CRM
+→ AI
+→ PROJECT MANAGEMENT
+→ MEASUREMENTS
+→ ENGINEERING
+→ 3D DESIGN
+→ PRODUCTION
+→ QUALITY CONTROL
+→ LOGISTICS
+→ INSTALLATION
+→ ACCEPTANCE
+
+This complete project lifecycle is the central concept of the website.
+
+The website should communicate:
+
+- engineering precision
+- technological control
+- responsibility
+- scale
+- reliability
+- project management
+- professional human expertise
+- digitalization
+- manufacturing capability
+- control over the entire process
+
+The company should feel like a combination of:
+
+HIGH-END ENGINEERING COMPANY
++
+ARCHITECTURAL / INDUSTRIAL DESIGN STUDIO
++
+MODERN TECHNOLOGY COMPANY
+
+It must NOT feel like a generic metal contractor.
+
+==================================================
+2. LANGUAGE
+==================================================
+
+The entire public website is Hebrew.
+
+Language:
+Hebrew
+
+Locale:
+he-IL
+
+Direction:
+RTL
+
+This must be RTL-FIRST.
+
+Do NOT design an English/LTR website and mirror it afterwards.
+
+Typography, composition, navigation, animations, diagrams, spacing and responsive behavior must all be designed specifically for Hebrew RTL.
+
+English may be used only where it is part of the company's professional identity or technical terminology, for example:
+
+DAVIDOV & CO LTD
+ENGINEERING METAL PROJECTS
+CRM
+AI
+ERP
+SOLIDWORKS
+AutoCAD
+3D
+
+All marketing copy must be natural, professional Israeli Hebrew.
+
+Do NOT perform literal Russian-to-Hebrew translation.
+
+==================================================
+3. VISUAL DIRECTION
+==================================================
+
+The visual direction is:
+
+PREMIUM INDUSTRIAL
++
+ENGINEERING
++
+ARCHITECTURE
++
+TECHNOLOGY
+
+The existing brand uses:
+
+BLACK
+WHITE
+ENGINEERING YELLOW
+
+Use this visual DNA, but modernize it dramatically.
+
+Primary palette:
+
+Near Black:
+#0A0A0A
+
+Warm/Soft White:
+#F5F5F3
+
+Engineering Yellow:
+#F5B400
+
+Neutral greys may be used for technical information and hierarchy.
+
+Do not introduce unnecessary colors.
+
+Do not use purple AI gradients.
+
+Do not use colorful SaaS gradients.
+
+Do not use decorative blobs.
+
+Do not use generic glassmorphism.
+
+Do not use excessive shadows.
+
+Do not make everything rounded.
+
+Do not create a generic grid of cards.
+
+==================================================
+4. IMPORTANT DESIGN PRINCIPLE
+==================================================
+
+The existing visual materials of the company contain:
+
+- large numerical sections
+- black / white / yellow visual language
+- engineering imagery
+- employees
+- measurement work
+- technical drawings
+- construction sites
+- 3D engineering
+- manufacturing
+- installation
+
+Do not simply copy the existing printed presentation/banner design.
+
+Instead:
+
+TAKE ITS VISUAL DNA
+AND TRANSFORM IT INTO A PREMIUM DIGITAL EXPERIENCE.
+
+The existing materials should feel like the starting point of the brand language, not the final design.
+
+==================================================
+5. DESIGN PHILOSOPHY
+==================================================
+
+The website should feel ART-DIRECTED.
+
+Every section should have a reason to exist.
+
+Avoid repetitive layouts.
+
+Do not build:
+
+Hero
+→ three cards
+→ three more cards
+→ testimonials
+→ CTA
+
+Instead, create a visual narrative.
+
+The visitor should feel that they are moving through an actual engineering project.
+
+The website should tell a story:
+
+CLIENT
+↓
+PROJECT
+↓
+MEASUREMENT
+↓
+ENGINEERING
+↓
+3D
+↓
+PRODUCTION
+↓
+QUALITY
+↓
+LOGISTICS
+↓
+INSTALLATION
+↓
+DELIVERY
+
+The scrolling experience itself should communicate this process.
+
+==================================================
+6. TYPOGRAPHY
+==================================================
+
+Use a modern premium Hebrew sans-serif.
+
+Evaluate appropriate Hebrew fonts such as:
+
+Heebo
+Assistant
+or another modern professional Hebrew typeface.
+
+Do not use decorative fonts.
+
+Use:
+
+- very large headlines
+- oversized numbers
+- strong typographic hierarchy
+- short powerful statements
+- generous whitespace
+- small technical labels
+
+Large typography should be one of the main visual tools.
+
+==================================================
+7. MOTION DESIGN
+==================================================
+
+The website must feel alive.
+
+However:
+
+ANIMATION MUST HAVE A PURPOSE.
+
+Do not animate everything.
+
+Use sophisticated, restrained motion such as:
+
+- scroll-triggered reveals
+- image movement
+- technical line animations
+- drawing annotations
+- number transitions
+- progress indicators
+- project lifecycle transitions
+- subtle parallax
+- smooth section transitions
+- image masking
+- technical overlays
+
+Animations should communicate:
+
+engineering
+precision
+process
+technology
+scale
+
+Avoid:
+
+- bouncing elements
+- excessive floating animations
+- cartoon-like effects
+- attention-seeking effects
+- generic AI animations
+
+Motion should feel closer to a premium architectural / engineering website than a startup landing page.
+
+==================================================
+8. TECHNICAL DRAWINGS
+==================================================
+
+Technical drawings are a major part of the company's visual identity.
+
+Do NOT treat them as ordinary downloadable PDFs only.
+
+The future website should be able to visually integrate:
+
+- technical drawings
+- 3D models
+- dimensions
+- engineering annotations
+- assembly drawings
+- drilling maps
+- technical documentation
+
+The visual language should allow drawings to become part of the storytelling.
+
+For example:
+
+3D MODEL
+→
+TECHNICAL DRAWING
+→
+PRODUCTION
+→
+FINAL PRODUCT
+
+This transition can later become an interactive scroll experience.
+
+==================================================
+9. FIRST VISUAL CONCEPT
+==================================================
+
+Before building the entire website, create the foundation and a high-quality visual prototype of the first part of the website.
+
+Build ONLY:
+
+1. Header
+2. Hero
+3. Main positioning section
+4. Project lifecycle / process section
+
+Do not build the rest of the landing page yet.
+
+The purpose of this stage is to establish the visual language.
+
+==================================================
+10. HERO
+==================================================
+
+The hero should communicate:
+
+ENGINEERING
++
+TECHNOLOGY
++
+CONTROL
++
+SCALE
+
+Suggested Hebrew copy:
+
+"הנדסה. ייצור. ניהול.
+הכול תחת קורת גג אחת."
+
+Supporting text:
+
+"חברת הנדסה וייצור טכנולוגית המנהלת פרויקטים בתחום המתכת — משלב המדידות והתכנון ועד לייצור, לוגיסטיקה, התקנה ומסירת הפרויקט."
+
+Primary CTA:
+
+"בואו נדבר על הפרויקט"
+
+Secondary CTA:
+
+"הכירו את שיטת העבודה שלנו"
+
+Do not make this look like a normal marketing hero.
+
+The hero should have a strong visual composition.
+
+Use a large architectural / engineering / construction image if an appropriate real company image is available.
+
+If real source images are not yet available inside the Replit project, DO NOT invent fake company photography.
+
+Create the structure so real photography can be inserted later.
+
+==================================================
+11. HERO VISUAL TREATMENT
+==================================================
+
+Explore a composition combining:
+
+large architectural/industrial photography
+
++
+
+subtle engineering overlays
+
++
+
+technical lines
+
++
+
+coordinates / dimensions
+
++
+
+small project status indicators
+
+For example:
+
+PROJECT 0248
+
+ENGINEERING
+APPROVED
+
+PRODUCTION
+IN PROGRESS
+
+INSTALLATION
+SCHEDULED
+
+These elements must be subtle and sophisticated.
+
+They must NOT look like a cheap sci-fi HUD interface.
+
+==================================================
+12. POSITIONING SECTION
+==================================================
+
+Create a dramatic transition after the hero.
+
+Dark section.
+
+Suggested Hebrew headline:
+
+"לא רק ספק מתכת."
+
+Then:
+
+"שותף הנדסי שמנהל את הפרויקט מקצה לקצה."
+
+Supporting statement:
+
+"מערכת אחת. צוות אחד. אחריות אחת."
+
+The composition should be highly typographic.
+
+Do not create a normal text block.
+
+Use scale, whitespace, motion and visual hierarchy.
+
+==================================================
+13. PROJECT LIFECYCLE
+==================================================
+
+Create a visually sophisticated process visualization.
+
+The process is:
+
+CRM
+→
+AI
+→
+ניהול פרויקט
+→
+מדידות
+→
+הנדסה
+→
+3D
+→
+ייצור
+→
+בקרת איכות
+→
+לוגיסטיקה
+→
+התקנה
+→
+מסירה
+
+This should NOT be a simple row of 11 boxes.
+
+Create an original visual treatment.
+
+For example:
+
+- animated horizontal process
+- vertical process on mobile
+- active stage
+- subtle technical lines
+- progress indicator
+- scroll-driven transitions
+
+The process should feel like a real project moving through a digital production system.
+
+==================================================
+14. ADMINISTRATION ARCHITECTURE
+==================================================
+
+The website will eventually have an administration panel.
+
+Design and architect the project with this in mind from the beginning.
+
+The public website must NOT have its content hardcoded directly inside React components.
+
+Create a clean content architecture that can later support:
+
+Landing Page
+Sections
+Projects
+Media
+Technical Drawings
+Documents
+Contact Information
+Forms
+SEO
+
+The future admin panel will be located at:
+
+/admin
+
+It should eventually support:
+
+- editing section text
+- replacing images
+- uploading images
+- uploading PDFs
+- managing projects
+- managing drawings
+- managing documents
+- changing contact information
+- SEO fields
+- draft / preview / publish
+
+Do not build the complete admin panel in this stage.
+
+But create the architecture so adding it later does not require rewriting the public website.
+
+==================================================
+15. TECHNICAL ARCHITECTURE
+==================================================
+
+Preferred stack:
+
+Frontend:
+React
+TypeScript
+Vite
+
+Backend:
+Node.js
+Express
+TypeScript
+
+Database:
+PostgreSQL
+
+ORM:
+Drizzle
+
+Use a clean component architecture.
+
+Use reusable components where appropriate.
+
+Do not create one huge component containing the entire landing page.
+
+Create clear separation between:
+
+layout
+sections
+content
+data
+animations
+media
+UI components
+
+Use a content/data layer so the future CMS can control the website.
+
+==================================================
+16. RESPONSIVE DESIGN
+==================================================
+
+Desktop and mobile must both be intentionally designed.
+
+Do NOT simply shrink the desktop layout.
+
+The mobile version must have its own composition.
+
+The project lifecycle should become a vertical experience on mobile.
+
+Typography must remain impressive but readable.
+
+Animations must be optimized for mobile.
+
+Avoid heavy effects that hurt performance.
+
+==================================================
+17. PERFORMANCE
+==================================================
+
+The website should feel fast despite its visual richness.
+
+Plan for:
+
+- lazy-loaded images
+- optimized image formats
+- responsive images
+- code splitting where appropriate
+- animation performance
+- avoiding unnecessary JavaScript
+- mobile performance
+
+Do not sacrifice performance for decorative effects.
+
+==================================================
+18. VERY IMPORTANT — QUALITY BAR
+==================================================
+
+The quality target is NOT:
+
+"Looks good for an AI-generated website."
+
+The quality target is:
+
+"Looks like a premium website created by a professional digital design and development studio."
+
+The website should look expensive.
+
+It should feel custom.
+
+It should feel intentional.
+
+It should not look like it came from a template.
+
+If you have to choose between:
+
+A) faster implementation
+
+and
+
+B) stronger visual quality
+
+choose B.
+
+==================================================
+19. DO NOT PROCEED TOO FAR
+==================================================
+
+At this stage:
+
+DO NOT build all 13 advantages.
+
+DO NOT build the full landing page.
+
+DO NOT build the full admin panel.
+
+DO NOT fill the page with placeholder cards.
+
+First establish the visual language with:
+
+HEADER
+HERO
+POSITIONING
+PROJECT LIFECYCLE
+
+Then stop.
+
+We will review the visual result before continuing.
+
+==================================================
+20. BEFORE CODING
+==================================================
+
+Before implementing, think through the visual concept.
+
+Create a short internal implementation plan covering:
+
+- layout concept
+- typography
+- spacing
+- visual hierarchy
+- animation principles
+- responsive behavior
+- component architecture
+
+Then implement the first four sections.
+
+Do not ask unnecessary clarification questions.
+
+Use the requirements above as the source of truth.
+
+==================================================
+FINAL REQUIREMENT
+==================================================
+
+The result must immediately communicate:
+
+"THIS IS NOT A NORMAL METALWORK COMPANY."
+
+It should communicate:
+
+ENGINEERING
+TECHNOLOGY
+CONTROL
+SCALE
+PRECISION
+RESPONSIBILITY
+
+through the visual experience itself, not merely through text.
