@@ -6,126 +6,122 @@ import { Menu, X } from 'lucide-react';
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+
   useEffect(() => {
-    // Enforce RTL
     document.documentElement.dir = 'rtl';
     document.documentElement.lang = 'he';
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 40);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-[#F5F5F3]/95 backdrop-blur-sm shadow-sm py-4 border-b border-black/5'
-            : 'bg-transparent py-8'
+            ? 'bg-[#F5F5F3]/97 backdrop-blur-md border-b border-black/8 py-3 shadow-[0_1px_12px_rgba(0,0,0,0.06)]'
+            : 'bg-[#F5F5F3]/75 backdrop-blur-sm py-5'
         }`}
       >
-        <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-          
-          {/* RTL Start / Visual Right: CTA Button */}
-          <div className="hidden md:flex flex-1 justify-start">
-            <Link 
-              href="#contact" 
-              className="bg-[#0A0A0A] text-white px-8 py-3 text-[15px] font-bold tracking-wide hover:bg-black/80 transition-colors"
+        <div className="container mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+
+          {/* RTL Start / Visual Right: CTA */}
+          <div className="hidden md:flex flex-none">
+            <a
+              href="#contact"
+              className="bg-[#F5B400] text-[#0A0A0A] px-7 py-2.5 text-[14px] font-black tracking-wide hover:bg-[#e0a500] transition-colors whitespace-nowrap"
             >
               בואו נדבר
-            </Link>
+            </a>
           </div>
 
           {/* Center: Logo */}
           <div className="flex-1 flex justify-center">
-            <Link href="/" className="group flex flex-col items-center">
-              <div className="text-xl md:text-2xl font-black tracking-[0.15em] font-sans flex items-center gap-1.5 uppercase text-[#0A0A0A]">
-                DAVIDOV & CO LTD
-                <div className="w-1.5 h-1.5 bg-primary rounded-full group-hover:scale-150 transition-transform"></div>
-              </div>
+            <Link href="/" className="flex items-center">
+              <img
+                src="/logos/logo-dark.png"
+                alt="DAVIDOV & Co. Ltd — Metal engineering works"
+                className="h-9 md:h-10 w-auto object-contain"
+              />
             </Link>
           </div>
 
-          {/* RTL End / Visual Left: Nav Links */}
-          <div className="hidden md:flex flex-1 justify-end gap-10">
-            <a href="#method" className="text-[15px] font-bold text-[#0A0A0A]/80 hover:text-primary transition-colors">
+          {/* RTL End / Visual Left: Nav */}
+          <nav className="hidden md:flex flex-none items-center gap-8">
+            <a href="#method" className="text-[14px] font-bold text-[#0A0A0A] hover:text-[#F5B400] transition-colors">
               שיטת העבודה
             </a>
-            <a href="#projects" className="text-[15px] font-bold text-[#0A0A0A]/80 hover:text-primary transition-colors">
+            <a href="#projects" className="text-[14px] font-bold text-[#0A0A0A] hover:text-[#F5B400] transition-colors">
               פרויקטים
             </a>
-            <a href="#contact" className="text-[15px] font-bold text-[#0A0A0A]/80 hover:text-primary transition-colors">
+            <a href="#contact" className="text-[14px] font-bold text-[#0A0A0A] hover:text-[#F5B400] transition-colors">
               צור קשר
             </a>
-          </div>
+          </nav>
 
-          {/* Mobile Menu Toggle */}
-          <div className="md:hidden flex justify-end flex-1">
-            <button 
+          {/* Mobile Toggle */}
+          <div className="md:hidden flex justify-end flex-none">
+            <button
               onClick={() => setMobileMenuOpen(true)}
-              className="text-[#0A0A0A] p-2"
+              className="text-[#0A0A0A] p-1.5"
+              aria-label="פתח תפריט"
             >
-              <Menu size={28} />
+              <Menu size={26} />
             </button>
           </div>
 
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[60] bg-[#F5F5F3] flex flex-col p-6"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[60] bg-[#0A0A0A] flex flex-col p-8"
           >
-            <div className="flex justify-between items-center mb-16 pt-2">
-              <button 
+            <div className="flex justify-between items-center mb-12">
+              <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-[#0A0A0A] p-2"
+                className="text-white/70 hover:text-white transition-colors p-1"
+                aria-label="סגור תפריט"
               >
-                <X size={32} />
+                <X size={30} />
               </button>
-              <div className="text-xl font-black tracking-widest font-sans flex items-center gap-2">
-                DAVIDOV & CO
-                <div className="w-2 h-2 bg-primary"></div>
-              </div>
+              <img
+                src="/logos/logo-light.png"
+                alt="DAVIDOV & Co. Ltd"
+                className="h-8 w-auto object-contain"
+              />
             </div>
-            
-            <nav className="flex flex-col gap-10 items-center justify-center flex-1 pb-20">
-              <a 
-                href="#method" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-4xl font-black text-[#0A0A0A] hover:text-primary transition-colors"
-              >
-                שיטת העבודה
-              </a>
-              <a 
-                href="#projects" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-4xl font-black text-[#0A0A0A] hover:text-primary transition-colors"
-              >
-                פרויקטים
-              </a>
-              <a 
-                href="#contact" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-4xl font-black text-[#0A0A0A] hover:text-primary transition-colors"
-              >
-                צור קשר
-              </a>
-              <div className="mt-12">
-                <a 
-                  href="#contact" 
+
+            <nav className="flex flex-col gap-8 flex-1 justify-center">
+              {[
+                { href: '#method', label: 'שיטת העבודה' },
+                { href: '#projects', label: 'פרויקטים' },
+                { href: '#contact', label: 'צור קשר' },
+              ].map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="bg-[#0A0A0A] text-white px-12 py-5 text-xl font-bold inline-block"
+                  className="text-[36px] font-black text-white hover:text-[#F5B400] transition-colors leading-none"
+                >
+                  {label}
+                </a>
+              ))}
+              <div className="mt-8 pt-8 border-t border-white/10">
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-block bg-[#F5B400] text-[#0A0A0A] px-10 py-4 text-[18px] font-black"
                 >
                   בואו נדבר
                 </a>
