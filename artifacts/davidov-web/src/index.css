@@ -18,31 +18,29 @@
 }
 
 :root {
-  /* Light mode is default and only theme */
   --background: 60 11% 96%; /* #F5F5F3 */
   --foreground: 0 0% 4%; /* #0A0A0A */
   
-  --border: 0 0% 85%;
+  --border: 0 0% 12%; /* Darker borders for industrial feel */
   
   --primary: 44 100% 48%; /* #F5B400 */
   --primary-foreground: 0 0% 4%;
   
-  --muted: 0 0% 90%;
-  --muted-foreground: 0 0% 40%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 60%;
 
   --app-font-sans: 'Heebo', sans-serif;
   --app-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 .dark {
-  /* Identical to root, site does not have dark mode toggle */
-  --background: 60 11% 96%;
-  --foreground: 0 0% 4%;
-  --border: 0 0% 85%;
+  --background: 0 0% 4%;
+  --foreground: 60 11% 96%;
+  --border: 0 0% 15%;
   --primary: 44 100% 48%;
   --primary-foreground: 0 0% 4%;
-  --muted: 0 0% 90%;
-  --muted-foreground: 0 0% 40%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 60%;
 }
 
 @layer base {
@@ -52,4 +50,52 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
+}
+
+.bg-noise {
+  position: relative;
+}
+.bg-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.text-metallic {
+  background: linear-gradient(170deg, #FFFFFF 0%, #b8b8b8 45%, #7a7a7a 55%, #d1d1d1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-metallic-dark {
+  background: linear-gradient(170deg, #444444 0%, #1a1a1a 45%, #050505 55%, #333333 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Seamless marquee: track holds two identical copies, shift by exactly one copy */
+.marquee-track {
+  animation: marquee-scroll 25s linear infinite;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Hide scrollbar for clean horizontal scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
