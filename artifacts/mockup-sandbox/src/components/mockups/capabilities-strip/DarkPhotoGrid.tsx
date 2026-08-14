@@ -157,27 +157,6 @@ function ServiceCard({ cap }: { cap: typeof CAPABILITIES[number] }) {
           </div>
         </div>
 
-        {/* Arrow button — bottom-left of content zone (inner edge, near photo) */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 22,
-            left: 24,
-            width: 34,
-            height: 34,
-            border: '1px solid #F5B400',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#F5B400',
-            fontSize: 16,
-            transition: 'all .3s ease',
-          }}
-          className="group-hover:bg-[#F5B400] group-hover:text-[#111]"
-        >
-          →
-        </div>
       </div>
 
       {/* ── PHOTO (left side in RTL) ── */}
