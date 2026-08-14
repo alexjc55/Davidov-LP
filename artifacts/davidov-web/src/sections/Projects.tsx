@@ -8,12 +8,80 @@ import type { Project } from '@workspace/api-client-react';
 
 const MIN_PROJECTS_FOR_FILTERS = 4;
 
+type Drawing = NonNullable<Project['technicalDrawings']>[number];
+
+function PdfViewer({ drawing, onClose }: { drawing: Drawing; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[120] bg-black/90 flex flex-col p-3 md:p-6"
+      onClick={onClose}
+      dir="rtl"
+      role="dialog"
+      aria-modal="true"
+      aria-label={drawing.title}
+    >
+      <div
+        className="flex items-center justify-between gap-4 mb-3 flex-none"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-[#F5B400] uppercase flex-none">
+            {drawing.type === 'pdf' ? 'PDF' : 'IMG'}
+          </span>
+          <span className="text-white font-bold text-[15px] truncate">{drawing.title}</span>
+        </div>
+        <div className="flex items-center gap-2 flex-none">
+          <a
+            href={drawing.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:flex h-10 items-center border border-white/20 px-4 font-mono text-[10px] tracking-[0.2em] text-white/70 uppercase hover:border-[#F5B400] hover:text-[#F5B400] transition-colors"
+          >
+            Open ↗
+          </a>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="סגירה"
+            autoFocus
+            className="w-10 h-10 border border-white/20 text-white/70 hover:bg-[#F5B400] hover:border-[#F5B400] hover:text-[#0A0A0A] transition-colors cursor-pointer text-lg"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div className="flex-1 min-h-0 bg-[#141414]" onClick={(e) => e.stopPropagation()}>
+        {drawing.type === 'pdf' ? (
+          <iframe src={drawing.url} title={drawing.title} className="w-full h-full border-0" />
+        ) : (
+          <img src={drawing.url} alt={drawing.title} className="w-full h-full object-contain" />
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const images = useMemo(() => {
     const list = project.gallery?.length ? project.gallery : project.coverImage ? [project.coverImage] : [];
     return list;
   }, [project]);
   const [active, setActive] = useState(0);
+  const [openDrawing, setOpenDrawing] = useState<Drawing | null>(null);
   const drawings = project.technicalDrawings ?? [];
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -166,27 +234,49 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-3">
               TECHNICAL DRAWINGS — שרטוטים טכניים
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {drawings.map((d) => (
-                <a
+                <button
                   key={d.url}
-                  href={d.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 border border-white/10 px-4 py-3 hover:border-[#F5B400] transition-colors duration-300"
+                  type="button"
+                  onClick={() => setOpenDrawing(d)}
+                  className="group text-right border border-white/10 hover:border-[#F5B400] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
                 >
-                  <span className="text-white/80 text-[14px] font-bold group-hover:text-[#F5B400] transition-colors">
-                    {d.title}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">
-                    {d.type === 'pdf' ? 'PDF ↗' : 'IMG ↗'}
-                  </span>
-                </a>
+                  <div className="relative aspect-[4/3] bg-white overflow-hidden">
+                    {d.preview ? (
+                      <img
+                        src={d.preview}
+                        alt={d.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#141414]">
+                        <span className="font-mono text-[11px] tracking-[0.25em] text-white/40 uppercase">
+                          {d.type === 'pdf' ? 'PDF' : 'IMG'}
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute top-0 left-0 bg-[#0A0A0A] px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-[#F5B400] uppercase">
+                      {d.type === 'pdf' ? 'PDF' : 'IMG'}
+                    </div>
+                  </div>
+                  <div className="px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="text-white/80 text-[13px] font-bold group-hover:text-[#F5B400] transition-colors truncate">
+                      {d.title}
+                    </span>
+                    <span className="font-mono text-[10px] text-white/40 flex-none">↗</span>
+                  </div>
+                </button>
               ))}
             </div>
           </div>
         )}
       </motion.div>
+
+      <AnimatePresence>
+        {openDrawing && <PdfViewer drawing={openDrawing} onClose={() => setOpenDrawing(null)} />}
+      </AnimatePresence>
     </motion.div>
   );
 }
@@ -213,9 +303,9 @@ function ProjectCard({
         className="group block w-full text-right cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
       >
         <div className="relative overflow-hidden bg-[#141414] aspect-[4/3]">
-          {project.coverImage ? (
+          {project.coverImage || project.technicalDrawings?.[0]?.preview ? (
             <img
-              src={project.coverImage}
+              src={project.coverImage || project.technicalDrawings?.[0]?.preview || undefined}
               alt={project.title}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"

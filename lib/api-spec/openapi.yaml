@@ -134,6 +134,9 @@ components:
           enum: [image, pdf]
         url:
           type: string
+        preview:
+          type: string
+          nullable: true
       required: [title, type, url]
 
     Project:

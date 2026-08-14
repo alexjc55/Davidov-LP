@@ -17,6 +17,8 @@ export type ProjectTechnicalDrawing = {
   /** "image" — rendered drawing (CAD export, plan, 3D view); "pdf" — document */
   type: "image" | "pdf";
   url: string;
+  /** Rendered preview image of the drawing (e.g. first PDF page) */
+  preview?: string;
 };
 
 export const projectsTable = pgTable("projects", {

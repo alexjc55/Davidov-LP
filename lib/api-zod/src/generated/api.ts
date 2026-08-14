@@ -92,7 +92,8 @@ export const ListProjectsResponseItem = zod.object({
   "technicalDrawings": zod.array(zod.object({
   "title": zod.string(),
   "type": zod.enum(['image', 'pdf']),
-  "url": zod.string()
+  "url": zod.string(),
+  "preview": zod.string().nullish()
 })),
   "year": zod.number().nullish(),
   "projectType": zod.string().nullish(),
@@ -127,7 +128,8 @@ export const GetProjectBySlugResponse = zod.object({
   "technicalDrawings": zod.array(zod.object({
   "title": zod.string(),
   "type": zod.enum(['image', 'pdf']),
-  "url": zod.string()
+  "url": zod.string(),
+  "preview": zod.string().nullish()
 })),
   "year": zod.number().nullish(),
   "projectType": zod.string().nullish(),

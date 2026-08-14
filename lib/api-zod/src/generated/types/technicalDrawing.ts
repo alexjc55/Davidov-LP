@@ -11,4 +11,5 @@ export interface TechnicalDrawing {
   title: string;
   type: TechnicalDrawingType;
   url: string;
+  preview?: string | null;
 }
