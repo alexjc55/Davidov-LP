@@ -3,7 +3,7 @@ import { Hero } from '../sections/Hero';
 import { Positioning } from '../sections/Positioning';
 import { Lifecycle } from '../sections/Lifecycle';
 import { Preloader } from '../components/Preloader';
-import { Marquee } from '../components/Marquee';
+import { CapabilitiesStrip } from '../components/CapabilitiesStrip';
 import { ContactStrip } from '../sections/ContactStrip';
 
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Marquee />
+        <CapabilitiesStrip />
         <Positioning />
         <Lifecycle />
         <ContactStrip />

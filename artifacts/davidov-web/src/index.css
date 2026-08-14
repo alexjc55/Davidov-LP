@@ -79,18 +79,6 @@
   color: transparent;
 }
 
-/* Seamless marquee: track holds two identical copies, shift by exactly one copy */
-.marquee-track {
-  animation: marquee-scroll 25s linear infinite;
-}
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
 /* Hide scrollbar for clean horizontal scrolling */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

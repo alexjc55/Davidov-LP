@@ -3,45 +3,47 @@ import { motion, useScroll, AnimatePresence } from 'framer-motion';
 import { useListLifecycleSteps } from '@workspace/api-client-react';
 import { defaultLifecycleSteps } from '../data/defaults';
 
+// Group the 11 steps into 3 phases so the eye gets natural "chapters"
+// instead of one monotonous list.
+const PHASES = [
+  { title: 'תכנון והנדסה', en: 'PLANNING & ENGINEERING', from: 0, to: 5 },
+  { title: 'ייצור ובקרה', en: 'PRODUCTION & QC', from: 6, to: 7 },
+  { title: 'אספקה והתקנה', en: 'DELIVERY & INSTALLATION', from: 8, to: 10 },
+];
+
+function phaseOf(idx: number) {
+  return PHASES.find(p => idx >= p.from && idx <= p.to) ?? PHASES[PHASES.length - 1];
+}
+
 export function Lifecycle() {
   const { data: steps = defaultLifecycleSteps } = useListLifecycleSteps();
   const [activeStep, setActiveStep] = useState(0);
-  
-  // Create a ref for the container to track scroll progress
+
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start center", "end center"]
   });
 
-  // Automatically update active step based on scroll position inside this section
   useEffect(() => {
     return scrollYProgress.on("change", (latest) => {
-      // Calculate which step should be active based on scroll percentage
       if (steps.length === 0) return;
       const stepIndex = Math.min(
         Math.max(0, Math.floor(latest * steps.length)),
         steps.length - 1
       );
-      // Functional setter keeps a single stable subscription
       setActiveStep(prev => (prev === stepIndex ? prev : stepIndex));
     });
   }, [scrollYProgress, steps.length]);
 
+  const activePhase = phaseOf(activeStep);
+
   return (
     <section className="bg-[#F5F5F3] relative" id="lifecycle" ref={containerRef}>
-      
-      {/* Background large watermark */}
-      <div className="absolute top-20 right-0 pointer-events-none overflow-hidden h-full w-full select-none flex items-center justify-center opacity-[0.03]">
-        <span className="text-[30vw] font-black text-[#0A0A0A] font-mono leading-none tracking-tighter mix-blend-multiply">
-          SYS
-        </span>
-      </div>
+      <div className="container mx-auto px-6 md:px-12 py-32 md:py-44 relative z-10">
 
-      <div className="container mx-auto px-6 md:px-12 py-32 md:py-48 relative z-10">
-        
         {/* Section Header */}
-        <div className="mb-24 md:mb-40 flex flex-col md:flex-row justify-between items-end gap-10">
+        <div className="mb-20 md:mb-28 flex flex-col md:flex-row justify-between items-end gap-10">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -54,7 +56,7 @@ export function Lifecycle() {
               <span className="w-12 h-px bg-[#0A0A0A]/20" />
               <span className="text-[#0A0A0A]/60">LIFECYCLE</span>
             </motion.div>
-            
+
             <motion.h2
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +67,7 @@ export function Lifecycle() {
               מחזור חיי פרויקט
             </motion.h2>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -74,132 +76,158 @@ export function Lifecycle() {
             className="w-full md:w-auto max-w-sm"
           >
             <p className="text-[18px] md:text-[20px] text-[#0A0A0A]/70 font-medium">
-              כל פרויקט עובר <strong className="text-[#0A0A0A]">{steps.length} שלבים קריטיים</strong>. ללא פשרות, בשליטה מלאה, משלב התכנון ועד למסירה בשטח.
+              כל פרויקט עובר <strong className="text-[#0A0A0A]">{steps.length} שלבים</strong> בשלוש פאזות — משלב התכנון ועד למסירה בשטח.
             </p>
           </motion.div>
         </div>
 
         {/* Layout */}
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-32">
-          
-          {/* Right Column (DOM First in RTL) - Step List (~45%) */}
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+
+          {/* Right Column (DOM First in RTL) - Step List */}
           <div className="w-full lg:w-[45%] relative">
             {/* Timeline line */}
-            <div className="absolute top-0 bottom-0 right-[25px] w-[2px] bg-[#0A0A0A]/10 hidden lg:block" />
-            
-            {/* Scroll progress indicator line over the timeline */}
-            <motion.div 
-              className="absolute top-0 right-[25px] w-[2px] bg-[#F5B400] origin-top hidden lg:block z-10"
+            <div className="absolute top-0 bottom-0 right-[25px] w-px bg-[#0A0A0A]/10 hidden lg:block" />
+            <motion.div
+              className="absolute top-0 right-[25px] w-px bg-[#F5B400] origin-top hidden lg:block z-10"
               style={{ scaleY: scrollYProgress, height: '100%' }}
             />
 
-            <div className="flex flex-col gap-0 pb-[30vh]">
+            <div className="flex flex-col pb-[25vh]">
               {steps.map((step, idx) => {
                 const isActive = activeStep === idx;
                 const isPast = activeStep > idx;
-                
-                return (
-                  <button
-                    type="button"
-                    key={step.id}
-                    aria-current={isActive ? 'step' : undefined}
-                    className="relative py-8 cursor-pointer group lg:pr-16 text-right w-full focus-visible:outline-2 focus-visible:outline-[#F5B400]"
-                    onClick={() => {
-                      // Smooth scroll to this item's proportional position
-                      if (containerRef.current) {
-                        const rect = containerRef.current.getBoundingClientRect();
-                        const scrollY = window.scrollY;
-                        const targetY = scrollY + rect.top + (rect.height * (idx / steps.length));
-                        window.scrollTo({ top: targetY - window.innerHeight / 3, behavior: 'smooth' });
-                      }
-                      setActiveStep(idx);
-                    }}
-                  >
-                    {/* Circle Node (Desktop) */}
-                    <div className={`absolute top-1/2 -translate-y-1/2 right-[19px] w-[14px] h-[14px] rounded-none rotate-45 border-2 transition-all duration-300 hidden lg:block z-20 ${
-                      isActive ? 'bg-[#F5B400] border-[#F5B400] scale-125' : 
-                      isPast ? 'bg-[#0A0A0A] border-[#0A0A0A]' : 'bg-[#F5F5F3] border-[#0A0A0A]/20 group-hover:border-[#0A0A0A]/40'
-                    }`} />
+                const phase = phaseOf(idx);
+                const isPhaseStart = phase.from === idx;
 
-                    <div className="flex flex-col">
-                      <div className="flex items-end gap-6 mb-2">
-                        <div className={`font-mono text-xl md:text-2xl transition-all duration-300 tabular-nums leading-none ${isActive ? 'text-[#F5B400] font-bold' : 'text-[#0A0A0A]/30 group-hover:text-[#0A0A0A]/60'}`}>
-                          {String(step.order).padStart(2, '0')}
+                return (
+                  <div key={step.id}>
+                    {/* Phase divider — breaks the monotony of 11 identical rows */}
+                    {isPhaseStart && (
+                      <div className={`flex items-center gap-4 pt-10 pb-4 lg:pr-16 ${idx === 0 ? 'pt-0' : ''}`}>
+                        <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold">
+                          {phase.en}
+                        </span>
+                        <span className="text-[15px] font-black text-[#0A0A0A]">
+                          {phase.title}
+                        </span>
+                        <span className="flex-1 h-px bg-[#0A0A0A]/10" />
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      aria-current={isActive ? 'step' : undefined}
+                      className="relative py-4 cursor-pointer group lg:pr-16 text-right w-full focus-visible:outline-2 focus-visible:outline-[#F5B400]"
+                      onClick={() => {
+                        if (containerRef.current) {
+                          const rect = containerRef.current.getBoundingClientRect();
+                          const scrollY = window.scrollY;
+                          const targetY = scrollY + rect.top + (rect.height * (idx / steps.length));
+                          window.scrollTo({ top: targetY - window.innerHeight / 3, behavior: 'smooth' });
+                        }
+                        setActiveStep(idx);
+                      }}
+                    >
+                      {/* Node */}
+                      <div className={`absolute top-1/2 -translate-y-1/2 right-[21px] w-[9px] h-[9px] rotate-45 transition-all duration-500 hidden lg:block z-20 ${
+                        isActive ? 'bg-[#F5B400] scale-125' :
+                        isPast ? 'bg-[#0A0A0A]/60' : 'bg-[#F5F5F3] border border-[#0A0A0A]/25 group-hover:border-[#0A0A0A]/50'
+                      }`} />
+
+                      <div className="flex flex-col">
+                        <div className="flex items-center gap-5">
+                          <div className={`font-mono text-base md:text-lg transition-colors duration-500 tabular-nums leading-none ${isActive ? 'text-[#F5B400] font-bold' : 'text-[#0A0A0A]/30 group-hover:text-[#0A0A0A]/60'}`}>
+                            {String(step.order).padStart(2, '0')}
+                          </div>
+                          <h4 className={`text-xl md:text-2xl transition-colors duration-500 leading-none ${isActive ? 'text-[#0A0A0A] font-black' : 'text-[#0A0A0A]/45 font-bold group-hover:text-[#0A0A0A]/70'}`}>
+                            {step.labelHe}
+                          </h4>
                         </div>
-                        <h4 className={`text-2xl md:text-3xl transition-all duration-300 leading-none ${isActive ? 'text-[#0A0A0A] font-black' : 'text-[#0A0A0A]/40 font-bold group-hover:text-[#0A0A0A]/70'}`}>
-                          {step.labelHe}
-                        </h4>
+
+                        {/* Mobile description (accordion style) */}
+                        <div className="lg:hidden overflow-hidden">
+                          <AnimatePresence>
+                            {isActive && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.35, ease: 'easeOut' }}
+                              >
+                                <p className="text-[#0A0A0A]/70 leading-relaxed font-medium pt-3 pb-1">
+                                  {step.description}
+                                </p>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
                       </div>
-                      
-                      {/* Mobile description (accordion style) */}
-                      <div className="lg:hidden mt-4 overflow-hidden">
-                        <AnimatePresence>
-                          {isActive && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <p className="text-[#0A0A0A]/70 leading-relaxed font-medium mb-2">
-                                {step.description}
-                              </p>
-                              <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#F5B400] font-bold">
-                                {step.labelEn}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    </div>
-                  </button>
+                    </button>
+                  </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Left Column - Detail Panel (~55%) (Desktop Sticky) */}
-          <div className="hidden lg:block w-[55%] sticky top-[25vh] h-[60vh] max-h-[600px]">
-            <AnimatePresence mode="wait">
-              {activeStep >= 0 && steps[activeStep] && (
+          {/* Left Column - Detail Panel (Desktop Sticky) — light, calm card */}
+          <div className="hidden lg:block w-[55%] sticky top-[28vh] h-[46vh] max-h-[480px]">
+            <div className="relative h-full bg-white border border-[#0A0A0A]/10 overflow-hidden">
+              {/* Yellow phase progress bar on top */}
+              <div className="absolute top-0 right-0 left-0 h-[3px] bg-[#0A0A0A]/5">
+                <motion.div
+                  className="h-full bg-[#F5B400] origin-right"
+                  animate={{ scaleX: (activeStep + 1) / steps.length }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                  style={{ width: '100%' }}
+                />
+              </div>
+
+              <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStep}
-                  initial={{ opacity: 0, x: -40, filter: 'blur(10px)' }}
-                  animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, x: 40, filter: 'blur(10px)' }}
-                  transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
-                  className="bg-[#0A0A0A] text-[#F5F5F3] h-full p-16 flex flex-col justify-between relative overflow-hidden bg-noise group"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className="h-full p-12 xl:p-16 flex flex-col justify-between"
                 >
-                  {/* Big background number */}
-                  <div className="absolute -bottom-10 left-10 text-[200px] font-black text-white/5 leading-none tabular-nums font-mono select-none group-hover:scale-110 transition-transform duration-1000">
-                    {String(steps[activeStep].order).padStart(2, '0')}
+                  {/* Big quiet number */}
+                  <div className="absolute -bottom-8 left-8 text-[180px] font-black text-[#0A0A0A]/[0.04] leading-none tabular-nums font-mono select-none pointer-events-none">
+                    {String(steps[activeStep]?.order ?? 1).padStart(2, '0')}
                   </div>
-                  
-                  {/* Accent geometry */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#F5B400] opacity-0 group-hover:opacity-10 transition-opacity duration-700" />
 
                   <div>
-                    <div className="font-mono text-xs text-[#F5B400] tracking-[0.25em] uppercase mb-8 flex items-center gap-3">
-                      <span className="w-2 h-2 bg-[#F5B400] block" />
-                      {steps[activeStep].labelEn}
+                    <div className="flex items-center gap-3 mb-8">
+                      <span className="font-mono text-[11px] text-[#F5B400] tracking-[0.25em] uppercase font-bold">
+                        {activePhase.en}
+                      </span>
+                      <span className="w-8 h-px bg-[#0A0A0A]/15" />
+                      <span className="font-mono text-[11px] text-[#0A0A0A]/40 tracking-[0.25em] uppercase">
+                        {steps[activeStep]?.labelEn}
+                      </span>
                     </div>
-                    
-                    <h3 className="text-[48px] font-black text-white mb-8 leading-[1.1] text-metallic">
-                      {steps[activeStep].labelHe}
+
+                    <h3 className="text-[40px] xl:text-[48px] font-black text-[#0A0A0A] mb-6 leading-[1.1]">
+                      {steps[activeStep]?.labelHe}
                     </h3>
-                    
-                    <p className="text-[22px] text-white/70 leading-relaxed font-medium max-w-md">
-                      {steps[activeStep].description}
+
+                    <p className="text-[20px] xl:text-[22px] text-[#0A0A0A]/65 leading-relaxed font-medium max-w-md">
+                      {steps[activeStep]?.description}
                     </p>
                   </div>
-                  
-                  <div className="flex items-center gap-4 mt-auto z-10 pt-10 border-t border-white/10">
-                    <span className="text-white/40 font-mono text-sm tracking-widest uppercase">Stage Status:</span>
-                    <span className="text-[#F5B400] font-mono text-sm font-bold tracking-widest uppercase">Active</span>
+
+                  <div className="flex items-center justify-between mt-auto pt-8 border-t border-[#0A0A0A]/10 relative z-10">
+                    <span className="text-[#0A0A0A]/40 font-mono text-xs tracking-widest uppercase">
+                      שלב {String(steps[activeStep]?.order ?? 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
+                    </span>
+                    <span className="text-[#0A0A0A] font-black text-sm">
+                      {activePhase.title}
+                    </span>
                   </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
+              </AnimatePresence>
+            </div>
           </div>
 
         </div>
