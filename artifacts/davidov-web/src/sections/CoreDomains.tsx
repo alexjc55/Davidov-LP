@@ -27,7 +27,7 @@ function DomainBlock({ domain, index, isLast }: { domain: CoreDomain; index: num
       >
         {/* Text */}
         <div className={imageFirst ? 'lg:order-2' : ''}>
-          <div className="flex items-center gap-3 md:gap-4 mb-5">
+          <div className="flex items-center gap-4 mb-5">
             <span className="font-mono text-[14px] md:text-[13px] text-[#F5B400] tracking-[0.2em] whitespace-nowrap flex-none">{number}</span>
             <span className="w-6 md:w-10 h-px bg-[#F5B400]/60 flex-none" />
             <span className="font-mono text-[13px] md:text-[11px] tracking-[0.3em] uppercase text-white/40 group-hover:text-[#F5B400] transition-colors duration-500">
@@ -130,7 +130,7 @@ export function CoreDomains() {
           transition={{ duration: 0.7 }}
           className="mb-14 lg:mb-20"
         >
-          <div className="flex items-center gap-3 md:gap-4 mb-6 font-mono text-[11px] md:text-sm text-[#F5B400] tracking-widest md:tracking-[0.2em] flex-wrap">
+          <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#F5B400] tracking-[0.2em] flex-wrap">
             <span className="whitespace-nowrap flex-none">{'{ 03 }'}</span>
             <span className="w-8 md:w-12 h-px bg-[#F5B400] flex-none" />
             <span className="font-mono uppercase text-white/40">

@@ -179,8 +179,16 @@
 /* ── MOBILE: 2 columns, photo top / content bottom ── */
 @media (max-width: 767px) {
   .caps-meta {
-    padding: 14px 20px;
+    padding: 12px 20px;
     font-size: 9px;
+    letter-spacing: 0.14em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .caps-meta span {
+    white-space: nowrap;
   }
 
   .caps-grid {

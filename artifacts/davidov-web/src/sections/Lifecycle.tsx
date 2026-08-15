@@ -93,7 +93,7 @@ export function Lifecycle() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-3 md:gap-4 uppercase flex-wrap"
+              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase flex-wrap"
             >
               <span className="whitespace-nowrap flex-none">{'{ 05 }'}</span>
               <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />
@@ -149,7 +149,7 @@ export function Lifecycle() {
                   <div key={step.order}>
                     {/* Phase divider — breaks the monotony of 11 identical rows */}
                     {isPhaseStart && (
-                      <div className={`flex items-center gap-3 md:gap-4 pt-10 pb-4 lg:pr-16 ${idx === 0 ? 'pt-0' : ''}`}>
+                      <div className={`flex items-center gap-4 pt-10 pb-4 lg:pr-16 ${idx === 0 ? 'pt-0' : ''}`}>
                         <span className="font-mono text-[13px] md:text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold flex-none whitespace-nowrap">
                           {phase.en}
                         </span>

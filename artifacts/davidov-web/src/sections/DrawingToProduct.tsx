@@ -46,7 +46,7 @@ export function DrawingToProduct() {
           transition={{ duration: 0.7 }}
           className="mb-10 lg:mb-14"
         >
-          <div className="flex items-center gap-3 md:gap-4 mb-5 font-mono text-[11px] md:text-sm text-[#F5B400] tracking-widest md:tracking-[0.2em] flex-wrap">
+          <div className="flex items-center gap-4 mb-5 font-mono text-sm text-[#F5B400] tracking-[0.2em] flex-wrap">
             <span className="whitespace-nowrap flex-none">{'{ 06 }'}</span>
             <span className="w-8 md:w-12 h-px bg-[#F5B400] flex-none" />
             <span className="font-mono uppercase text-white/40">
@@ -88,7 +88,7 @@ export function DrawingToProduct() {
                   <span className="text-[#F5B400] group-hover:scale-110 transition-transform duration-300 origin-center flex-none">
                     <StageIcon stage={s.stage} title={s.title} />
                   </span>
-                  <span className="font-mono text-[11px] md:text-[10px] tracking-widest md:tracking-[0.25em] uppercase text-white/35 pt-1 text-left">
+                  <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/35 pt-1 text-left">
                     {String(i + 1).padStart(2, '0')} / {STAGE_LABELS[s.stage] ?? s.stage}
                   </span>
                 </div>

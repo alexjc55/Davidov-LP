@@ -38,7 +38,7 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-3 md:gap-4 uppercase flex-wrap"
+              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-4 uppercase flex-wrap"
             >
               <span className="whitespace-nowrap flex-none">{'{ 02 }'}</span>
               <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />

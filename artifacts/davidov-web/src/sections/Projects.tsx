@@ -402,7 +402,7 @@ export function Projects() {
           transition={{ duration: 0.7 }}
           className="mb-10 lg:mb-12"
         >
-          <div className="flex items-center gap-3 md:gap-4 mb-4 font-mono text-[11px] md:text-sm text-[#F5B400] tracking-widest md:tracking-[0.2em] flex-wrap">
+          <div className="flex items-center gap-4 mb-4 font-mono text-sm text-[#F5B400] tracking-[0.2em] flex-wrap">
             <span className="whitespace-nowrap flex-none">{'{ 08 }'}</span>
             <span className="w-8 md:w-12 h-px bg-[#F5B400] flex-none" />
             <span className="font-mono uppercase text-[#0A0A0A]/40">
@@ -440,7 +440,7 @@ export function Projects() {
         {/* Grid / empty state */}
         {isLoading ? null : visible.length === 0 ? (
           <div className="border border-[#0A0A0A]/10 py-16 px-8 text-center">
-            <div className="font-mono text-[11px] tracking-widest md:tracking-[0.25em] uppercase text-[#B8890A] mb-4">
+            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#B8890A] mb-4">
               PORTFOLIO — IN PREPARATION
             </div>
             <p className="text-[#0A0A0A]/60 text-[17px] font-medium max-w-md mx-auto leading-relaxed">

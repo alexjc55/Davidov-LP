@@ -67,7 +67,7 @@ export function CapabilityStats() {
           transition={{ duration: 0.7 }}
           className="mb-14 lg:mb-18"
         >
-          <div className="flex items-center gap-3 md:gap-4 mb-6 font-mono text-[11px] md:text-sm text-[#B8890A] tracking-widest md:tracking-[0.2em] flex-wrap">
+          <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#B8890A] tracking-[0.2em] flex-wrap">
             <span className="whitespace-nowrap flex-none">{'{ 04 }'}</span>
             <span className="w-8 md:w-12 h-px bg-[#B8890A] flex-none" />
             <span className="font-mono uppercase text-black/40">
