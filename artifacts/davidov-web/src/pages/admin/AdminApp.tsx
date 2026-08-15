@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { adminApi, ApiError } from './api';
 import { collections, singletons, settingsGroups, type CollectionConfig, type Field } from './config';
 import { FieldInput, prepareValues, btnCls, btnGhostCls, inputCls, type FormValues } from './fields';
+import { AdminLangProvider, useAdminLang, useT } from './i18n';
 
 // Simple, functional admin panel. Not part of the public design system on purpose.
 
@@ -46,6 +47,7 @@ const NAV: NavGroup[] = [
 ];
 
 function Login({ onSuccess }: { onSuccess: () => void }) {
+  const t = useT();
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -63,10 +65,10 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
           } catch (err) {
             setError(
               err instanceof ApiError && err.status === 503
-                ? 'סיסמת מנהל לא הוגדרה במערכת (ADMIN_PASSWORD).'
+                ? t('סיסמת מנהל לא הוגדרה במערכת (ADMIN_PASSWORD).')
                 : err instanceof ApiError && err.status === 429
-                  ? 'יותר מדי ניסיונות. נסו שוב מאוחר יותר.'
-                  : 'סיסמה שגויה.'
+                  ? t('יותר מדי ניסיונות. נסו שוב מאוחר יותר.')
+                  : t('סיסמה שגויה.')
             );
           } finally {
             setBusy(false);
@@ -74,18 +76,18 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
         }}
       >
         <div className="font-mono text-[11px] tracking-[0.25em] text-[#B8890A] mb-2">DAVIDOV — ADMIN</div>
-        <h1 className="text-[22px] font-black text-black mb-6">כניסת מנהל</h1>
+        <h1 className="text-[22px] font-black text-black mb-6">{t('כניסת מנהל')}</h1>
         <input
           type="password"
           className={inputCls}
-          placeholder="סיסמה"
+          placeholder={t('סיסמה')}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoFocus
         />
         {error && <div className="text-red-600 text-[13px] mt-2">{error}</div>}
         <button type="submit" className={`${btnCls} w-full mt-4`} disabled={busy || password.length === 0}>
-          {busy ? 'מתחבר…' : 'כניסה'}
+          {busy ? t('מתחבר…') : t('כניסה')}
         </button>
       </form>
     </div>
@@ -93,6 +95,7 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
 }
 
 function CollectionPanel({ config }: { config: CollectionConfig }) {
+  const t = useT();
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const [editing, setEditing] = useState<Record<string, unknown> | 'new' | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -103,7 +106,7 @@ function CollectionPanel({ config }: { config: CollectionConfig }) {
 
   useEffect(() => {
     setEditing(null);
-    reload().catch(() => setMessage('טעינה נכשלה'));
+    reload().catch(() => setMessage(t('טעינה נכשלה')));
   }, [reload]);
 
   const move = async (idx: number, dir: -1 | 1) => {
@@ -120,9 +123,9 @@ function CollectionPanel({ config }: { config: CollectionConfig }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-[20px] font-black text-black">{config.title}</h2>
+        <h2 className="text-[20px] font-black text-black">{t(config.title)}</h2>
         <button className={btnCls} onClick={() => setEditing('new')}>
-          + הוספה
+          {t('+ הוספה')}
         </button>
       </div>
       {message && <div className="text-red-600 text-[13px] mb-3">{message}</div>}
@@ -141,7 +144,7 @@ function CollectionPanel({ config }: { config: CollectionConfig }) {
           onDelete={
             editing !== 'new' && config.canDelete
               ? async () => {
-                  if (!window.confirm('למחוק פריט זה? פעולה זו אינה הפיכה.')) return;
+                  if (!window.confirm(t('למחוק פריט זה? פעולה זו אינה הפיכה.'))) return;
                   await adminApi.remove(config.key, Number((editing as Record<string, unknown>).id));
                   setEditing(null);
                   await reload();
@@ -165,7 +168,7 @@ function CollectionPanel({ config }: { config: CollectionConfig }) {
                   className={`text-[11px] font-mono px-2 py-1 border cursor-pointer ${
                     r[publishedKey] ? 'border-green-600 text-green-700' : 'border-black/20 text-black/40'
                   }`}
-                  title="לחיצה משנה סטטוס פרסום"
+                  title={t('לחיצה משנה סטטוס פרסום')}
                   onClick={async () => {
                     await adminApi.update(config.key, Number(r.id), { [publishedKey]: !r[publishedKey] });
                     await reload();
@@ -175,21 +178,21 @@ function CollectionPanel({ config }: { config: CollectionConfig }) {
                 </button>
               )}
               <div className="flex gap-1">
-                <button className={btnGhostCls} disabled={idx === 0} onClick={() => move(idx, -1)} title="למעלה">
+                <button className={btnGhostCls} disabled={idx === 0} onClick={() => move(idx, -1)} title={t('למעלה')}>
                   ↑
                 </button>
                 <button
                   className={btnGhostCls}
                   disabled={idx === rows.length - 1}
                   onClick={() => move(idx, 1)}
-                  title="למטה"
+                  title={t('למטה')}
                 >
                   ↓
                 </button>
               </div>
             </div>
           ))}
-          {rows.length === 0 && <div className="px-4 py-6 text-black/40 text-[13px]">אין פריטים.</div>}
+          {rows.length === 0 && <div className="px-4 py-6 text-black/40 text-[13px]">{t('אין פריטים.')}</div>}
         </div>
       )}
     </div>
@@ -209,6 +212,7 @@ function EntityForm({
   onCancel: () => void;
   onDelete?: () => Promise<void>;
 }) {
+  const t = useT();
   const [values, setValues] = useState<FormValues>(() => ({ ...initial }));
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -229,8 +233,8 @@ function EntityForm({
         } catch (err) {
           setErrors([
             err instanceof ApiError && err.status === 400
-              ? 'שגיאת ולידציה — בדקו את השדות.'
-              : 'שמירה נכשלה.',
+              ? t('שגיאת ולידציה — בדקו את השדות.')
+              : t('שמירה נכשלה.'),
           ]);
         } finally {
           setBusy(false);
@@ -241,29 +245,29 @@ function EntityForm({
         <div key={f.name}>
           {f.type !== 'boolean' && (
             <label className="block text-[13px] font-black text-black mb-1.5">
-              {f.label}
+              {t(f.label)}
               {f.required && <span className="text-[#B8890A]"> *</span>}
             </label>
           )}
           <FieldInput field={f} value={values[f.name]} onChange={(v) => setValues((s) => ({ ...s, [f.name]: v }))} />
           {f.hint && f.type !== 'json' && (
-            <div className="text-black/45 text-[12px] mt-1">{f.hint}</div>
+            <div className="text-black/45 text-[12px] mt-1">{t(f.hint)}</div>
           )}
         </div>
       ))}
       {errors.length > 0 && (
         <div className="text-red-600 text-[13px] space-y-1">
           {errors.map((e) => (
-            <div key={e}>{e}</div>
+            <div key={e}>{e.startsWith('שדה חובה: ') ? `${t('שדה חובה')}: ${t(e.slice(11))}` : t(e)}</div>
           ))}
         </div>
       )}
       <div className="flex gap-2 pt-2 border-t border-black/10">
         <button type="submit" className={btnCls} disabled={busy}>
-          {busy ? 'שומר…' : 'שמירה'}
+          {busy ? t('שומר…') : t('שמירה')}
         </button>
         <button type="button" className={btnGhostCls} onClick={onCancel}>
-          חזרה
+          {t('חזרה')}
         </button>
         {onDelete && (
           <button
@@ -271,16 +275,17 @@ function EntityForm({
             className="mr-auto px-3 py-1.5 border border-red-300 text-red-600 text-[12px] font-bold hover:bg-red-50 cursor-pointer"
             onClick={onDelete}
           >
-            מחיקה
+            {t('מחיקה')}
           </button>
         )}
-        {saved && <span className="text-green-700 text-[13px] self-center">נשמר.</span>}
+        {saved && <span className="text-green-700 text-[13px] self-center">{t('נשמר.')}</span>}
       </div>
     </form>
   );
 }
 
 function SingletonPanel({ name, title, fields }: { name: string; title: string; fields: Field[] }) {
+  const t = useT();
   const [initial, setInitial] = useState<FormValues | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -289,14 +294,14 @@ function SingletonPanel({ name, title, fields }: { name: string; title: string; 
     adminApi
       .getSingleton(name)
       .then((r) => setInitial(r as FormValues))
-      .catch(() => setError('טעינה נכשלה'));
+      .catch(() => setError(t('טעינה נכשלה')));
   }, [name]);
 
   if (error) return <div className="text-red-600">{error}</div>;
-  if (!initial) return <div className="text-black/40 text-[13px]">טוען…</div>;
+  if (!initial) return <div className="text-black/40 text-[13px]">{t('טוען…')}</div>;
   return (
     <div>
-      <h2 className="text-[20px] font-black text-black mb-5">{title}</h2>
+      <h2 className="text-[20px] font-black text-black mb-5">{t(title)}</h2>
       <EntityForm
         fields={fields}
         initial={initial}
@@ -312,6 +317,7 @@ function SingletonPanel({ name, title, fields }: { name: string; title: string; 
 const LEAD_STATUSES = ['new', 'contacted', 'inProgress', 'closed'] as const;
 
 function LeadsPanel() {
+  const t = useT();
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const reload = useCallback(async () => setRows(await adminApi.leads()), []);
   useEffect(() => {
@@ -320,7 +326,7 @@ function LeadsPanel() {
 
   return (
     <div>
-      <h2 className="text-[20px] font-black text-black mb-5">פניות (Leads)</h2>
+      <h2 className="text-[20px] font-black text-black mb-5">{t('פניות (Leads)')}</h2>
       <div className="border border-black/10 divide-y divide-black/10 bg-white">
         {rows.map((r) => (
           <div key={String(r.id)} className="px-4 py-3 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
@@ -342,7 +348,7 @@ function LeadsPanel() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  קובץ מצורף
+                  {t('קובץ מצורף')}
                 </a>
               )}
             </div>
@@ -364,13 +370,15 @@ function LeadsPanel() {
             </div>
           </div>
         ))}
-        {rows.length === 0 && <div className="px-4 py-6 text-black/40 text-[13px]">אין פניות.</div>}
+        {rows.length === 0 && <div className="px-4 py-6 text-black/40 text-[13px]">{t('אין פניות.')}</div>}
       </div>
     </div>
   );
 }
 
-export default function AdminApp() {
+function AdminInner() {
+  const t = useT();
+  const { lang, setLang } = useAdminLang();
   const [auth, setAuth] = useState<boolean | null>(null);
   const [active, setActive] = useState('singleton:hero');
 
@@ -413,14 +421,27 @@ export default function AdminApp() {
                 }`}
                 onClick={() => setActive(item.id)}
               >
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
           </div>
         ))}
         <div className="pt-4 border-t border-white/10 space-y-2">
+          <div className="flex gap-1 mb-1">
+            {(['he', 'ru'] as const).map((l) => (
+              <button
+                key={l}
+                className={`text-[11px] font-mono px-2 py-1 border cursor-pointer ${
+                  lang === l ? 'border-[#F5B400] text-[#F5B400]' : 'border-white/20 text-white/50 hover:text-white'
+                }`}
+                onClick={() => setLang(l)}
+              >
+                {l === 'he' ? 'עברית' : 'РУС'}
+              </button>
+            ))}
+          </div>
           <a href={import.meta.env.BASE_URL} className="block text-[12px] text-white/50 hover:text-white">
-            ← לאתר
+            {t('← לאתר')}
           </a>
           <button
             className="text-[12px] text-white/50 hover:text-white cursor-pointer"
@@ -429,7 +450,7 @@ export default function AdminApp() {
               setAuth(false);
             }}
           >
-            יציאה
+            {t('יציאה')}
           </button>
         </div>
       </aside>
@@ -437,5 +458,13 @@ export default function AdminApp() {
       {/* Content */}
       <main className="flex-1 p-6 lg:p-10 max-w-4xl">{panel}</main>
     </div>
+  );
+}
+
+export default function AdminApp() {
+  return (
+    <AdminLangProvider>
+      <AdminInner />
+    </AdminLangProvider>
   );
 }

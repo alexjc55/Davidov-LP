@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Field } from './config';
+import { useT } from './i18n';
 import { adminApi } from './api';
 
 // Shared styles — plain, functional admin look (brand accents only).
@@ -21,6 +22,7 @@ function UploadControl({
   accept: string;
   onChange: (url: string) => void;
 }) {
+  const t = useT();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +43,7 @@ function UploadControl({
           disabled={busy}
           onClick={() => ref.current?.click()}
         >
-          {busy ? 'מעלה…' : 'העלאה'}
+          {busy ? t('מעלה…') : t('העלאה')}
         </button>
         <input
           ref={ref}
@@ -58,7 +60,7 @@ function UploadControl({
               const { url } = await adminApi.upload(f);
               onChange(url);
             } catch {
-              setError('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP/PDF) וגודל (עד 15MB).');
+              setError(t('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP/PDF) וגודל (עד 15MB).'));
             } finally {
               setBusy(false);
             }
@@ -152,6 +154,7 @@ export function FieldInput({
 }
 
 function ImageListInput({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const t = useT();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -168,13 +171,13 @@ function ImageListInput({ value, onChange }: { value: string[]; onChange: (v: st
         <div key={`${url}-${i}`} className="flex items-center gap-2 border border-black/10 p-2">
           <img src={url} alt="" className="h-14 w-20 object-cover border border-black/10 shrink-0" />
           <span className="flex-1 text-[11px] font-mono text-black/50 break-all" dir="ltr">{url}</span>
-          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title="למעלה">↑</button>
-          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title="למטה">↓</button>
-          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>הסרה</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title={t('למעלה')}>↑</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title={t('למטה')}>↓</button>
+          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>{t('הסרה')}</button>
         </div>
       ))}
       <button type="button" className={btnGhostCls} disabled={busy} onClick={() => ref.current?.click()}>
-        {busy ? 'מעלה…' : '+ הוספת תמונה'}
+        {busy ? t('מעלה…') : t('+ הוספת תמונה')}
       </button>
       <input
         ref={ref}
@@ -196,7 +199,7 @@ function ImageListInput({ value, onChange }: { value: string[]; onChange: (v: st
             }
             onChange([...value, ...urls]);
           } catch {
-            setError('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP) וגודל (עד 15MB).');
+            setError(t('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP) וגודל (עד 15MB).'));
           } finally {
             setBusy(false);
           }
@@ -210,6 +213,7 @@ function ImageListInput({ value, onChange }: { value: string[]; onChange: (v: st
 type Drawing = { title: string; url: string; type: 'pdf' | 'image'; preview?: string };
 
 function DrawingListInput({ value, onChange }: { value: Drawing[]; onChange: (v: Drawing[]) => void }) {
+  const t = useT();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -236,20 +240,20 @@ function DrawingListInput({ value, onChange }: { value: Drawing[]; onChange: (v:
             <input
               className={inputCls}
               value={d.title}
-              placeholder="שם השרטוט (למשל: תוכנית מעקה — קומה 2)"
+              placeholder={t('שם השרטוט (למשל: תוכנית מעקה — קומה 2)')}
               onChange={(e) => update(i, { title: e.target.value })}
             />
             <a href={d.url} target="_blank" rel="noreferrer" className="block mt-1 text-[11px] font-mono text-[#B8890A] underline truncate" dir="ltr">
               {d.url}
             </a>
           </div>
-          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title="למעלה">↑</button>
-          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title="למטה">↓</button>
-          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>הסרה</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title={t('למעלה')}>↑</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title={t('למטה')}>↓</button>
+          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>{t('הסרה')}</button>
         </div>
       ))}
       <button type="button" className={btnGhostCls} disabled={busy} onClick={() => ref.current?.click()}>
-        {busy ? 'מעלה…' : '+ הוספת שרטוט (PDF / תמונה)'}
+        {busy ? t('מעלה…') : t('+ הוספת שרטוט (PDF / תמונה)')}
       </button>
       <input
         ref={ref}
@@ -277,7 +281,7 @@ function DrawingListInput({ value, onChange }: { value: Drawing[]; onChange: (v:
             }
             onChange([...value, ...added]);
           } catch {
-            setError('העלאה נכשלה — בדקו סוג קובץ (PDF/JPG/PNG/WEBP) וגודל (עד 15MB).');
+            setError(t('העלאה נכשלה — בדקו סוג קובץ (PDF/JPG/PNG/WEBP) וגודל (עד 15MB).'));
           } finally {
             setBusy(false);
           }
@@ -297,6 +301,7 @@ function PairListInput({
   onChange: (v: Record<string, string>[]) => void;
   pairs: NonNullable<Field['pairs']>;
 }) {
+  const t = useT();
   const [k1, k2] = pairs.keys;
   const [l1, l2] = pairs.labels;
   const [p1, p2] = pairs.placeholders ?? ['', ''];
@@ -315,27 +320,28 @@ function PairListInput({
         <div key={i} className="flex items-center gap-2 border border-black/10 p-2">
           <div className="flex-1 grid grid-cols-2 gap-2">
             <div>
-              <div className="text-[11px] text-black/40 mb-0.5">{l1}</div>
-              <input className={inputCls} value={row[k1] ?? ''} placeholder={p1} onChange={(e) => update(i, k1, e.target.value)} />
+              <div className="text-[11px] text-black/40 mb-0.5">{t(l1)}</div>
+              <input className={inputCls} value={row[k1] ?? ''} placeholder={t(p1)} onChange={(e) => update(i, k1, e.target.value)} />
             </div>
             <div>
-              <div className="text-[11px] text-black/40 mb-0.5">{l2}</div>
-              <input className={inputCls} value={row[k2] ?? ''} placeholder={p2} onChange={(e) => update(i, k2, e.target.value)} />
+              <div className="text-[11px] text-black/40 mb-0.5">{t(l2)}</div>
+              <input className={inputCls} value={row[k2] ?? ''} placeholder={t(p2)} onChange={(e) => update(i, k2, e.target.value)} />
             </div>
           </div>
-          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title="למעלה">↑</button>
-          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title="למטה">↓</button>
-          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>הסרה</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title={t('למעלה')}>↑</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title={t('למטה')}>↓</button>
+          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>{t('הסרה')}</button>
         </div>
       ))}
       <button type="button" className={btnGhostCls} onClick={() => onChange([...value, { [k1]: '', [k2]: '' }])}>
-        + הוספה
+        {t('+ הוספה')}
       </button>
     </div>
   );
 }
 
 function JsonInput({ value, onChange, hint }: { value: unknown; onChange: (v: unknown) => void; hint?: string }) {
+  const t = useT();
   const [text, setText] = useState(() => JSON.stringify(value ?? [], null, 1));
   const [invalid, setInvalid] = useState(false);
   return (
@@ -354,7 +360,7 @@ function JsonInput({ value, onChange, hint }: { value: unknown; onChange: (v: un
           }
         }}
       />
-      {invalid && <div className="text-red-600 text-[12px] mt-1">JSON לא תקין — השינוי לא יישמר</div>}
+      {invalid && <div className="text-red-600 text-[12px] mt-1">{t('JSON לא תקין — השינוי לא יישמר')}</div>}
       {hint && <div className="text-black/40 text-[11px] mt-1 font-mono" dir="ltr">{hint}</div>}
     </div>
   );
