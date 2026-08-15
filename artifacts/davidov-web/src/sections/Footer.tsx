@@ -14,7 +14,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between gap-10">
           <div>
             <img
-              src="/logos/logo-light.png"
+              src={settings.logoUrl ?? '/logos/logo-light.png'}
               alt={settings.companyName}
               className="h-12 md:h-14 w-auto object-contain"
             />

@@ -167,17 +167,10 @@ export const singletons: SingletonConfig[] = [
     key: 'hero',
     title: 'Hero',
     fields: [
-      { name: 'eyebrow', label: 'Eyebrow (שורה עליונה)', type: 'text', nullable: true },
       { name: 'headline', label: 'כותרת ראשית', type: 'textarea', required: true },
       { name: 'subheadline', label: 'כותרת משנה', type: 'textarea', required: true },
       { name: 'primaryCtaLabel', label: 'כפתור ראשי — טקסט', type: 'text', required: true },
       { name: 'primaryCtaLink', label: 'כפתור ראשי — קישור', type: 'text', nullable: true },
-      { name: 'secondaryCtaLabel', label: 'כפתור משני — טקסט', type: 'text', required: true },
-      { name: 'secondaryCtaLink', label: 'כפתור משני — קישור', type: 'text', nullable: true },
-      { name: 'backgroundImage', label: 'תמונת רקע', type: 'image', nullable: true },
-      { name: 'projectBadge', label: 'תג פרויקט (EN)', type: 'text', nullable: true },
-      { name: 'statusIndicators', label: 'אינדיקטורים (JSON)', type: 'json' },
-      { name: 'published', label: 'מפורסם', type: 'boolean' },
     ],
   },
   {
@@ -187,10 +180,6 @@ export const singletons: SingletonConfig[] = [
       { name: 'headline', label: 'כותרת', type: 'textarea', required: true },
       { name: 'subheadline', label: 'כותרת משנה', type: 'textarea', required: true },
       { name: 'tagline', label: 'Tagline', type: 'text', required: true },
-      { name: 'description', label: 'תיאור', type: 'textarea', nullable: true },
-      { name: 'image', label: 'תמונה', type: 'image', nullable: true },
-      { name: 'ctaLabel', label: 'CTA — טקסט', type: 'text', nullable: true },
-      { name: 'ctaLink', label: 'CTA — קישור', type: 'text', nullable: true },
     ],
   },
 ];
@@ -218,7 +207,6 @@ export const settingsGroups: { key: string; title: string; fields: Field[] }[] =
       { name: 'ctaDescription', label: 'תיאור', type: 'textarea', nullable: true },
       { name: 'ctaButtonText', label: 'טקסט כפתור', type: 'text', nullable: true },
       { name: 'ctaSuccessMessage', label: 'הודעת הצלחה', type: 'textarea', nullable: true },
-      { name: 'ctaBackgroundImage', label: 'תמונת רקע', type: 'image', nullable: true },
     ],
   },
   {
@@ -229,8 +217,6 @@ export const settingsGroups: { key: string; title: string; fields: Field[] }[] =
       { name: 'copyrightText', label: 'טקסט זכויות יוצרים', type: 'text', nullable: true },
       { name: 'socialLinks', label: 'רשתות חברתיות (JSON)', type: 'json', hint: '[{"label":"Instagram","url":"https://..."}]' },
       { name: 'showSocialLinks', label: 'להציג רשתות חברתיות', type: 'boolean' },
-      { name: 'showPrivacyPolicy', label: 'להציג מדיניות פרטיות', type: 'boolean' },
-      { name: 'showTerms', label: 'להציג תנאי שימוש', type: 'boolean' },
     ],
   },
   {

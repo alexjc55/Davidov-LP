@@ -95,7 +95,7 @@ export function Hero() {
           className="flex flex-col sm:flex-row items-start sm:items-center gap-8 mt-4"
         >
           <a
-            href="#contact"
+            href={data.primaryCtaLink ?? '#contact'}
             className="relative group overflow-hidden bg-[#F5B400] text-[#0A0A0A] px-10 py-5 text-[16px] font-black tracking-wide"
           >
             <span className="relative z-10">{isLoading ? '...' : data.primaryCtaLabel}</span>
