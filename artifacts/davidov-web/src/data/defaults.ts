@@ -3,8 +3,8 @@ import { HeroContent, PositioningContent, LifecycleStep, SiteSettings } from "@w
 export const defaultSiteSettings: SiteSettings = {
   companyName: "DAVIDOV & CO LTD",
   companyTagline: "ENGINEERING METAL PROJECTS",
-  phone: "+972-00-000-0000",
-  email: "office@davidov.co.il",
+  phone: "050-8924-601",
+  email: "info@davidov-k.co.il",
   address: "Israel",
   logoUrl: null,
   whatsapp: null,
