@@ -1,0 +1,9 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "hTabhnKkCyhqFLxfYrfM-"
+uri = "file://exports/davidov_db_dump.sql"
+type = "unspecified"
+title = "Дамп базы данных сайта"
+description = "Полный SQL-дамп PostgreSQL (схема + данные), pg_dump 16, без owner/privileges — готов для восстановления на вашем сервере через psql."
