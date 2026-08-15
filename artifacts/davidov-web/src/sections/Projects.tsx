@@ -147,6 +147,52 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     };
   }, [images.length, onClose]);
 
+  // Drawings block — rendered above photos when the project is drawings-first.
+  const drawingsBlock =
+    drawings.length > 0 ? (
+          <div className="px-5 md:px-8 py-5 border-t border-white/10">
+            <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-3">
+              TECHNICAL DRAWINGS — שרטוטים טכניים
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              {drawings.map((d) => (
+                <button
+                  key={d.url}
+                  type="button"
+                  onClick={() => setOpenDrawing(d)}
+                  className="group text-right border border-white/10 hover:border-[#F5B400] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
+                >
+                  <div className="relative aspect-[4/3] bg-white overflow-hidden">
+                    {d.preview ? (
+                      <img
+                        src={d.preview}
+                        alt={d.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#141414]">
+                        <span className="font-mono text-[11px] tracking-[0.25em] text-white/40 uppercase">
+                          {d.type === 'pdf' ? 'PDF' : 'IMG'}
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute top-0 left-0 bg-[#0A0A0A] px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-[#F5B400] uppercase">
+                      {d.type === 'pdf' ? 'PDF' : 'IMG'}
+                    </div>
+                  </div>
+                  <div className="px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="text-white/80 text-[13px] font-bold group-hover:text-[#F5B400] transition-colors truncate">
+                      {d.title}
+                    </span>
+                    <span className="font-mono text-[10px] text-white/40 flex-none">↗</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+    ) : null;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -188,6 +234,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             ✕
           </button>
         </div>
+
+        {project.drawingsFirst && drawingsBlock}
 
         {/* Main image */}
         {images.length > 0 && (
@@ -255,50 +303,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
         )}
 
-        {/* Technical drawings */}
-        {drawings.length > 0 && (
-          <div className="px-5 md:px-8 py-5 border-t border-white/10">
-            <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-3">
-              TECHNICAL DRAWINGS — שרטוטים טכניים
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-              {drawings.map((d) => (
-                <button
-                  key={d.url}
-                  type="button"
-                  onClick={() => setOpenDrawing(d)}
-                  className="group text-right border border-white/10 hover:border-[#F5B400] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
-                >
-                  <div className="relative aspect-[4/3] bg-white overflow-hidden">
-                    {d.preview ? (
-                      <img
-                        src={d.preview}
-                        alt={d.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#141414]">
-                        <span className="font-mono text-[11px] tracking-[0.25em] text-white/40 uppercase">
-                          {d.type === 'pdf' ? 'PDF' : 'IMG'}
-                        </span>
-                      </div>
-                    )}
-                    <div className="absolute top-0 left-0 bg-[#0A0A0A] px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-[#F5B400] uppercase">
-                      {d.type === 'pdf' ? 'PDF' : 'IMG'}
-                    </div>
-                  </div>
-                  <div className="px-3 py-2 flex items-center justify-between gap-2">
-                    <span className="text-white/80 text-[13px] font-bold group-hover:text-[#F5B400] transition-colors truncate">
-                      {d.title}
-                    </span>
-                    <span className="font-mono text-[10px] text-white/40 flex-none">↗</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        {!project.drawingsFirst && drawingsBlock}
       </motion.div>
 
       <AnimatePresence>
@@ -317,6 +322,11 @@ function ProjectCard({
   index: number;
   onOpen: () => void;
 }) {
+  // drawingsFirst: the drawing preview is the primary card visual (fallback to photo).
+  const drawingPreview = project.technicalDrawings?.find((d) => d.preview)?.preview;
+  const cardImage = project.drawingsFirst
+    ? drawingPreview || project.coverImage
+    : project.coverImage || drawingPreview;
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
@@ -330,9 +340,9 @@ function ProjectCard({
         className="group block w-full text-right cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
       >
         <div className="relative overflow-hidden bg-[#141414] aspect-[4/3]">
-          {project.coverImage || project.technicalDrawings?.[0]?.preview ? (
+          {cardImage ? (
             <img
-              src={project.coverImage || project.technicalDrawings?.[0]?.preview || undefined}
+              src={cardImage}
               alt={project.title}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
@@ -367,6 +377,8 @@ export function Projects() {
   const { data: projects = [], isLoading } = useListProjects();
   const [filter, setFilter] = useState<string | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
+  // When a project's only drawing is a single PDF, the card opens it directly.
+  const [directDrawing, setDirectDrawing] = useState<Drawing | null>(null);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -437,7 +449,21 @@ export function Projects() {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-x-5 gap-y-8">
             {visible.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i} onOpen={() => setOpenSlug(p.slug)} />
+              <ProjectCard
+                key={p.id}
+                project={p}
+                index={i}
+                onOpen={() => {
+                  const drawings = p.technicalDrawings ?? [];
+                  const hasPhotos = (p.gallery?.length ?? 0) > 0 || Boolean(p.coverImage);
+                  // Single PDF drawing and nothing else to browse → open the PDF right away.
+                  if (drawings.length === 1 && drawings[0].type === 'pdf' && !hasPhotos) {
+                    setDirectDrawing(drawings[0]);
+                  } else {
+                    setOpenSlug(p.slug);
+                  }
+                }}
+              />
             ))}
           </div>
         )}
@@ -445,6 +471,7 @@ export function Projects() {
 
       <AnimatePresence>
         {openProject && <ProjectModal project={openProject} onClose={() => setOpenSlug(null)} />}
+        {directDrawing && <PdfViewer drawing={directDrawing} onClose={() => setDirectDrawing(null)} />}
       </AnimatePresence>
     </section>
   );

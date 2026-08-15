@@ -384,6 +384,8 @@ components:
           nullable: true
         featured:
           type: boolean
+        drawingsFirst:
+          type: boolean
         order:
           type: number
       required:

@@ -247,6 +247,7 @@ const collections = {
       installation: z.string().nullable().optional(),
       scope: z.string().nullable().optional(),
       featured: z.boolean().optional(),
+      drawingsFirst: z.boolean().optional(),
       order: z.number().int().optional(),
       published: z.boolean().optional(),
     }),

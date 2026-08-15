@@ -25,6 +25,7 @@ function toApi(row: typeof projectsTable.$inferSelect) {
     installation: row.installation,
     scope: row.scope,
     featured: row.featured,
+    drawingsFirst: row.drawingsFirst,
     order: row.order,
   };
 }

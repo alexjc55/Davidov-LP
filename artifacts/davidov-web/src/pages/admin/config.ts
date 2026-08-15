@@ -155,6 +155,7 @@ export const collections: CollectionConfig[] = [
       },
       { name: 'scope', label: 'היקף', type: 'text', nullable: true },
       { name: 'featured', label: 'מודגש (Featured)', type: 'boolean' },
+      { name: 'drawingsFirst', label: 'שרטוטים כמדיה ראשית (בכרטיס ובעמוד הפרויקט)', type: 'boolean' },
       publishedField(),
     ],
   },

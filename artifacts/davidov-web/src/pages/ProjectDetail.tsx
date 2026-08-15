@@ -144,6 +144,59 @@ export default function ProjectDetail() {
 
   const imageDrawings: Drawing[] = project?.technicalDrawings.filter((d) => d.type === 'image') ?? [];
   const pdfDrawings: Drawing[] = project?.technicalDrawings.filter((d) => d.type === 'pdf') ?? [];
+  // For drawings-first projects the cover photo joins the gallery below the drawings.
+  const galleryImages: string[] =
+    project?.drawingsFirst && project.coverImage
+      ? [project.coverImage, ...project.gallery.filter((u) => u !== project.coverImage)]
+      : project?.gallery ?? [];
+
+  // Drawings section — shown at the top when the project is drawings-first.
+  const drawingsSection =
+    imageDrawings.length > 0 || pdfDrawings.length > 0 ? (
+              <section>
+                <SectionLabel num="10" en="TECHNICAL DRAWINGS" he="שרטוטים ומסמכים טכניים" />
+                {imageDrawings.length > 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {imageDrawings.map((d, i) => (
+                      <button
+                        key={d.url}
+                        type="button"
+                        onClick={() => setDrawingIdx(i)}
+                        className="group text-right bg-white border border-[#0A0A0A]/10 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#F5B400]"
+                      >
+                        <div className="aspect-[16/10] overflow-hidden bg-[#F5F5F3]">
+                          <img src={d.url} alt={d.title} loading="lazy" className="w-full h-full object-contain" />
+                        </div>
+                        <div className="px-5 py-4 flex items-center justify-between border-t border-[#0A0A0A]/10">
+                          <span className="text-[14px] font-bold text-[#0A0A0A]">{d.title}</span>
+                          <span className="font-mono text-[10px] tracking-[0.2em] text-[#0A0A0A]/40 group-hover:text-[#F5B400] transition-colors">
+                            OPEN FULL SIZE
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {pdfDrawings.length > 0 && (
+                  <div className="mt-6 flex flex-col gap-2">
+                    {pdfDrawings.map((d) => (
+                      <a
+                        key={d.url}
+                        href={d.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between bg-white border border-[#0A0A0A]/10 px-5 py-4 hover:border-[#F5B400] transition-colors group"
+                      >
+                        <span className="text-[14px] font-bold text-[#0A0A0A]">{d.title}</span>
+                        <span className="font-mono text-[10px] tracking-[0.2em] text-[#0A0A0A]/40 group-hover:text-[#F5B400] transition-colors">
+                          PDF ↗
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </section>
+    ) : null;
 
   return (
     <div className="bg-[#F5F5F3] min-h-screen" dir="rtl">
@@ -179,14 +232,16 @@ export default function ProjectDetail() {
             </div>
           </div>
 
-          {/* Cover */}
-          {project.coverImage && (
+          {/* Cover — for drawings-first projects the photo moves down to the gallery */}
+          {!project.drawingsFirst && project.coverImage && (
             <div className="max-w-[1400px] mx-auto px-6 lg:px-12 -mt-0">
               <img src={project.coverImage} alt={project.title} className="w-full aspect-[16/8] object-cover" />
             </div>
           )}
 
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-24 space-y-20 lg:space-y-28">
+            {project.drawingsFirst && drawingsSection}
+
             {/* 03 — Facts */}
             {facts.length > 0 && (
               <section>
@@ -212,11 +267,11 @@ export default function ProjectDetail() {
             )}
 
             {/* 04 — Gallery */}
-            {project.gallery.length > 0 && (
+            {galleryImages.length > 0 && (
               <section>
                 <SectionLabel num="04" en="GALLERY" he="גלריית הפרויקט" />
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {project.gallery.map((url, i) => (
+                  {galleryImages.map((url, i) => (
                     <button
                       key={url + i}
                       type="button"
@@ -264,52 +319,7 @@ export default function ProjectDetail() {
               </section>
             )}
 
-            {/* 10 — Technical drawings */}
-            {(imageDrawings.length > 0 || pdfDrawings.length > 0) && (
-              <section>
-                <SectionLabel num="10" en="TECHNICAL DRAWINGS" he="שרטוטים ומסמכים טכניים" />
-                {imageDrawings.length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {imageDrawings.map((d, i) => (
-                      <button
-                        key={d.url}
-                        type="button"
-                        onClick={() => setDrawingIdx(i)}
-                        className="group text-right bg-white border border-[#0A0A0A]/10 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#F5B400]"
-                      >
-                        <div className="aspect-[16/10] overflow-hidden bg-[#F5F5F3]">
-                          <img src={d.url} alt={d.title} loading="lazy" className="w-full h-full object-contain" />
-                        </div>
-                        <div className="px-5 py-4 flex items-center justify-between border-t border-[#0A0A0A]/10">
-                          <span className="text-[14px] font-bold text-[#0A0A0A]">{d.title}</span>
-                          <span className="font-mono text-[10px] tracking-[0.2em] text-[#0A0A0A]/40 group-hover:text-[#F5B400] transition-colors">
-                            OPEN FULL SIZE
-                          </span>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {pdfDrawings.length > 0 && (
-                  <div className="mt-6 flex flex-col gap-2">
-                    {pdfDrawings.map((d) => (
-                      <a
-                        key={d.url}
-                        href={d.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between bg-white border border-[#0A0A0A]/10 px-5 py-4 hover:border-[#F5B400] transition-colors group"
-                      >
-                        <span className="text-[14px] font-bold text-[#0A0A0A]">{d.title}</span>
-                        <span className="font-mono text-[10px] tracking-[0.2em] text-[#0A0A0A]/40 group-hover:text-[#F5B400] transition-colors">
-                          PDF ↗
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </section>
-            )}
+            {!project.drawingsFirst && drawingsSection}
 
             {/* Back */}
             <div>
@@ -331,7 +341,7 @@ export default function ProjectDetail() {
       <AnimatePresence>
         {project && galleryIdx !== null && (
           <Lightbox
-            items={project.gallery.map((url) => ({ url }))}
+            items={galleryImages.map((url) => ({ url }))}
             index={galleryIdx}
             onClose={() => setGalleryIdx(null)}
             onNavigate={setGalleryIdx}

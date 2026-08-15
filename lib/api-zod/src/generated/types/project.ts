@@ -27,5 +27,6 @@ export interface Project {
   installation?: string | null;
   scope?: string | null;
   featured?: boolean;
+  drawingsFirst?: boolean;
   order: number;
 }
