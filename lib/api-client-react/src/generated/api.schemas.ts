@@ -119,6 +119,14 @@ export interface HeroContent {
   secondaryCtaLabel: string;
   /** Engineering project badge text (e.g. PROJECT 0248) */
   projectBadge?: string;
+  /** @nullable */
+  eyebrow?: string | null;
+  /** @nullable */
+  primaryCtaLink?: string | null;
+  /** @nullable */
+  secondaryCtaLink?: string | null;
+  /** @nullable */
+  backgroundImage?: string | null;
   statusIndicators: StatusIndicator[];
 }
 
@@ -129,6 +137,14 @@ export interface PositioningContent {
   subheadline: string;
   /** Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.) */
   tagline: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  image?: string | null;
+  /** @nullable */
+  ctaLabel?: string | null;
+  /** @nullable */
+  ctaLink?: string | null;
 }
 
 export interface LifecycleStep {
@@ -146,7 +162,16 @@ export interface LifecycleStep {
      * @nullable
      */
   description?: string | null;
+  paragraphs: string[];
+  bullets: string[];
+  /** @nullable */
+  closing?: string | null;
 }
+
+export type SiteSettingsSocialLinksItem = {
+  label: string;
+  url: string;
+};
 
 export interface SiteSettings {
   companyName: string;
@@ -157,5 +182,52 @@ export interface SiteSettings {
   address?: string | null;
   /** @nullable */
   logoUrl?: string | null;
+  /** @nullable */
+  whatsapp?: string | null;
+  /** @nullable */
+  workingHours?: string | null;
+  /** @nullable */
+  footerDescription?: string | null;
+  /** @nullable */
+  copyrightText?: string | null;
+  socialLinks: SiteSettingsSocialLinksItem[];
+  showPrivacyPolicy: boolean;
+  showTerms: boolean;
+  showSocialLinks: boolean;
+  /** @nullable */
+  preloaderLabel?: string | null;
+  /** @nullable */
+  ctaHeadline?: string | null;
+  /** @nullable */
+  ctaDescription?: string | null;
+  /** @nullable */
+  ctaButtonText?: string | null;
+  /** @nullable */
+  ctaSuccessMessage?: string | null;
+  /** @nullable */
+  ctaBackgroundImage?: string | null;
+}
+
+export interface Capability {
+  id: number;
+  title: string;
+  labelEn: string;
+  shortDescription: string;
+  /** @nullable */
+  image?: string | null;
+  order: number;
+}
+
+export interface Advantage {
+  id: number;
+  /** @nullable */
+  number?: string | null;
+  title: string;
+  intro: string;
+  paragraphs: string[];
+  bullets: string[];
+  /** @nullable */
+  closing?: string | null;
+  order: number;
 }
 

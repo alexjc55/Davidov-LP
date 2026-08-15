@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useGetSiteSettings } from '@workspace/api-client-react';
 
 export function Preloader() {
+  const { data: settings } = useGetSiteSettings();
+  const preloaderLabel = settings?.preloaderLabel ?? 'ENGINEERING / FABRICATION / EXECUTION';
   const [progress, setProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -80,7 +83,7 @@ export function Preloader() {
 
           {/* Bottom text */}
           <div className="w-full text-center font-mono text-xs text-white/30 tracking-widest uppercase">
-            ENGINEERING / FABRICATION / EXECUTION
+            {preloaderLabel}
           </div>
         </motion.div>
       )}

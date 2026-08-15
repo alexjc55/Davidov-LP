@@ -21,4 +21,8 @@ export interface LifecycleStep {
      * @nullable
      */
   description?: string | null;
+  paragraphs: string[];
+  bullets: string[];
+  /** @nullable */
+  closing?: string | null;
 }

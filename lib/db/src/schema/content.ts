@@ -14,10 +14,15 @@ import { z } from "zod/v4";
 
 export const heroContentTable = pgTable("hero_content", {
   id: serial("id").primaryKey(),
+  eyebrow: text("eyebrow"),
   headline: text("headline").notNull(),
   subheadline: text("subheadline").notNull(),
   primaryCtaLabel: text("primary_cta_label").notNull(),
+  primaryCtaLink: text("primary_cta_link"),
   secondaryCtaLabel: text("secondary_cta_label").notNull(),
+  secondaryCtaLink: text("secondary_cta_link"),
+  backgroundImage: text("background_image"),
+  published: boolean("published").notNull().default(true),
   projectBadge: text("project_badge"),
   statusIndicators: jsonb("status_indicators")
     .notNull()
@@ -40,6 +45,10 @@ export const positioningContentTable = pgTable("positioning_content", {
   headline: text("headline").notNull(),
   subheadline: text("subheadline").notNull(),
   tagline: text("tagline").notNull(),
+  description: text("description"),
+  image: text("image"),
+  ctaLabel: text("cta_label"),
+  ctaLink: text("cta_link"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
@@ -58,6 +67,9 @@ export const lifecycleStepsTable = pgTable("lifecycle_steps", {
   labelEn: text("label_en").notNull(),
   order: integer("order").notNull(),
   description: text("description"),
+  paragraphs: jsonb("paragraphs").notNull().$type<string[]>().default([]),
+  bullets: jsonb("bullets").notNull().$type<string[]>().default([]),
+  closing: text("closing"),
   isVisible: boolean("is_visible").notNull().default(true),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -68,6 +80,48 @@ export const insertLifecycleStepSchema = createInsertSchema(lifecycleStepsTable)
 });
 export type InsertLifecycleStep = z.infer<typeof insertLifecycleStepSchema>;
 export type LifecycleStep = typeof lifecycleStepsTable.$inferSelect;
+
+// ---------- Capabilities (8 activity domains strip) ----------
+
+export const capabilitiesTable = pgTable("capabilities", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  labelEn: text("label_en").notNull(),
+  shortDescription: text("short_description").notNull(),
+  image: text("image"),
+  order: integer("order").notNull().default(0),
+  published: boolean("published").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertCapabilitySchema = createInsertSchema(capabilitiesTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertCapability = z.infer<typeof insertCapabilitySchema>;
+export type Capability = typeof capabilitiesTable.$inferSelect;
+
+// ---------- Advantages (10 reasons accordion) ----------
+
+export const advantagesTable = pgTable("advantages", {
+  id: serial("id").primaryKey(),
+  number: text("number"),
+  title: text("title").notNull(),
+  intro: text("intro").notNull(),
+  paragraphs: jsonb("paragraphs").notNull().$type<string[]>().default([]),
+  bullets: jsonb("bullets").notNull().$type<string[]>().default([]),
+  closing: text("closing"),
+  order: integer("order").notNull().default(0),
+  published: boolean("published").notNull().default(true),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertAdvantageSchema = createInsertSchema(advantagesTable).omit({
+  id: true,
+  updatedAt: true,
+});
+export type InsertAdvantage = z.infer<typeof insertAdvantageSchema>;
+export type Advantage = typeof advantagesTable.$inferSelect;
 
 // ---------- Core Domains (3 core capability areas) ----------
 
@@ -188,6 +242,23 @@ export const siteSettingsTable = pgTable("site_settings", {
   email: text("email").notNull(),
   address: text("address"),
   logoUrl: text("logo_url"),
+  whatsapp: text("whatsapp"),
+  workingHours: text("working_hours"),
+  footerDescription: text("footer_description"),
+  copyrightText: text("copyright_text"),
+  socialLinks: jsonb("social_links")
+    .notNull()
+    .$type<Array<{ label: string; url: string }>>()
+    .default([]),
+  showPrivacyPolicy: boolean("show_privacy_policy").notNull().default(false),
+  showTerms: boolean("show_terms").notNull().default(false),
+  showSocialLinks: boolean("show_social_links").notNull().default(false),
+  preloaderLabel: text("preloader_label"),
+  ctaHeadline: text("cta_headline"),
+  ctaDescription: text("cta_description"),
+  ctaButtonText: text("cta_button_text"),
+  ctaSuccessMessage: text("cta_success_message"),
+  ctaBackgroundImage: text("cta_background_image"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 

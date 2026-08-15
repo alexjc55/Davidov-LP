@@ -9,6 +9,8 @@ import {
   productJourneyStagesTable,
   capabilityStatsTable,
   leadProjectTypesTable,
+  capabilitiesTable,
+  advantagesTable,
 } from "@workspace/db";
 import { asc, eq } from "drizzle-orm";
 
@@ -29,6 +31,10 @@ router.get("/hero", async (req, res) => {
       secondaryCtaLabel: row.secondaryCtaLabel,
       projectBadge: row.projectBadge ?? undefined,
       statusIndicators: row.statusIndicators,
+      eyebrow: row.eyebrow ?? null,
+      primaryCtaLink: row.primaryCtaLink ?? null,
+      secondaryCtaLink: row.secondaryCtaLink ?? null,
+      backgroundImage: row.backgroundImage ?? null,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to fetch hero content");
@@ -48,6 +54,10 @@ router.get("/positioning", async (req, res) => {
       headline: row.headline,
       subheadline: row.subheadline,
       tagline: row.tagline,
+      description: row.description ?? null,
+      image: row.image ?? null,
+      ctaLabel: row.ctaLabel ?? null,
+      ctaLink: row.ctaLink ?? null,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to fetch positioning content");
@@ -61,6 +71,7 @@ router.get("/lifecycle-steps", async (req, res) => {
     const rows = await db
       .select()
       .from(lifecycleStepsTable)
+      .where(eq(lifecycleStepsTable.isVisible, true))
       .orderBy(asc(lifecycleStepsTable.order));
 
     return res.json(
@@ -71,6 +82,9 @@ router.get("/lifecycle-steps", async (req, res) => {
         labelEn: row.labelEn,
         order: row.order,
         description: row.description ?? null,
+        paragraphs: row.paragraphs ?? [],
+        bullets: row.bullets ?? [],
+        closing: row.closing ?? null,
       }))
     );
   } catch (err) {
@@ -175,6 +189,56 @@ router.get("/lead-project-types", async (req, res) => {
   }
 });
 
+// GET /api/content/capabilities
+router.get("/capabilities", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(capabilitiesTable)
+      .where(eq(capabilitiesTable.published, true))
+      .orderBy(asc(capabilitiesTable.order));
+    return res.json(
+      rows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        labelEn: row.labelEn,
+        shortDescription: row.shortDescription,
+        image: row.image ?? null,
+        order: row.order,
+      }))
+    );
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch capabilities");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// GET /api/content/advantages
+router.get("/advantages", async (req, res) => {
+  try {
+    const rows = await db
+      .select()
+      .from(advantagesTable)
+      .where(eq(advantagesTable.published, true))
+      .orderBy(asc(advantagesTable.order));
+    return res.json(
+      rows.map((row) => ({
+        id: row.id,
+        number: row.number ?? null,
+        title: row.title,
+        intro: row.intro,
+        paragraphs: row.paragraphs ?? [],
+        bullets: row.bullets ?? [],
+        closing: row.closing ?? null,
+        order: row.order,
+      }))
+    );
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch advantages");
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // GET /api/content/settings
 router.get("/settings", async (req, res) => {
   try {
@@ -190,6 +254,20 @@ router.get("/settings", async (req, res) => {
       email: row.email,
       address: row.address ?? null,
       logoUrl: row.logoUrl ?? null,
+      whatsapp: row.whatsapp ?? null,
+      workingHours: row.workingHours ?? null,
+      footerDescription: row.footerDescription ?? null,
+      copyrightText: row.copyrightText ?? null,
+      socialLinks: row.socialLinks ?? [],
+      showPrivacyPolicy: row.showPrivacyPolicy,
+      showTerms: row.showTerms,
+      showSocialLinks: row.showSocialLinks,
+      preloaderLabel: row.preloaderLabel ?? null,
+      ctaHeadline: row.ctaHeadline ?? null,
+      ctaDescription: row.ctaDescription ?? null,
+      ctaButtonText: row.ctaButtonText ?? null,
+      ctaSuccessMessage: row.ctaSuccessMessage ?? null,
+      ctaBackgroundImage: row.ctaBackgroundImage ?? null,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to fetch site settings");

@@ -117,6 +117,38 @@ paths:
                 items:
                   $ref: "#/components/schemas/ProductJourneyStage"
 
+  /content/capabilities:
+    get:
+      operationId: listCapabilities
+      tags: [content]
+      summary: List published capabilities
+      description: Returns the published activity capabilities ordered by display order
+      responses:
+        "200":
+          description: List of capabilities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Capability"
+
+  /content/advantages:
+    get:
+      operationId: listAdvantages
+      tags: [content]
+      summary: List published advantages
+      description: Returns the published company advantages ordered by display order
+      responses:
+        "200":
+          description: List of advantages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Advantage"
+
   /content/capability-stats:
     get:
       operationId: listCapabilityStats
@@ -389,6 +421,14 @@ components:
         projectBadge:
           type: string
           description: Engineering project badge text (e.g. PROJECT 0248)
+        eyebrow:
+          type: ["string", "null"]
+        primaryCtaLink:
+          type: ["string", "null"]
+        secondaryCtaLink:
+          type: ["string", "null"]
+        backgroundImage:
+          type: ["string", "null"]
         statusIndicators:
           type: array
           items:
@@ -428,6 +468,14 @@ components:
         tagline:
           type: string
           description: Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.)
+        description:
+          type: ["string", "null"]
+        image:
+          type: ["string", "null"]
+        ctaLabel:
+          type: ["string", "null"]
+        ctaLink:
+          type: ["string", "null"]
       required:
         - headline
         - subheadline
@@ -453,12 +501,24 @@ components:
         description:
           type: ["string", "null"]
           description: Optional Hebrew description of this step
+        paragraphs:
+          type: array
+          items:
+            type: string
+        bullets:
+          type: array
+          items:
+            type: string
+        closing:
+          type: ["string", "null"]
       required:
         - id
         - key
         - labelHe
         - labelEn
         - order
+        - paragraphs
+        - bullets
 
     SiteSettings:
       type: object
@@ -475,8 +535,103 @@ components:
           type: ["string", "null"]
         logoUrl:
           type: ["string", "null"]
+        whatsapp:
+          type: ["string", "null"]
+        workingHours:
+          type: ["string", "null"]
+        footerDescription:
+          type: ["string", "null"]
+        copyrightText:
+          type: ["string", "null"]
+        socialLinks:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              url:
+                type: string
+            required:
+              - label
+              - url
+        showPrivacyPolicy:
+          type: boolean
+        showTerms:
+          type: boolean
+        showSocialLinks:
+          type: boolean
+        preloaderLabel:
+          type: ["string", "null"]
+        ctaHeadline:
+          type: ["string", "null"]
+        ctaDescription:
+          type: ["string", "null"]
+        ctaButtonText:
+          type: ["string", "null"]
+        ctaSuccessMessage:
+          type: ["string", "null"]
+        ctaBackgroundImage:
+          type: ["string", "null"]
       required:
         - companyName
         - companyTagline
         - phone
         - email
+        - socialLinks
+        - showPrivacyPolicy
+        - showTerms
+        - showSocialLinks
+
+    Capability:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        labelEn:
+          type: string
+        shortDescription:
+          type: string
+        image:
+          type: ["string", "null"]
+        order:
+          type: number
+      required:
+        - id
+        - title
+        - labelEn
+        - shortDescription
+        - order
+
+    Advantage:
+      type: object
+      properties:
+        id:
+          type: number
+        number:
+          type: ["string", "null"]
+        title:
+          type: string
+        intro:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string
+        bullets:
+          type: array
+          items:
+            type: string
+        closing:
+          type: ["string", "null"]
+        order:
+          type: number
+      required:
+        - id
+        - title
+        - intro
+        - paragraphs
+        - bullets
+        - order

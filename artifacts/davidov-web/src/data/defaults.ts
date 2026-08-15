@@ -7,6 +7,20 @@ export const defaultSiteSettings: SiteSettings = {
   email: "office@davidov.co.il",
   address: "Israel",
   logoUrl: null,
+  whatsapp: null,
+  workingHours: null,
+  footerDescription: null,
+  copyrightText: null,
+  socialLinks: [],
+  showPrivacyPolicy: false,
+  showTerms: false,
+  showSocialLinks: false,
+  preloaderLabel: null,
+  ctaHeadline: null,
+  ctaDescription: null,
+  ctaButtonText: null,
+  ctaSuccessMessage: null,
+  ctaBackgroundImage: null,
 };
 
 export const defaultHeroContent: HeroContent = {
@@ -29,15 +43,15 @@ export const defaultPositioningContent: PositioningContent = {
 };
 
 export const defaultLifecycleSteps: LifecycleStep[] = [
-  { id: 1, key: "crm", labelHe: "קליטת פרויקט", labelEn: "CRM", order: 1, description: "מערכת ניהול לקוחות חכמה לקליטת דרישות הפרויקט והגדרת יעדים." },
-  { id: 2, key: "ai", labelHe: "סיוע דיגיטלי", labelEn: "AI", order: 2, description: "סוכן AI מסייע בעיבוד מידע, הכנת מסמכים, מעקב משימות ואוטומציה של תהליכי עבודה שוטפים." },
-  { id: 3, key: "pm", labelHe: "ניהול פרויקט", labelEn: "ERP", order: 3, description: "הקצאת משאבים ולוחות זמנים דרך מערכת ה-ERP המרכזית." },
-  { id: 4, key: "measure", labelHe: "מדידות", labelEn: "MEASUREMENTS", order: 4, description: "מדידות שטח מדויקות באמצעות לייזר טרקר וטכנולוגיות סריקה." },
-  { id: 5, key: "engineering", labelHe: "הנדסה", labelEn: "ENGINEERING", order: 5, description: "תכנון קונסטרוקטיבי ואישור מהנדס מוסמך בהתאם לתקן." },
-  { id: 6, key: "3d", labelHe: "מידול תלת מימד", labelEn: "3D MODELING", order: 6, description: "הכנת תוכניות ייצור מפורטות ב-SOLIDWORKS ו-AutoCAD." },
-  { id: 7, key: "production", labelHe: "ייצור", labelEn: "PRODUCTION", order: 7, description: "חיתוך, כיפוף, ריתוך והרכבה במפעל תוך שימוש במכונות CNC." },
-  { id: 8, key: "qc", labelHe: "בקרת איכות", labelEn: "QUALITY CONTROL", order: 8, description: "בדיקות אל-הרס, מדידות חוזרות ובקרת איכות מקיפה." },
-  { id: 9, key: "logistics", labelHe: "לוגיסטיקה", labelEn: "LOGISTICS", order: 9, description: "שינוע בטוח של רכיבי הפרויקט לאתר הלקוח." },
-  { id: 10, key: "installation", labelHe: "התקנה", labelEn: "INSTALLATION", order: 10, description: "התקנה בשטח על ידי צוותים מקצועיים תוך הקפדה על בטיחות." },
-  { id: 11, key: "delivery", labelHe: "מסירה", labelEn: "DELIVERY", order: 11, description: "מסירה סופית של הפרויקט ללקוח עם תיק מתקן מלא." },
+  { id: 1, key: "crm", labelHe: "קליטת פרויקט", labelEn: "CRM", order: 1, description: "מערכת ניהול לקוחות חכמה לקליטת דרישות הפרויקט והגדרת יעדים.", paragraphs: [], bullets: [], closing: null },
+  { id: 2, key: "ai", labelHe: "סיוע דיגיטלי", labelEn: "AI", order: 2, description: "סוכן AI מסייע בעיבוד מידע, הכנת מסמכים, מעקב משימות ואוטומציה של תהליכי עבודה שוטפים.", paragraphs: [], bullets: [], closing: null },
+  { id: 3, key: "pm", labelHe: "ניהול פרויקט", labelEn: "ERP", order: 3, description: "הקצאת משאבים ולוחות זמנים דרך מערכת ה-ERP המרכזית.", paragraphs: [], bullets: [], closing: null },
+  { id: 4, key: "measure", labelHe: "מדידות", labelEn: "MEASUREMENTS", order: 4, description: "מדידות שטח מדויקות באמצעות לייזר טרקר וטכנולוגיות סריקה.", paragraphs: [], bullets: [], closing: null },
+  { id: 5, key: "engineering", labelHe: "הנדסה", labelEn: "ENGINEERING", order: 5, description: "תכנון קונסטרוקטיבי ואישור מהנדס מוסמך בהתאם לתקן.", paragraphs: [], bullets: [], closing: null },
+  { id: 6, key: "3d", labelHe: "מידול תלת מימד", labelEn: "3D MODELING", order: 6, description: "הכנת תוכניות ייצור מפורטות ב-SOLIDWORKS ו-AutoCAD.", paragraphs: [], bullets: [], closing: null },
+  { id: 7, key: "production", labelHe: "ייצור", labelEn: "PRODUCTION", order: 7, description: "חיתוך, כיפוף, ריתוך והרכבה במפעל תוך שימוש במכונות CNC.", paragraphs: [], bullets: [], closing: null },
+  { id: 8, key: "qc", labelHe: "בקרת איכות", labelEn: "QUALITY CONTROL", order: 8, description: "בדיקות אל-הרס, מדידות חוזרות ובקרת איכות מקיפה.", paragraphs: [], bullets: [], closing: null },
+  { id: 9, key: "logistics", labelHe: "לוגיסטיקה", labelEn: "LOGISTICS", order: 9, description: "שינוע בטוח של רכיבי הפרויקט לאתר הלקוח.", paragraphs: [], bullets: [], closing: null },
+  { id: 10, key: "installation", labelHe: "התקנה", labelEn: "INSTALLATION", order: 10, description: "התקנה בשטח על ידי צוותים מקצועיים תוך הקפדה על בטיחות.", paragraphs: [], bullets: [], closing: null },
+  { id: 11, key: "delivery", labelHe: "מסירה", labelEn: "DELIVERY", order: 11, description: "מסירה סופית של הפרויקט ללקוח עם תיק מתקן מלא.", paragraphs: [], bullets: [], closing: null },
 ];

@@ -13,4 +13,12 @@ export interface PositioningContent {
   subheadline: string;
   /** Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.) */
   tagline: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  image?: string | null;
+  /** @nullable */
+  ctaLabel?: string | null;
+  /** @nullable */
+  ctaLink?: string | null;
 }

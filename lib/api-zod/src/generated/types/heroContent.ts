@@ -18,5 +18,13 @@ export interface HeroContent {
   secondaryCtaLabel: string;
   /** Engineering project badge text (e.g. PROJECT 0248) */
   projectBadge?: string;
+  /** @nullable */
+  eyebrow?: string | null;
+  /** @nullable */
+  primaryCtaLink?: string | null;
+  /** @nullable */
+  secondaryCtaLink?: string | null;
+  /** @nullable */
+  backgroundImage?: string | null;
   statusIndicators: StatusIndicator[];
 }

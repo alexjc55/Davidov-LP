@@ -1,66 +1,10 @@
 import { motion } from 'framer-motion';
+import { useListCapabilities } from '@workspace/api-client-react';
+import { DEFAULT_CAPABILITIES, type CapabilityItem } from '../data/capabilities';
 import './CapabilitiesStrip.css';
 
-const CAPABILITIES = [
-  {
-    id: '01',
-    he: 'הנדסה מקיפה',
-    en: 'ENGINEERING',
-    desc: 'תכנון הנדסי מתקדם וניהול תהליכים מתחילת הפרויקט ועד סופו',
-    img: '/images/cap-engineering.jpg',
-  },
-  {
-    id: '02',
-    he: 'תכנון קונסטרוקטיבי',
-    en: 'DESIGN',
-    desc: 'תכנון מדויק מהשלד ועד הפרט הקטן ביותר',
-    img: '/images/cap-design.jpg',
-  },
-  {
-    id: '03',
-    he: 'ייצור מתקדם',
-    en: 'FABRICATION',
-    desc: 'ייצור במתקנים מתקדמים ברמת גימור גבוהה',
-    img: '/images/cap-fabrication.jpg',
-  },
-  {
-    id: '04',
-    he: 'לוגיסטיקה חכמה',
-    en: 'LOGISTICS',
-    desc: 'שילוח והובלה בזמן וביעילות מרבית',
-    img: '/images/cap-logistics.jpg',
-  },
-  {
-    id: '05',
-    he: 'בקרת איכות',
-    en: 'QUALITY',
-    desc: 'בדיקות קפדניות בכל שלב לעמידה בתקנים מחמירים',
-    img: '/images/cap-quality.jpg',
-  },
-  {
-    id: '06',
-    he: 'מסירה לשטח',
-    en: 'DELIVERY',
-    desc: 'אספקה מדויקת ובזמן לשטח הפרויקט',
-    img: '/images/cap-delivery.jpg',
-  },
-  {
-    id: '07',
-    he: 'התקנה בטוחה',
-    en: 'INSTALLATION',
-    desc: 'התקנה מקצועית לפי הסטנדרטים הגבוהים ביותר',
-    img: '/images/cap-installation.jpg',
-  },
-  {
-    id: '08',
-    he: 'ניהול פרויקטים',
-    en: 'MANAGEMENT',
-    desc: 'ליווי אישי וניהול מלא מהתכנון ועד הסיום',
-    img: '/images/cap-management.jpg',
-  },
-];
 
-function Card({ cap, index }: { cap: typeof CAPABILITIES[number]; index: number }) {
+function Card({ cap, index }: { cap: CapabilityItem; index: number }) {
   return (
     <motion.div
       className="caps-card"
@@ -102,6 +46,18 @@ function Card({ cap, index }: { cap: typeof CAPABILITIES[number]; index: number 
 }
 
 export function CapabilitiesStrip() {
+  // Content is managed via Admin (capabilities table); defaults are a safe fallback.
+  const { data } = useListCapabilities();
+  const items: CapabilityItem[] =
+    data && data.length > 0
+      ? data.map((c, i) => ({
+          id: String(c.order ?? i + 1).padStart(2, '0'),
+          he: c.title,
+          en: c.labelEn,
+          desc: c.shortDescription,
+          img: c.image ?? '',
+        }))
+      : DEFAULT_CAPABILITIES;
   return (
     <section className="caps-section">
       {/* Metadata */}
@@ -113,7 +69,7 @@ export function CapabilitiesStrip() {
 
       {/* 4 × 2 grid */}
       <div className="caps-grid">
-        {CAPABILITIES.map((cap, i) => (
+        {items.map((cap, i) => (
           <Card key={cap.id} cap={cap} index={i} />
         ))}
       </div>

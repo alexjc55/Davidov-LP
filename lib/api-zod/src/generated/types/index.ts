@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './advantage';
+export * from './capability';
 export * from './capabilityStat';
 export * from './coreDomain';
 export * from './coreDomainStatistic';
@@ -18,6 +20,7 @@ export * from './productJourneyStage';
 export * from './productJourneyStageStage';
 export * from './project';
 export * from './siteSettings';
+export * from './siteSettingsSocialLinksItem';
 export * from './statusIndicator';
 export * from './technicalDrawing';
 export * from './technicalDrawingType';

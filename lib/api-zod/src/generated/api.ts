@@ -27,6 +27,10 @@ export const GetHeroContentResponse = zod.object({
   "primaryCtaLabel": zod.string().describe('Primary CTA button text'),
   "secondaryCtaLabel": zod.string().describe('Secondary CTA button text'),
   "projectBadge": zod.string().optional().describe('Engineering project badge text (e.g. PROJECT 0248)'),
+  "eyebrow": zod.string().nullish(),
+  "primaryCtaLink": zod.string().nullish(),
+  "secondaryCtaLink": zod.string().nullish(),
+  "backgroundImage": zod.string().nullish(),
   "statusIndicators": zod.array(zod.object({
   "stage": zod.string().describe('Stage name in English'),
   "status": zod.string().describe('Status text'),
@@ -42,7 +46,11 @@ export const GetHeroContentResponse = zod.object({
 export const GetPositioningContentResponse = zod.object({
   "headline": zod.string().describe('Main Hebrew positioning headline'),
   "subheadline": zod.string().describe('Secondary Hebrew positioning statement'),
-  "tagline": zod.string().describe('Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.)')
+  "tagline": zod.string().describe('Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.)'),
+  "description": zod.string().nullish(),
+  "image": zod.string().nullish(),
+  "ctaLabel": zod.string().nullish(),
+  "ctaLink": zod.string().nullish()
 })
 
 
@@ -56,7 +64,10 @@ export const ListLifecycleStepsResponseItem = zod.object({
   "labelHe": zod.string().describe('Hebrew label for the step'),
   "labelEn": zod.string().describe('English label (for technical terms like CRM, AI)'),
   "order": zod.number().describe('Display order (1-indexed)'),
-  "description": zod.string().nullish().describe('Optional Hebrew description of this step')
+  "description": zod.string().nullish().describe('Optional Hebrew description of this step'),
+  "paragraphs": zod.array(zod.string()),
+  "bullets": zod.array(zod.string()),
+  "closing": zod.string().nullish()
 })
 export const ListLifecycleStepsResponse = zod.array(ListLifecycleStepsResponseItem)
 
@@ -71,7 +82,24 @@ export const GetSiteSettingsResponse = zod.object({
   "phone": zod.string(),
   "email": zod.string(),
   "address": zod.string().nullish(),
-  "logoUrl": zod.string().nullish()
+  "logoUrl": zod.string().nullish(),
+  "whatsapp": zod.string().nullish(),
+  "workingHours": zod.string().nullish(),
+  "footerDescription": zod.string().nullish(),
+  "copyrightText": zod.string().nullish(),
+  "socialLinks": zod.array(zod.object({
+  "label": zod.string(),
+  "url": zod.string()
+})),
+  "showPrivacyPolicy": zod.boolean(),
+  "showTerms": zod.boolean(),
+  "showSocialLinks": zod.boolean(),
+  "preloaderLabel": zod.string().nullish(),
+  "ctaHeadline": zod.string().nullish(),
+  "ctaDescription": zod.string().nullish(),
+  "ctaButtonText": zod.string().nullish(),
+  "ctaSuccessMessage": zod.string().nullish(),
+  "ctaBackgroundImage": zod.string().nullish()
 })
 
 
@@ -111,6 +139,38 @@ export const ListProductJourneyStagesResponseItem = zod.object({
   "order": zod.number()
 })
 export const ListProductJourneyStagesResponse = zod.array(ListProductJourneyStagesResponseItem)
+
+
+/**
+ * Returns the published activity capabilities ordered by display order
+ * @summary List published capabilities
+ */
+export const ListCapabilitiesResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "labelEn": zod.string(),
+  "shortDescription": zod.string(),
+  "image": zod.string().nullish(),
+  "order": zod.number()
+})
+export const ListCapabilitiesResponse = zod.array(ListCapabilitiesResponseItem)
+
+
+/**
+ * Returns the published company advantages ordered by display order
+ * @summary List published advantages
+ */
+export const ListAdvantagesResponseItem = zod.object({
+  "id": zod.number(),
+  "number": zod.string().nullish(),
+  "title": zod.string(),
+  "intro": zod.string(),
+  "paragraphs": zod.array(zod.string()),
+  "bullets": zod.array(zod.string()),
+  "closing": zod.string().nullish(),
+  "order": zod.number()
+})
+export const ListAdvantagesResponse = zod.array(ListAdvantagesResponseItem)
 
 
 /**

@@ -1,0 +1,182 @@
+import { useRef, useState } from 'react';
+import type { Field } from './config';
+import { adminApi } from './api';
+
+// Shared styles — plain, functional admin look (brand accents only).
+export const inputCls =
+  'w-full bg-white border border-black/20 px-3 py-2 text-[14px] text-black focus:border-[#B8890A] focus:outline-none';
+export const btnCls =
+  'px-4 py-2 bg-[#0A0A0A] text-white text-[13px] font-bold hover:bg-[#F5B400] hover:text-black transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default';
+export const btnGhostCls =
+  'px-3 py-1.5 border border-black/20 text-[12px] font-bold text-black/60 hover:border-[#B8890A] hover:text-black transition-colors cursor-pointer disabled:opacity-40';
+
+export type FormValues = Record<string, unknown>;
+
+function UploadControl({
+  value,
+  accept,
+  onChange,
+}: {
+  value: string;
+  accept: string;
+  onChange: (url: string) => void;
+}) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const isImage = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(value) || value.startsWith('/images/');
+  return (
+    <div>
+      <div className="flex gap-2">
+        <input
+          className={inputCls}
+          dir="ltr"
+          value={value}
+          placeholder="/api/media/… או /images/…"
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <button
+          type="button"
+          className={btnGhostCls}
+          disabled={busy}
+          onClick={() => ref.current?.click()}
+        >
+          {busy ? 'מעלה…' : 'העלאה'}
+        </button>
+        <input
+          ref={ref}
+          type="file"
+          accept={accept}
+          className="hidden"
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            e.target.value = '';
+            if (!f) return;
+            setBusy(true);
+            setError(null);
+            try {
+              const { url } = await adminApi.upload(f);
+              onChange(url);
+            } catch {
+              setError('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP/PDF) וגודל (עד 15MB).');
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
+      </div>
+      {error && <div className="text-red-600 text-[12px] mt-1">{error}</div>}
+      {value && isImage && (
+        <img src={value} alt="" className="mt-2 h-20 object-cover border border-black/10" />
+      )}
+      {value && !isImage && (
+        <a href={value} target="_blank" rel="noreferrer" className="block mt-1 text-[12px] text-[#B8890A] underline" dir="ltr">
+          {value}
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function FieldInput({
+  field,
+  value,
+  onChange,
+}: {
+  field: Field;
+  value: unknown;
+  onChange: (v: unknown) => void;
+}) {
+  switch (field.type) {
+    case 'boolean':
+      return (
+        <label className="flex items-center gap-2 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={Boolean(value)}
+            onChange={(e) => onChange(e.target.checked)}
+            className="w-4 h-4 accent-[#F5B400]"
+          />
+          <span className="text-[13px] text-black/70">{field.label}</span>
+        </label>
+      );
+    case 'number':
+      return (
+        <input
+          className={inputCls}
+          dir="ltr"
+          type="number"
+          value={value === null || value === undefined ? '' : String(value)}
+          onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
+        />
+      );
+    case 'textarea':
+      return (
+        <textarea
+          className={`${inputCls} min-h-[90px]`}
+          value={String(value ?? '')}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      );
+    case 'stringlist':
+      return (
+        <textarea
+          className={`${inputCls} min-h-[110px]`}
+          value={Array.isArray(value) ? (value as string[]).join('\n') : ''}
+          onChange={(e) => onChange(e.target.value.split('\n').map((s) => s.trim()).filter(Boolean))}
+        />
+      );
+    case 'json':
+      return <JsonInput value={value} onChange={onChange} hint={field.hint} />;
+    case 'image':
+      return <UploadControl value={String(value ?? '')} accept=".jpg,.jpeg,.png,.webp" onChange={onChange} />;
+    case 'file':
+      return <UploadControl value={String(value ?? '')} accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={onChange} />;
+    default:
+      return (
+        <input className={inputCls} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />
+      );
+  }
+}
+
+function JsonInput({ value, onChange, hint }: { value: unknown; onChange: (v: unknown) => void; hint?: string }) {
+  const [text, setText] = useState(() => JSON.stringify(value ?? [], null, 1));
+  const [invalid, setInvalid] = useState(false);
+  return (
+    <div>
+      <textarea
+        className={`${inputCls} min-h-[100px] font-mono text-[12px] ${invalid ? 'border-red-500' : ''}`}
+        dir="ltr"
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          try {
+            onChange(JSON.parse(e.target.value));
+            setInvalid(false);
+          } catch {
+            setInvalid(true);
+          }
+        }}
+      />
+      {invalid && <div className="text-red-600 text-[12px] mt-1">JSON לא תקין — השינוי לא יישמר</div>}
+      {hint && <div className="text-black/40 text-[11px] mt-1 font-mono" dir="ltr">{hint}</div>}
+    </div>
+  );
+}
+
+// Normalize values before sending: '' → null for nullable fields, validate required.
+export function prepareValues(fields: Field[], values: FormValues): { data: FormValues; errors: string[] } {
+  const data: FormValues = {};
+  const errors: string[] = [];
+  for (const f of fields) {
+    let v = values[f.name];
+    if (typeof v === 'string') v = v.trim();
+    if ((v === '' || v === undefined) && f.nullable) v = null;
+    if (f.required && (v === '' || v === null || v === undefined)) {
+      errors.push(`שדה חובה: ${f.label}`);
+      continue;
+    }
+    if (v !== undefined) data[f.name] = v;
+  }
+  return { data, errors };
+}

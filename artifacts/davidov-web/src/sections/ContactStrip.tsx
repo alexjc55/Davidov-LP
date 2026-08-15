@@ -90,15 +90,11 @@ export function ContactStrip() {
               <span className="w-12 h-px bg-[#F5B400]/50" />
               <span className="text-white/70">CONTACT</span>
             </div>
-            <h2 className="text-[42px] md:text-[56px] font-black text-white leading-[1.05] tracking-tight text-metallic">
-              יש לכם פרויקט?
-              <br />
-              בואו נדבר.
+            <h2 className="text-[42px] md:text-[56px] font-black text-white leading-[1.05] tracking-tight text-metallic whitespace-pre-line">
+              {settings.ctaHeadline ?? 'יש לכם פרויקט?\nבואו נדבר.'}
             </h2>
-            <p className="mt-6 text-white/55 text-[16px] md:text-[17px] leading-relaxed max-w-md">
-              שלחו לנו פרטים ראשוניים על הפרויקט.
-              <br />
-              הצוות שלנו יבחן את הבקשה ויחזור אליכם להמשך.
+            <p className="mt-6 text-white/55 text-[16px] md:text-[17px] leading-relaxed max-w-md whitespace-pre-line">
+              {settings.ctaDescription ?? 'שלחו לנו פרטים ראשוניים על הפרויקט.\nהצוות שלנו יבחן את הבקשה ויחזור אליכם להמשך.'}
             </p>
 
             <div className="mt-12 flex flex-col gap-3 items-start border-t border-white/10 pt-8">
@@ -141,10 +137,8 @@ export function ContactStrip() {
                   role="status"
                 >
                   <div className="w-3 h-3 bg-[#B8890A] mx-auto mb-8" aria-hidden="true" />
-                  <p className="text-[26px] md:text-[32px] font-black text-[#0A0A0A] leading-tight">
-                    תודה.
-                    <br />
-                    פרטי הפרויקט התקבלו בהצלחה.
+                  <p className="text-[26px] md:text-[32px] font-black text-[#0A0A0A] leading-tight whitespace-pre-line">
+                    {settings.ctaSuccessMessage ?? 'תודה.\nפרטי הפרויקט התקבלו בהצלחה.'}
                   </p>
                   <p className="mt-6 text-black/55 text-[16px]">הצוות שלנו יחזור אליכם בהמשך.</p>
                 </motion.div>
@@ -265,7 +259,7 @@ export function ContactStrip() {
                     disabled={submitting}
                     className="mt-8 w-full bg-[#F5B400] text-[#0A0A0A] font-black text-[16px] py-4 hover:bg-[#0A0A0A] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {submitting ? 'שולח…' : 'שלחו את פרטי הפרויקט'}
+                    {submitting ? 'שולח…' : (settings.ctaButtonText ?? 'שלחו את פרטי הפרויקט')}
                   </button>
 
                   <p className="mt-4 font-mono text-[10.5px] text-black/40 tracking-wide text-center">

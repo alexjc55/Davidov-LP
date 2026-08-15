@@ -5,6 +5,7 @@
  * DAVIDOV & CO LTD — API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { SiteSettingsSocialLinksItem } from './siteSettingsSocialLinksItem';
 
 export interface SiteSettings {
   companyName: string;
@@ -15,4 +16,28 @@ export interface SiteSettings {
   address?: string | null;
   /** @nullable */
   logoUrl?: string | null;
+  /** @nullable */
+  whatsapp?: string | null;
+  /** @nullable */
+  workingHours?: string | null;
+  /** @nullable */
+  footerDescription?: string | null;
+  /** @nullable */
+  copyrightText?: string | null;
+  socialLinks: SiteSettingsSocialLinksItem[];
+  showPrivacyPolicy: boolean;
+  showTerms: boolean;
+  showSocialLinks: boolean;
+  /** @nullable */
+  preloaderLabel?: string | null;
+  /** @nullable */
+  ctaHeadline?: string | null;
+  /** @nullable */
+  ctaDescription?: string | null;
+  /** @nullable */
+  ctaButtonText?: string | null;
+  /** @nullable */
+  ctaSuccessMessage?: string | null;
+  /** @nullable */
+  ctaBackgroundImage?: string | null;
 }

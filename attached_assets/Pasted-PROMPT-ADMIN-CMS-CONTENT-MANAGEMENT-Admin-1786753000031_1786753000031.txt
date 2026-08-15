@@ -1,0 +1,618 @@
+PROMPT — ADMIN / CMS CONTENT MANAGEMENT
+
+עכשיו נעבור לשלב חשוב בתשתית האתר:
+
+מערכת ניהול תוכן (Admin / CMS).
+
+המטרה היא לאפשר למנהל האתר לעדכן את התוכן של DAVIDOV & CO LTD
+ללא צורך לשנות קוד.
+
+חשוב מאוד:
+
+אין לבצע redesign של האתר.
+
+אין לשנות את ה-Design System.
+
+אין להוסיף sections חדשים.
+
+אין לשנות את מבנה ה-Landing Page מעבר למה שנדרש כדי לחבר אותו לנתוני ה-Admin.
+
+==================================================
+1. EXISTING DATABASE
+==================================================
+
+כבר קיימים במערכת:
+
+hero
+positioning
+projects
+core_domains
+product_journey_stages
+capability_stats
+site_settings
+lead_project_types
+leads
+
+אין ליצור טבלאות כפולות אם כבר קיים מבנה מתאים.
+
+לפני שינוי Database:
+
+בדוק את הסכמה הקיימת.
+
+השתמש בטבלאות הקיימות כאשר אפשר.
+
+==================================================
+2. HARD-CODED CONTENT
+==================================================
+
+ה-AUDIT זיהה מספר אזורים שעדיין hard-coded:
+
+• 8 תחומי הפעילות
+• 10 יתרונות
+• 11 שלבי מחזור חיי הפרויקט
+• Hero statistics / metadata
+• Contact details
+• Footer content
+• Preloader text
+• CTA settings
+
+יש להפוך אותם לניתנים לניהול.
+
+==================================================
+3. CAPABILITIES / 8 תחומי הפעילות
+==================================================
+
+צור Admin management עבור תחומי הפעילות.
+
+כל פריט:
+
+id
+title
+shortDescription
+icon / visual identifier
+image
+order
+published
+
+Admin צריך לאפשר:
+
+Add
+Edit
+Delete
+Reorder
+Publish / Unpublish
+
+חשוב:
+
+האתר צריך להציג רק items עם:
+
+published = true
+
+==================================================
+4. ADVANTAGES / 10 היתרונות
+==================================================
+
+צור Admin management עבור היתרונות.
+
+כל יתרון:
+
+id
+number
+title
+description
+order
+published
+
+Admin צריך לאפשר:
+
+Add
+Edit
+Delete
+Reorder
+Publish / Unpublish
+
+המספור צריך להתעדכן בהתאם ל-order,
+או לחלופין להיות שדה editable אם זה מתאים לארכיטקטורה הקיימת.
+
+==================================================
+5. PROJECT LIFE CYCLE
+==================================================
+
+ה-11 שלבים כבר קיימים ב:
+
+product_journey_stages
+
+ודא שהם ניתנים לניהול דרך Admin.
+
+כל שלב צריך לאפשר:
+
+title
+description
+number
+order
+published
+
+Admin:
+
+Edit
+Add
+Delete
+Reorder
+Publish / Unpublish
+
+אין לשנות את התוכן הקיים.
+
+אין למחוק שלבים.
+
+רק לחבר אותם לניהול.
+
+==================================================
+6. HERO
+==================================================
+
+Hero כבר קיים ב-DB.
+
+ודא שה-Admin מאפשר לערוך:
+
+headline
+subtitle
+eyebrow
+background image
+CTA text
+CTA link
+published
+
+חשוב:
+
+אין לאפשר הכנסת נתונים שיווקיים אוטומטיים.
+
+אין ליצור "15+ / 200+" מחדש.
+
+הנתונים צריכים להגיע רק מה-DB.
+
+==================================================
+7. POSITIONING
+==================================================
+
+ודא שניתן לערוך:
+
+headline
+subtitle
+description
+image
+CTA
+
+דרך Admin.
+
+==================================================
+8. CORE DOMAINS
+==================================================
+
+core_domains כבר קיים.
+
+ודא שניתן:
+
+Add
+Edit
+Delete
+Reorder
+Publish / Unpublish
+
+כל domain:
+
+title
+subtitle
+description
+image
+statistics
+order
+published
+
+==================================================
+9. STATISTICS
+==================================================
+
+capability_stats כבר קיים.
+
+Admin צריך לאפשר:
+
+number
+label
+description
+order
+published
+
+הנתונים המאושרים כרגע:
+
+5 — מתכננים מקצועיים
+4 — מפעלי ייצור מתמחים
+6 — צוותי התקנה מקצועיים
+15 — שנות אחריות על הציפוי
+
+אבל:
+
+ה-Admin לא צריך hard-code את המספרים האלה.
+
+הם צריכים להגיע מה-DB.
+
+==================================================
+10. PROJECTS
+==================================================
+
+Projects כבר קיים.
+
+ודא שה-Admin מאפשר:
+
+Create project
+Edit project
+Delete project
+Publish / Unpublish
+Reorder
+Set featured
+
+Fields:
+
+title
+slug
+type
+location
+description
+mainImage
+gallery
+technicalDrawings
+technicalFiles
+featured
+order
+published
+
+==================================================
+11. PROJECT MEDIA
+==================================================
+
+חשוב מאוד:
+
+אפשרות להעלות מספר תמונות לכל פרויקט.
+
+אפשרות להעלות:
+
+JPG
+JPEG
+PNG
+WEBP
+
+בנוסף:
+
+PDF
+technical drawings
+technical documents
+
+הקבצים צריכים להישמר ב-object storage הקיים.
+
+אין לשמור קבצים בינאריים בתוך PostgreSQL.
+
+DB צריך לשמור metadata / URL / storage key.
+
+==================================================
+12. CONTACT DETAILS
+==================================================
+
+צור אזור:
+
+Contact Settings
+
+Admin צריך לאפשר לערוך:
+
+company name
+phone
+WhatsApp
+email
+address
+working hours
+
+אין להכניס פרטי קשר מומצאים.
+
+אם כרגע קיימים placeholders:
+
+שמור אותם עד שיוזנו נתונים אמיתיים.
+
+==================================================
+13. CTA SETTINGS
+==================================================
+
+Admin:
+
+CTA headline
+CTA description
+button text
+success message
+background image
+
+Project types צריכים להגיע מ:
+
+lead_project_types
+
+==================================================
+14. FOOTER SETTINGS
+==================================================
+
+צור:
+
+Footer Settings
+
+אפשר לערוך:
+
+company name
+short description
+phone
+email
+address
+WhatsApp
+social links
+copyright text
+
+אפשר להפעיל / לכבות:
+
+Privacy Policy
+Terms
+social links
+
+==================================================
+15. PRELOADER
+==================================================
+
+Admin צריך לאפשר לערוך:
+
+preloader label
+
+ברירת המחדל:
+
+ENGINEERING / FABRICATION / EXECUTION
+
+==================================================
+16. MEDIA MANAGEMENT
+==================================================
+
+אל תיצור Media Library מורכבת מדי בשלב זה.
+
+אבל יש צורך במבנה שמאפשר:
+
+Upload
+Replace
+Delete
+Preview
+
+עבור תמונות וקבצים.
+
+חשוב במיוחד:
+
+כאשר תמונה מוחלפת,
+לא לשבור references קיימים.
+
+==================================================
+17. ADMIN UI
+==================================================
+
+הממשק צריך להיות פשוט וברור.
+
+אין צורך לבנות Dashboard מפואר.
+
+עדיפות ל:
+
+Sidebar
+Content
+Media
+Projects
+Leads
+Settings
+
+לדוגמה:
+
+CONTENT
+- Hero
+- Positioning
+- Core Domains
+- Capabilities
+- Advantages
+- Project Lifecycle
+- Statistics
+
+PROJECTS
+- All Projects
+- Add Project
+
+LEADS
+- Leads
+
+SETTINGS
+- Contact
+- CTA
+- Footer
+- Site Settings
+
+==================================================
+18. REORDER
+==================================================
+
+בכל רשימה שבה יש order:
+
+עדיפות ל-Drag & Drop.
+
+אם Drag & Drop מסובך מדי במסגרת הקוד הקיים:
+
+השתמש ב-up/down controls.
+
+אבל הסדר חייב להיות ניתן לשינוי ללא קוד.
+
+==================================================
+19. PUBLISH / UNPUBLISH
+==================================================
+
+כל content entity צריך לתמוך ב:
+
+Published
+Unpublished
+
+תוכן unpublished:
+
+לא יוצג באתר הציבורי.
+
+==================================================
+20. VALIDATION
+==================================================
+
+Admin צריך לבצע validation.
+
+לדוגמה:
+
+Title required
+Description required כאשר נדרש
+Image type validation
+File type validation
+File size validation
+
+שגיאות יוצגו בצורה ברורה.
+
+==================================================
+21. SECURITY
+==================================================
+
+חשוב מאוד:
+
+רק משתמש Admin מורשה יכול:
+
+Create
+Edit
+Delete
+Upload
+Publish
+Unpublish
+
+הציבור לא יכול לגשת ל-Admin API.
+
+אין לחשוף credentials.
+
+אין להכניס secrets ל-frontend.
+
+==================================================
+22. PUBLIC WEBSITE
+==================================================
+
+לאחר החיבור:
+
+ה-Landing Page צריך לקבל את התוכן מה-DB.
+
+אין ליצור fallback hard-coded מיותר.
+
+אבל כן אפשר להשאיר fallback בטוח
+כדי שהאתר לא יקרוס אם תוכן מסוים חסר.
+
+==================================================
+23. PERFORMANCE
+==================================================
+
+אל תטען את כל התמונות והקבצים של Admin
+לתוך ה-Landing Page.
+
+האתר הציבורי צריך לטעון רק את:
+
+published content
++
+required media.
+
+Images צריכים להשתמש ב:
+
+lazy loading
+responsive sizing
+appropriate compression
+
+כאשר אפשר.
+
+==================================================
+24. IMPORTANT — DO NOT CHANGE DESIGN
+==================================================
+
+ה-Admin הוא תשתית.
+
+אין לבצע עכשיו:
+
+redesign
+new animations
+new colors
+new typography
+new sections
+
+האתר הציבורי צריך להיראות בדיוק כפי שהוא עכשיו,
+רק שהתוכן שלו יהיה ניתן לניהול.
+
+==================================================
+25. MIGRATION
+==================================================
+
+ה-content הקיים באתר חייב להישמר.
+
+לפני migration:
+
+צור migration מסודר.
+
+העבר את ה-hard-coded content הקיים ל-DB.
+
+אל תאבד:
+
+8 capabilities
+10 advantages
+11 lifecycle stages
+
+אין למחוק מידע קיים.
+
+==================================================
+26. FINAL TEST
+==================================================
+
+לאחר implementation:
+
+1. היכנס ל-Admin.
+2. שנה כותרת אחת.
+3. שמור.
+4. פתח את האתר הציבורי.
+5. ודא שהכותרת השתנתה.
+
+בדוק גם:
+
+Add
+Edit
+Delete
+Reorder
+Publish / Unpublish
+
+לפחות עבור:
+
+Capabilities
+Advantages
+Lifecycle
+Projects
+
+==================================================
+IMPORTANT
+==================================================
+
+אל תשנה את התוכן השיווקי מעבר לחיבור ל-DB.
+
+אל תשכתב את העברית.
+
+אל תוסיף טקסטים חדשים.
+
+אל תמציא נתונים.
+
+אל תבצע redesign.
+
+בסיום דווח:
+
+1. אילו טבלאות כבר היו קיימות.
+2. אילו טבלאות נוספו.
+3. איזה hard-coded content הועבר ל-DB.
+4. אילו sections מחוברים עכשיו ל-Admin.
+5. אילו media files ניתנים לניהול.
+6. האם Projects תומך ב-PDF ושרטוטים.
+7. האם Publish/Unpublish עובד.
+8. האם Reorder עובד.
+9. האם בדיקת Admin → Website הצליחה.

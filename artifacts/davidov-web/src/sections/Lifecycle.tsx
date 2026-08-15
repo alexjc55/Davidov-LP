@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
+import { useListLifecycleSteps } from '@workspace/api-client-react';
+import { DEFAULT_LIFECYCLE_STEPS } from '../data/lifecycle';
 
 // Full lifecycle content — 11 steps, structured text shown on selection.
 type LifecycleStep = {
@@ -11,120 +13,6 @@ type LifecycleStep = {
   closing?: string;
 };
 
-const STEPS: LifecycleStep[] = [
-  {
-    order: 1,
-    labelHe: 'ניהול פרויקט',
-    labelEn: 'PROJECT MANAGEMENT',
-    paragraphs: [
-      'כל פרויקט מקבל מנהל פרויקט אישי המלווה את הלקוח לאורך כל הדרך.',
-      'מנהל הפרויקט מרכז את התהליך מול הלקוח, האדריכל, צוות המדידות, המחלקה ההנדסית, הייצור, הלוגיסטיקה וההתקנה.',
-    ],
-    closing: 'גורם אחראי אחד שמכיר את הפרויקט ויכול לספק תמונת מצב עדכנית בכל שלב.',
-  },
-  {
-    order: 2,
-    labelHe: 'מדידות',
-    labelEn: 'MEASUREMENTS',
-    paragraphs: [
-      'המדידות מבוצעות על ידי אנשי מקצוע העובדים עם החברה.',
-      'הנתונים שנאספים באתר משמשים כבסיס לתכנון ההנדסי ולייצור.',
-      'במקרים מורכבים ניתן לבצע בחינה טכנית של הפתרון באתר עצמו.',
-    ],
-  },
-  {
-    order: 3,
-    labelHe: 'ייעוץ הנדסי',
-    labelEn: 'ENGINEERING CONSULTING',
-    paragraphs: [
-      'לפני תחילת הייצור נבחן הפתרון מבחינה מקצועית.',
-      'הצוות הטכנולוגי מסייע בהתאמת הפתרון לדרישות הפרויקט, לתכנון האדריכלי, למיקום ההתקנה ולדרישות הבטיחות.',
-    ],
-    closing: 'לפתור בעיות טכניות בשלב התכנון ולא באתר בזמן ההתקנה.',
-  },
-  {
-    order: 4,
-    labelHe: 'תכנון קונסטרוקטיבי',
-    labelEn: 'STRUCTURAL DESIGN',
-    paragraphs: [
-      'הפרויקט מתורגם לפתרון קונסטרוקטיבי מפורט. נבחנים:',
-    ],
-    bullets: ['מידות', 'גיאומטריה', 'חיבורים', 'נקודות עיגון', 'אלמנטים קונסטרוקטיביים', 'התאמה למבנה'],
-    closing: 'העבודה מתבצעת באמצעות כלים מקצועיים לתכנון הנדסי.',
-  },
-  {
-    order: 5,
-    labelHe: 'תכנון 3D',
-    labelEn: '3D DESIGN',
-    paragraphs: [
-      'כל מוצר עובר תכנון מפורט בתלת־ממד לפני העברתו לייצור.',
-      'המודל מאפשר לבדוק מראש את המידות, הגיאומטריה, החיבורים ונקודות העיגון.',
-      'במידת הצורך החומר מוצג לאדריכל/לקוח לצורך אישור.',
-    ],
-    closing: 'לא מייצרים לפני שהפתרון ברור.',
-  },
-  {
-    order: 6,
-    labelHe: 'ייצור',
-    labelEn: 'PRODUCTION',
-    paragraphs: [
-      'לאחר אישור התכנון, ההזמנה מועברת לייצור.',
-      'DAVIDOV & CO LTD עובדת עם רשת של 4 מפעלי ייצור מתמחים. המודל מאפשר לנהל מספר פרויקטים במקביל ולשמור על זמני ייצור ואספקה.',
-      'כל מוצר מיוצר בהתאם למסמכי העבודה ולשרטוטים שאושרו.',
-    ],
-  },
-  {
-    order: 7,
-    labelHe: 'בקרת איכות',
-    labelEn: 'QUALITY CONTROL',
-    paragraphs: [
-      'לפני העברת המוצר לשלב הבא מתבצעת בקרת איכות. נבדקים בין היתר:',
-    ],
-    bullets: ['התאמה לשרטוטים', 'מידות', 'גיאומטריה', 'איכות החיבורים', 'איכות העבודה', 'איכות הציפוי'],
-    closing: 'לזהות ולפתור בעיות לפני שהמוצר מגיע לאתר.',
-  },
-  {
-    order: 8,
-    labelHe: 'לוגיסטיקה',
-    labelEn: 'LOGISTICS',
-    paragraphs: [
-      'החברה מנהלת את הלוגיסטיקה והאספקה לאתר.',
-      'מערך הלוגיסטיקה כולל משאית של החברה ושותפים קבועים עם משאיות המצוידות במנופי זרוע.',
-      'ההובלה מתוכננת בהתאם לתנאי האתר וללוח הזמנים של הפרויקט.',
-    ],
-  },
-  {
-    order: 9,
-    labelHe: 'אספקה',
-    labelEn: 'DELIVERY',
-    paragraphs: [
-      'המוצרים מגיעים לאתר בהתאם לתוכנית האספקה.',
-      'תיאום האספקה נעשה מול מנהל הפרויקט והגורמים באתר.',
-    ],
-    closing: 'להביא את המוצר הנכון, בזמן הנכון ובתנאים המתאימים להתקנה.',
-  },
-  {
-    order: 10,
-    labelHe: 'התקנה',
-    labelEn: 'INSTALLATION',
-    paragraphs: [
-      'ההתקנה מתבצעת על ידי צוותי ההתקנה המקצועיים של החברה.',
-      'DAVIDOV & CO LTD מפעילה 6 צוותי התקנה מקצועיים.',
-      'היכולת להפעיל מספר צוותים מאפשרת לבצע התקנות במספר אתרים במקביל ולנהל את משאבי ההתקנה בהתאם ללוחות הזמנים.',
-    ],
-  },
-  {
-    order: 11,
-    labelHe: 'מסירה',
-    labelEn: 'HANDOVER',
-    paragraphs: [
-      'לאחר השלמת ההתקנה מתבצעת קבלה של העבודה.',
-      'מנהל הפרויקט ונציג הלקוח בודקים את העבודה ומוודאים התאמה לדרישות ולתכנון שאושר.',
-      'לאחר השלמת הבדיקה נחתם פרוטוקול מסירת העבודה.',
-    ],
-    closing: 'זהו השלב שבו האחריות עוברת לתוצאה הסופית שהלקוח אישר.',
-  },
-];
 
 // The digital layer that runs through the whole cycle
 const DIGITAL_LAYER = [
@@ -151,7 +39,19 @@ function phaseOf(idx: number) {
 }
 
 export function Lifecycle() {
-  const steps = STEPS;
+  // Content managed via Admin (lifecycle_steps table); defaults are a safe fallback.
+  const { data } = useListLifecycleSteps();
+  const steps: LifecycleStep[] =
+    data && data.length > 0
+      ? data.map((r) => ({
+          order: r.order,
+          labelHe: r.labelHe,
+          labelEn: r.labelEn,
+          paragraphs: r.paragraphs,
+          bullets: r.bullets.length > 0 ? r.bullets : undefined,
+          closing: r.closing ?? undefined,
+        }))
+      : DEFAULT_LIFECYCLE_STEPS;
   const [activeStep, setActiveStep] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
