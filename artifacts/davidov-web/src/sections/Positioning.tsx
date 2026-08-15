@@ -28,7 +28,7 @@ export function Positioning() {
   return (
     <section className="bg-[#1B1D1F] bg-noise border-b border-white/5 relative overflow-hidden" id="method">
       
-      <div className="container mx-auto px-6 md:px-12 py-24 md:py-32">
+      <div className="container mx-auto px-6 md:px-12 py-20 md:py-32">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
           
           {/* Text Content (Right in RTL) */}
@@ -38,10 +38,10 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-4 uppercase"
+              className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-3 md:gap-4 uppercase flex-wrap"
             >
-              <span>{'{ 02 }'}</span>
-              <span className="w-12 h-px bg-[#F5B400]/50" />
+              <span className="whitespace-nowrap flex-none">{'{ 02 }'}</span>
+              <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />
               <span className="text-white/70">OUR APPROACH</span>
             </motion.div>
 
@@ -50,7 +50,7 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="text-[40px] md:text-[50px] lg:text-[60px] font-black text-white mb-2 leading-[1.05] tracking-tight"
+              className="text-[34px] md:text-[50px] lg:text-[60px] font-black text-white mb-2 leading-[1.05] tracking-tight break-words"
             >
               {data.headline}
             </motion.h2>
@@ -60,7 +60,7 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
-              className="text-[32px] md:text-[42px] lg:text-[50px] font-black text-metallic leading-[1.1] mb-10 tracking-tight"
+              className="text-[28px] md:text-[42px] lg:text-[50px] font-black text-metallic leading-[1.1] mb-10 tracking-tight break-words"
             >
               {data.subheadline}
             </motion.h3>
@@ -72,7 +72,7 @@ export function Positioning() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="relative pl-6 border-r-2 border-[#F5B400]/40 mb-12"
             >
-              <p className="text-[18px] md:text-[20px] text-white/60 leading-relaxed font-medium">
+              <p className="text-[16px] md:text-[20px] text-white/60 leading-relaxed font-medium">
                 {data.tagline}
               </p>
             </motion.div>
@@ -91,9 +91,9 @@ export function Positioning() {
                 { num: '04', title: 'מסירת פרויקט', desc: 'בקרת איכות ותיק מתקן מפורט.' },
               ].map((item) => (
                 <div key={item.num} className="group">
-                  <div className="font-mono text-xs text-[#F5B400] mb-2">{item.num}</div>
-                  <h4 className="text-white font-bold text-lg mb-1">{item.title}</h4>
-                  <p className="text-white/40 text-sm">{item.desc}</p>
+                  <div className="font-mono text-[13px] md:text-xs text-[#F5B400] mb-2 whitespace-nowrap">{item.num}</div>
+                  <h4 className="text-white font-bold text-lg mb-1 break-words">{item.title}</h4>
+                  <p className="text-white/40 text-[14px]">{item.desc}</p>
                 </div>
               ))}
             </motion.div>

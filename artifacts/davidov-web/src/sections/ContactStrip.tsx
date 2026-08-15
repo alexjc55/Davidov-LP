@@ -75,8 +75,8 @@ export function ContactStrip() {
   };
 
   return (
-    <section id="contact" className="bg-[#1B1D1F] bg-noise border-t-4 border-[#F5B400] scroll-mt-24" dir="rtl">
-      <div className="container mx-auto px-6 md:px-12 py-24 md:py-32">
+    <section id="contact" className="bg-[#1B1D1F] bg-noise border-t-4 border-[#F5B400] scroll-mt-24 relative overflow-hidden" dir="rtl">
+      <div className="container mx-auto px-6 md:px-12 py-20 md:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Right (RTL first): title + text + contact details */}
           <motion.div
@@ -85,12 +85,12 @@ export function ContactStrip() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
           >
-            <div className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase">
-              <span>{'{ 09 }'}</span>
-              <span className="w-12 h-px bg-[#F5B400]/50" />
+            <div className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-3 md:gap-4 uppercase flex-wrap">
+              <span className="whitespace-nowrap flex-none">{'{ 09 }'}</span>
+              <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />
               <span className="text-white/70">CONTACT</span>
             </div>
-            <h2 className="text-[42px] md:text-[56px] font-black text-white leading-[1.05] tracking-tight text-metallic whitespace-pre-line">
+            <h2 className="text-[36px] sm:text-[42px] md:text-[56px] font-black text-white leading-[1.05] tracking-tight text-metallic whitespace-pre-line break-words">
               {settings.ctaHeadline ?? 'יש לכם פרויקט?\nבואו נדבר.'}
             </h2>
             <p className="mt-6 text-white/55 text-[16px] md:text-[17px] leading-relaxed max-w-md whitespace-pre-line">
@@ -100,19 +100,19 @@ export function ContactStrip() {
             <div className="mt-12 flex flex-col gap-3 items-start border-t border-white/10 pt-8">
               <a
                 href={`tel:${settings.phone}`}
-                className="text-xl md:text-2xl font-black text-white hover:text-[#F5B400] transition-colors tabular-nums"
+                className="text-xl md:text-2xl font-black text-white hover:text-[#F5B400] transition-colors tabular-nums whitespace-nowrap"
                 dir="ltr"
               >
                 {settings.phone}
               </a>
               <a
                 href={`mailto:${settings.email}`}
-                className="text-base md:text-lg font-bold text-white/60 hover:text-[#F5B400] transition-colors"
+                className="text-base md:text-lg font-bold text-white/60 hover:text-[#F5B400] transition-colors break-all"
                 dir="ltr"
               >
                 {settings.email}
               </a>
-              <div className="font-mono text-xs text-white/30 tracking-widest uppercase mt-4">
+              <div className="font-mono text-[13px] md:text-xs text-white/30 tracking-widest uppercase mt-4">
                 {settings.companyName} — {settings.companyTagline}
               </div>
             </div>
@@ -169,7 +169,7 @@ export function ContactStrip() {
                     </div>
                     <div className="sm:col-span-2">
                       <FieldLabel htmlFor="lead-type">סוג הפרויקט *</FieldLabel>
-                      <select id="lead-type" name="projectType" required defaultValue="" className={`${inputClass} appearance-none cursor-pointer [&>option]:bg-white`}>
+                      <select id="lead-type" name="projectType" required defaultValue="" className={`${inputClass} appearance-none cursor-pointer [&>option]:bg-white break-words max-w-full text-ellipsis overflow-hidden`}>
                         <option value="" disabled>
                           בחרו סוג פרויקט
                         </option>
@@ -207,12 +207,12 @@ export function ContactStrip() {
                             <p className="text-[#0A0A0A] text-[14px] font-bold truncate" dir="ltr" style={{ textAlign: 'right' }}>
                               {file.name}
                             </p>
-                            <p className="font-mono text-[11px] text-black/40 mt-0.5">{(file.size / 1024 / 1024).toFixed(1)}MB</p>
+                            <p className="font-mono text-[13px] md:text-[11px] text-black/40 mt-0.5">{(file.size / 1024 / 1024).toFixed(1)}MB</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => setFile(null)}
-                            className="font-mono text-[11px] tracking-widest text-black/50 hover:text-[#B8890A] transition-colors flex-none"
+                            className="font-mono text-[13px] md:text-[11px] tracking-widest text-black/50 hover:text-[#B8890A] transition-colors flex-none whitespace-nowrap"
                           >
                             הסרה ✕
                           </button>
@@ -237,7 +237,7 @@ export function ContactStrip() {
                           }`}
                         >
                           <span className="block text-[#0A0A0A] text-[15px] font-black">צרפו שרטוט או חומר נוסף</span>
-                          <span className="block font-mono text-[11px] tracking-[0.2em] text-black/40 mt-1.5">PDF / JPG / PNG / WEBP — עד 10MB</span>
+                          <span className="block font-mono text-[12px] md:text-[11px] tracking-[0.1em] md:tracking-[0.2em] text-black/40 mt-1.5">PDF / JPG / PNG / WEBP — עד 10MB</span>
                         </button>
                       )}
                       {fileError && (

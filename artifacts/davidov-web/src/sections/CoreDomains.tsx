@@ -27,15 +27,15 @@ function DomainBlock({ domain, index, isLast }: { domain: CoreDomain; index: num
       >
         {/* Text */}
         <div className={imageFirst ? 'lg:order-2' : ''}>
-          <div className="flex items-center gap-4 mb-5">
-            <span className="font-mono text-[13px] text-[#F5B400] tracking-[0.2em]">{number}</span>
-            <span className="w-10 h-px bg-[#F5B400]/60" />
-            <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-white/40 group-hover:text-[#F5B400] transition-colors duration-500">
+          <div className="flex items-center gap-3 md:gap-4 mb-5">
+            <span className="font-mono text-[14px] md:text-[13px] text-[#F5B400] tracking-[0.2em] whitespace-nowrap flex-none">{number}</span>
+            <span className="w-6 md:w-10 h-px bg-[#F5B400]/60 flex-none" />
+            <span className="font-mono text-[13px] md:text-[11px] tracking-[0.3em] uppercase text-white/40 group-hover:text-[#F5B400] transition-colors duration-500">
               {domain.accentLabel}
             </span>
           </div>
 
-          <h3 className="text-[26px] md:text-[34px] font-black text-white leading-[1.1] mb-3">
+          <h3 className="text-[26px] md:text-[34px] font-black text-white leading-[1.1] mb-3 break-words">
             {domain.title}
           </h3>
 
@@ -58,7 +58,7 @@ function DomainBlock({ domain, index, isLast }: { domain: CoreDomain; index: num
               {domain.statistics.map((s, i) => (
                 <div
                   key={`${s.value}-${s.label}-${i}`}
-                  className="border border-white/12 px-3.5 py-2 flex items-baseline gap-2 group-hover:border-white/25 transition-colors duration-500"
+                  className="border border-white/12 px-3.5 py-2 flex items-baseline gap-2 group-hover:border-white/25 transition-colors duration-500 whitespace-nowrap shrink-0"
                 >
                   {s.value && (
                     <span className="font-mono text-[15px] font-bold text-[#F5B400] leading-none">
@@ -66,7 +66,7 @@ function DomainBlock({ domain, index, isLast }: { domain: CoreDomain; index: num
                     </span>
                   )}
                   {s.label && (
-                    <span className="text-[12px] text-white/55 font-medium leading-none">{s.label}</span>
+                    <span className="text-[13px] md:text-[12px] text-white/55 font-medium leading-none">{s.label}</span>
                   )}
                 </div>
               ))}
@@ -86,15 +86,15 @@ function DomainBlock({ domain, index, isLast }: { domain: CoreDomain; index: num
               />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[repeating-linear-gradient(-45deg,transparent,transparent_14px,rgba(255,255,255,0.03)_14px,rgba(255,255,255,0.03)_15px)]">
-                <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-white/30">
+                <span className="font-mono text-[13px] md:text-[11px] tracking-[0.3em] uppercase text-white/30 text-center px-4">
                   {domain.accentLabel} — IMAGE
                 </span>
-                <span className="text-[12px] text-white/25 font-medium">
+                <span className="text-[14px] md:text-[12px] text-white/25 font-medium text-center px-4">
                   {IMAGE_HINTS[domain.accentLabel] ?? ''}
                 </span>
               </div>
             )}
-            <div className="absolute top-0 right-0 bg-[#0A0A0A] px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#F5B400]">
+            <div className="absolute top-0 right-0 bg-[#0A0A0A] px-3 py-1.5 font-mono text-[12px] md:text-[10px] tracking-[0.2em] text-[#F5B400] whitespace-nowrap">
               {number}
             </div>
           </div>
@@ -121,7 +121,7 @@ export function CoreDomains() {
 
   return (
     <section id="core-domains" className="bg-[#0A0A0A] bg-noise border-b border-white/5 relative overflow-hidden" dir="rtl">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-28">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -130,14 +130,14 @@ export function CoreDomains() {
           transition={{ duration: 0.7 }}
           className="mb-14 lg:mb-20"
         >
-          <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#F5B400] tracking-[0.2em]">
-            <span>{'{ 03 }'}</span>
-            <span className="w-12 h-px bg-[#F5B400]" />
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">
+          <div className="flex items-center gap-3 md:gap-4 mb-6 font-mono text-[11px] md:text-sm text-[#F5B400] tracking-widest md:tracking-[0.2em] flex-wrap">
+            <span className="whitespace-nowrap flex-none">{'{ 03 }'}</span>
+            <span className="w-8 md:w-12 h-px bg-[#F5B400] flex-none" />
+            <span className="font-mono uppercase text-white/40">
               ENGINEERING + MANUFACTURING + EXECUTION
             </span>
           </div>
-          <h2 className="text-[32px] md:text-[46px] font-black text-white leading-[1.05] max-w-3xl">
+          <h2 className="text-[32px] md:text-[46px] font-black text-white leading-[1.05] max-w-3xl break-words">
             שלושה תחומי ליבה. מערכת עבודה אחת.
           </h2>
           <p className="mt-5 text-white/55 text-[16px] md:text-[18px] font-medium max-w-2xl leading-relaxed">

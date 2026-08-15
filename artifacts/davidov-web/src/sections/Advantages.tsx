@@ -23,9 +23,9 @@ function AdvantageRow({ adv, isOpen, onToggle }: { adv: Advantage; isOpen: boole
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full text-right py-5 md:py-6 px-2 md:px-4 flex items-center gap-4 md:gap-5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
+        className="w-full text-right py-5 md:py-6 px-2 md:px-4 flex items-start sm:items-center gap-3 md:gap-5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
       >
-        <span className={`font-mono text-base md:text-lg tabular-nums transition-colors duration-300 ${isOpen ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
+        <span className={`font-mono text-base md:text-lg tabular-nums transition-colors duration-300 whitespace-nowrap flex-none mt-1 sm:mt-0 ${isOpen ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
           {adv.id}
         </span>
 
@@ -33,7 +33,7 @@ function AdvantageRow({ adv, isOpen, onToggle }: { adv: Advantage; isOpen: boole
           <span className={`block text-[18px] md:text-[20px] font-black leading-tight transition-colors duration-300 ${isOpen ? 'text-white' : 'text-white/75 group-hover:text-white'}`}>
             {adv.title}
           </span>
-          <span className={`block text-[13px] md:text-[14px] mt-1 font-medium transition-colors duration-300 ${isOpen ? 'text-white/60' : 'text-white/35'}`}>
+          <span className={`block text-[14px] mt-1 font-medium transition-colors duration-300 ${isOpen ? 'text-white/60' : 'text-white/35'}`}>
             {adv.intro}
           </span>
         </span>
@@ -108,8 +108,8 @@ export function Advantages() {
   const mid = Math.ceil(ADVANTAGES.length / 2);
 
   return (
-    <section className="bg-[#0A0A0A] bg-noise border-b border-white/5 relative" id="advantages">
-      <div className="container mx-auto px-6 md:px-12 py-24 md:py-36">
+    <section className="bg-[#0A0A0A] bg-noise border-b border-white/5 relative overflow-hidden" id="advantages">
+      <div className="container mx-auto px-6 md:px-12 py-20 md:py-36">
 
         {/* Section Header */}
         <div className="mb-16 md:mb-20 flex flex-col md:flex-row justify-between items-end gap-10">
@@ -119,10 +119,10 @@ export function Advantages() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase"
+              className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-3 md:gap-4 uppercase flex-wrap"
             >
-              <span>{'{ 07 }'}</span>
-              <span className="w-12 h-px bg-[#F5B400]/50" />
+              <span className="whitespace-nowrap flex-none">{'{ 07 }'}</span>
+              <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />
               <span className="text-white/70">WHY DAVIDOV</span>
             </motion.div>
 
@@ -131,7 +131,7 @@ export function Advantages() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-[42px] md:text-[60px] lg:text-[72px] font-black text-white leading-[1.05] tracking-tight max-w-3xl text-metallic"
+              className="text-[38px] md:text-[60px] lg:text-[72px] font-black text-white leading-[1.05] tracking-tight max-w-3xl text-metallic break-words"
             >
               היתרונות שלנו
             </motion.h2>

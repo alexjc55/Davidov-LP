@@ -55,9 +55,9 @@ export function Hero() {
         </AnimatePresence>
         
         {/* Dark Overlays */}
-        <div className="absolute inset-0 bg-black/60 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent z-10 opacity-90" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/80 via-transparent to-transparent z-10" />
+        <div className="absolute inset-0 bg-black/50 sm:bg-black/60 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 sm:via-transparent to-transparent z-10 opacity-90 sm:opacity-100" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/90 sm:from-[#0A0A0A]/80 via-transparent to-transparent z-10" />
       </motion.div>
 
       {/* Blueprint grid overlay — lines draw themselves on load */}
@@ -89,17 +89,17 @@ export function Hero() {
       </svg>
 
       {/* Content Container */}
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-20 mx-auto px-6 md:px-12 flex flex-col justify-center h-full pt-10 pb-24 will-change-transform">
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-20 mx-auto px-6 md:px-12 flex flex-col justify-center h-full pt-16 sm:pt-10 pb-20 sm:pb-24 will-change-transform">
         
         {/* Section Marker */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-4 uppercase"
+          className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-3 md:gap-4 uppercase flex-wrap"
         >
-          <span>{'{ 01 }'}</span>
-          <span className="w-12 h-px bg-[#F5B400]/50" />
+          <span className="whitespace-nowrap flex-none">{'{ 01 }'}</span>
+          <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />
           <span className="text-white/70">DAVIDOV ENGINEERING</span>
         </motion.div>
 
@@ -109,7 +109,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1, ease: [0.25, 1, 0.5, 1] }}
-            className="text-[42px] sm:text-[56px] md:text-[70px] lg:text-[80px] font-black leading-[1.05] tracking-tight text-white mb-2"
+            className="text-[36px] sm:text-[56px] md:text-[70px] lg:text-[80px] font-black leading-[1.05] tracking-tight text-white mb-2 break-words"
           >
             {isLoading ? '...' : data.headline}
           </motion.h1>
@@ -118,7 +118,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.15, ease: [0.25, 1, 0.5, 1] }}
-            className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[54px] font-black leading-[1.05] tracking-tight text-metallic mb-10"
+            className="text-[26px] sm:text-[38px] md:text-[46px] lg:text-[54px] font-black leading-[1.05] tracking-tight text-metallic mb-10 break-words"
           >
             {isLoading ? '...' : data.subheadline}
           </motion.h2>
@@ -139,18 +139,18 @@ export function Hero() {
             <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right" />
           </a>
 
-          <div className="flex gap-10 border-r border-white/20 pr-8" dir="rtl">
+          <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 border-t sm:border-t-0 sm:border-r border-white/20 pt-6 sm:pt-0 sm:pr-8 mt-6 sm:mt-0 w-full sm:w-auto" dir="rtl">
             <div className="flex flex-col">
               <AnimatedNumber value="5" className="text-white text-2xl font-bold font-mono tabular-nums" />
-              <span className="text-white/40 text-xs font-mono tracking-wider">מתכננים מקצועיים</span>
+              <span className="text-white/40 text-[13px] md:text-xs font-mono tracking-wider whitespace-nowrap">מתכננים מקצועיים</span>
             </div>
             <div className="flex flex-col">
               <AnimatedNumber value="4" className="text-white text-2xl font-bold font-mono tabular-nums" />
-              <span className="text-white/40 text-xs font-mono tracking-wider">מפעלי ייצור</span>
+              <span className="text-white/40 text-[13px] md:text-xs font-mono tracking-wider whitespace-nowrap">מפעלי ייצור</span>
             </div>
             <div className="flex flex-col">
               <AnimatedNumber value="6" className="text-white text-2xl font-bold font-mono tabular-nums" />
-              <span className="text-white/40 text-xs font-mono tracking-wider">צוותי התקנה</span>
+              <span className="text-white/40 text-[13px] md:text-xs font-mono tracking-wider whitespace-nowrap">צוותי התקנה</span>
             </div>
           </div>
         </motion.div>
@@ -164,7 +164,7 @@ export function Hero() {
         transition={{ duration: 1, delay: 2 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
       >
-        <span className="font-mono text-[10px] text-white/40 tracking-[0.3em] uppercase rotate-90 mb-6">Scroll</span>
+        <span className="font-mono text-[12px] md:text-[10px] text-white/40 tracking-[0.3em] uppercase rotate-90 mb-6">Scroll</span>
         <div className="w-[1px] h-16 bg-white/10 relative overflow-hidden">
           <motion.div 
             animate={{ y: ['-100%', '100%'] }}

@@ -19,10 +19,10 @@ export function Footer() {
             <img
               src={settings.logoUrl ?? '/logos/logo-light.png'}
               alt={settings.companyName}
-              className="h-12 md:h-14 w-auto object-contain"
+              className="h-10 md:h-14 w-auto object-contain"
             />
             {settings.footerDescription && (
-              <p className="text-[13px] text-white/40 mt-4 max-w-xs leading-relaxed">
+              <p className="text-[14px] md:text-[13px] text-white/40 mt-4 max-w-xs leading-relaxed">
                 {settings.footerDescription}
               </p>
             )}
@@ -30,10 +30,10 @@ export function Footer() {
 
           {/* Navigation cell */}
           <div className="py-10 md:py-12 md:px-10 border-b border-white/10 md:border-b-0">
-            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#F5B400] block mb-5">
+            <span className="font-mono text-[12px] md:text-[10px] tracking-[0.3em] uppercase text-[#F5B400] block mb-5">
               / Navigation
             </span>
-            <nav aria-label="ניווט תחתון" className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] font-bold">
+            <nav aria-label="ניווט תחתון" className="grid grid-cols-2 gap-x-2 sm:gap-x-6 gap-y-2.5 text-[14px] font-bold">
               <a href="#method" className="text-white/60 hover:text-[#F5B400] transition-colors">שיטת העבודה</a>
               <a href="#core-domains" className="text-white/60 hover:text-[#F5B400] transition-colors">תחומי ליבה</a>
               <a href="#lifecycle" className="text-white/60 hover:text-[#F5B400] transition-colors">מחזור חיי פרויקט</a>
@@ -45,14 +45,14 @@ export function Footer() {
 
           {/* Contact cell */}
           <div className="py-10 md:py-12 md:pr-10">
-            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#F5B400] block mb-5">
+            <span className="font-mono text-[12px] md:text-[10px] tracking-[0.3em] uppercase text-[#F5B400] block mb-5">
               / Contact
             </span>
             <div className="flex flex-col gap-2.5 text-[14px]">
-              <a href={`tel:${settings.phone?.replace(/[^+\d]/g, '')}`} className="text-white hover:text-[#F5B400] transition-colors font-black text-[18px] tabular-nums font-mono" dir="ltr">
+              <a href={`tel:${settings.phone?.replace(/[^+\d]/g, '')}`} className="text-white hover:text-[#F5B400] transition-colors font-black text-[18px] tabular-nums font-mono whitespace-nowrap" dir="ltr">
                 {settings.phone}
               </a>
-              <a href={`mailto:${settings.email}`} className="text-white/60 hover:text-[#F5B400] transition-colors font-bold" dir="ltr">
+              <a href={`mailto:${settings.email}`} className="text-white/60 hover:text-[#F5B400] transition-colors font-bold break-all" dir="ltr">
                 {settings.email}
               </a>
               {settings.whatsapp && (
@@ -60,7 +60,7 @@ export function Footer() {
                   href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-fit items-center gap-2 mt-1 border border-white/15 px-4 py-2 font-mono text-[11px] tracking-[0.2em] uppercase text-white/70 hover:border-[#F5B400] hover:text-[#F5B400] transition-colors"
+                  className="inline-flex w-fit items-center gap-2 mt-1 border border-white/15 px-4 py-2 font-mono text-[13px] md:text-[11px] tracking-[0.2em] uppercase text-white/70 hover:border-[#F5B400] hover:text-[#F5B400] transition-colors whitespace-nowrap"
                   dir="ltr"
                 >
                   WhatsApp ↗
@@ -84,7 +84,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10.5px] text-white/25 tracking-wider">
+        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] md:text-[10.5px] text-white/25 tracking-wider text-center sm:text-right">
           <span>{settings.copyrightText ?? `© ${year} ${settings.companyName}`}</span>
           <button
             type="button"
@@ -122,7 +122,7 @@ export function Footer() {
 
       {/* Giant wordmark strip */}
       <div aria-hidden="true" className="relative select-none pointer-events-none overflow-hidden" dir="ltr">
-        <div className="text-[13vw] leading-[0.78] font-black tracking-tight text-transparent whitespace-nowrap text-center translate-y-[10%] [-webkit-text-stroke:1px_rgba(255,255,255,0.08)]">
+        <div className="text-[13vw] leading-[0.78] font-black tracking-tight text-transparent whitespace-nowrap text-center translate-y-[10%] [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] pb-2 md:pb-0">
           DAVIDOV&nbsp;&amp;&nbsp;CO
         </div>
       </div>

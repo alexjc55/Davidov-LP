@@ -82,7 +82,7 @@ export function Lifecycle() {
   const activePhase = phaseOf(activeStep);
 
   return (
-    <section className="bg-[#0A0A0A] bg-noise relative" id="lifecycle" ref={containerRef}>
+    <section className="bg-[#0A0A0A] bg-noise relative overflow-hidden" id="lifecycle" ref={containerRef}>
       <div className="container mx-auto px-6 md:px-12 py-32 md:py-44 relative z-10">
 
         {/* Section Header */}
@@ -93,10 +93,10 @@ export function Lifecycle() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase"
+              className="font-mono text-[11px] md:text-sm tracking-widest md:tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-3 md:gap-4 uppercase flex-wrap"
             >
-              <span>{'{ 05 }'}</span>
-              <span className="w-12 h-px bg-[#F5B400]/50" />
+              <span className="whitespace-nowrap flex-none">{'{ 05 }'}</span>
+              <span className="w-8 md:w-12 h-px bg-[#F5B400]/50 flex-none" />
               <span className="text-white/60">LIFECYCLE</span>
             </motion.div>
 
@@ -105,7 +105,7 @@ export function Lifecycle() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-[42px] md:text-[60px] lg:text-[72px] font-black text-white leading-[1.05] tracking-tight max-w-3xl text-metallic"
+              className="text-[38px] md:text-[60px] lg:text-[72px] font-black text-white leading-[1.05] tracking-tight max-w-3xl text-metallic break-words"
             >
               מחזור חיי פרויקט
             </motion.h2>
@@ -149,11 +149,11 @@ export function Lifecycle() {
                   <div key={step.order}>
                     {/* Phase divider — breaks the monotony of 11 identical rows */}
                     {isPhaseStart && (
-                      <div className={`flex items-center gap-4 pt-10 pb-4 lg:pr-16 ${idx === 0 ? 'pt-0' : ''}`}>
-                        <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold">
+                      <div className={`flex items-center gap-3 md:gap-4 pt-10 pb-4 lg:pr-16 ${idx === 0 ? 'pt-0' : ''}`}>
+                        <span className="font-mono text-[13px] md:text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold flex-none whitespace-nowrap">
                           {phase.en}
                         </span>
-                        <span className="text-[15px] font-black text-white">
+                        <span className="text-[15px] font-black text-white whitespace-nowrap flex-none">
                           {phase.title}
                         </span>
                         <span className="flex-1 h-px bg-white/10" />
@@ -177,11 +177,11 @@ export function Lifecycle() {
                       }`} />
 
                       <div className="flex flex-col">
-                        <div className="flex items-center gap-5">
-                          <div className={`font-mono text-base md:text-lg transition-colors duration-500 tabular-nums leading-none ${isActive ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
+                        <div className="flex items-center gap-4 md:gap-5">
+                          <div className={`font-mono text-base md:text-lg transition-colors duration-500 tabular-nums leading-none whitespace-nowrap flex-none ${isActive ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
                             {String(step.order).padStart(2, '0')}
                           </div>
-                          <h4 className={`text-xl md:text-2xl transition-colors duration-500 leading-none ${isActive ? 'text-white font-black' : 'text-white/45 font-bold group-hover:text-white/70'}`}>
+                          <h4 className={`text-xl md:text-2xl transition-colors duration-500 leading-none break-words ${isActive ? 'text-white font-black' : 'text-white/45 font-bold group-hover:text-white/70'}`}>
                             {step.labelHe}
                           </h4>
                         </div>
@@ -339,26 +339,29 @@ export function Lifecycle() {
           transition={{ duration: 0.7 }}
           className="mt-20 lg:mt-28 border border-white/10 bg-[#111213]"
         >
-          <div className="px-6 md:px-10 pt-8 pb-2 flex items-center gap-4">
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold">
-              DIGITAL LAYER
-            </span>
+          <div className="px-6 md:px-10 pt-8 pb-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              <span className="font-mono text-[13px] md:text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold whitespace-nowrap flex-none">
+                DIGITAL LAYER
+              </span>
+              <span className="sm:hidden flex-1 h-px bg-white/10" />
+            </div>
             <span className="text-[15px] font-black text-white">
               מערכת דיגיטלית אחת מחברת את כל השלבים
             </span>
-            <span className="flex-1 h-px bg-white/10" />
+            <span className="hidden sm:block flex-1 h-px bg-white/10" />
           </div>
-          <div className="px-6 md:px-10 pb-8 pt-4 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8">
+          <div className="px-6 md:px-10 pb-8 pt-4 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-y-4">
             {DIGITAL_LAYER.map((item, i) => (
-              <div key={item.en} className="relative py-3 pl-3">
+              <div key={item.en} className="relative py-1 md:py-3 pl-3">
                 {/* connector line between items on desktop */}
                 {i < DIGITAL_LAYER.length - 1 && (
                   <span className="hidden xl:block absolute top-1/2 left-0 w-3 h-px bg-[#F5B400]/50" aria-hidden="true" />
                 )}
-                <div className="font-mono text-[12px] tracking-[0.15em] text-white font-bold">
+                <div className="font-mono text-[13px] md:text-[12px] tracking-[0.15em] text-white font-bold pr-1">
                   {item.en}
                 </div>
-                <div className="text-[13px] text-white/55 font-medium mt-1">
+                <div className="text-[14px] md:text-[13px] text-white/55 font-medium mt-1 pr-1">
                   {item.he}
                 </div>
               </div>

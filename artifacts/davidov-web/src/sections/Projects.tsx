@@ -62,10 +62,10 @@ function PdfViewer({ drawing, onClose }: { drawing: Drawing; onClose: () => void
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[#F5B400] uppercase flex-none">
+          <span className="font-mono text-[12px] md:text-[10px] tracking-[0.2em] text-[#F5B400] uppercase flex-none whitespace-nowrap">
             {drawing.type === 'pdf' ? 'PDF' : 'IMG'}
           </span>
-          <span className="text-white font-bold text-[15px] truncate">{drawing.title}</span>
+          <span className="text-white font-bold text-[16px] md:text-[15px] truncate">{drawing.title}</span>
         </div>
         <div className="flex items-center gap-2 flex-none">
           <a
@@ -151,7 +151,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   const drawingsBlock =
     drawings.length > 0 ? (
           <div className="px-5 md:px-8 py-5 border-t border-white/10">
-            <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-3">
+            <div className="font-mono text-[11px] md:text-[10px] tracking-[0.1em] md:tracking-[0.25em] uppercase text-white/40 mb-3">
               TECHNICAL DRAWINGS — שרטוטים טכניים
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -177,15 +177,15 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                         </span>
                       </div>
                     )}
-                    <div className="absolute top-0 left-0 bg-[#0A0A0A] px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-[#F5B400] uppercase">
+                    <div className="absolute top-0 left-0 bg-[#0A0A0A] px-2 py-1 font-mono text-[11px] md:text-[9px] tracking-[0.2em] text-[#F5B400] uppercase whitespace-nowrap">
                       {d.type === 'pdf' ? 'PDF' : 'IMG'}
                     </div>
                   </div>
                   <div className="px-3 py-2 flex items-center justify-between gap-2">
-                    <span className="text-white/80 text-[13px] font-bold group-hover:text-[#F5B400] transition-colors truncate">
+                    <span className="text-white/80 text-[14px] md:text-[13px] font-bold group-hover:text-[#F5B400] transition-colors truncate">
                       {d.title}
                     </span>
-                    <span className="font-mono text-[10px] text-white/40 flex-none">↗</span>
+                    <span className="font-mono text-[12px] md:text-[10px] text-white/40 flex-none">↗</span>
                   </div>
                 </button>
               ))}
@@ -296,9 +296,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             {project.shortDescription && (
               <p className="text-white/70 text-[15px] leading-relaxed mb-2">{project.shortDescription}</p>
             )}
-            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-white/45 font-medium">
-              {project.location && <span>{project.location}</span>}
-              {project.year != null && <span className="font-mono">{project.year}</span>}
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/45 font-medium">
+              {project.location && <span className="break-words">{project.location}</span>}
+              {project.year != null && <span className="font-mono whitespace-nowrap">{project.year}</span>}
             </div>
           </div>
         )}
@@ -353,7 +353,7 @@ function ProjectCard({
               <span className="font-mono text-[10px] tracking-[0.25em] text-white/25 uppercase">No cover</span>
             </div>
           )}
-          <div className="absolute top-0 right-0 bg-[#0A0A0A] px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#F5B400]">
+          <div className="absolute top-0 right-0 bg-[#0A0A0A] px-3 py-1.5 font-mono text-[12px] md:text-[10px] tracking-[0.2em] text-[#F5B400] whitespace-nowrap">
             {String(index + 1).padStart(2, '0')}
           </div>
           {/* Hover veil */}
@@ -364,10 +364,10 @@ function ProjectCard({
           </div>
         </div>
         <div className="pt-3 flex items-baseline justify-between gap-3">
-          <h3 className="text-[#0A0A0A] text-[15px] md:text-[16px] font-black leading-tight group-hover:text-[#B8890A] transition-colors duration-300">
+          <h3 className="text-[#0A0A0A] text-[15px] md:text-[16px] font-black leading-tight group-hover:text-[#B8890A] transition-colors duration-300 break-words flex-1">
             {project.title}
           </h3>
-          <span className="text-[12px] text-[#0A0A0A]/45 font-medium truncate">{project.category}</span>
+          <span className="text-[13px] md:text-[12px] text-[#0A0A0A]/45 font-medium truncate flex-none">{project.category}</span>
         </div>
       </button>
     </motion.article>
@@ -402,14 +402,14 @@ export function Projects() {
           transition={{ duration: 0.7 }}
           className="mb-10 lg:mb-12"
         >
-          <div className="flex items-center gap-4 mb-4">
-            <span className="font-mono text-sm text-[#F5B400] tracking-[0.2em]">{'{ 08 }'}</span>
-            <span className="w-12 h-px bg-[#F5B400]" />
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0A0A0A]/40">
+          <div className="flex items-center gap-3 md:gap-4 mb-4 font-mono text-[11px] md:text-sm text-[#F5B400] tracking-widest md:tracking-[0.2em] flex-wrap">
+            <span className="whitespace-nowrap flex-none">{'{ 08 }'}</span>
+            <span className="w-8 md:w-12 h-px bg-[#F5B400] flex-none" />
+            <span className="font-mono uppercase text-[#0A0A0A]/40">
               SELECTED WORKS
             </span>
           </div>
-          <h2 className="text-[30px] md:text-[40px] font-black text-[#0A0A0A] leading-[1.05]">
+          <h2 className="text-[28px] md:text-[40px] font-black text-[#0A0A0A] leading-[1.05] break-words">
             פרויקטים נבחרים
           </h2>
         </motion.div>
@@ -440,7 +440,7 @@ export function Projects() {
         {/* Grid / empty state */}
         {isLoading ? null : visible.length === 0 ? (
           <div className="border border-[#0A0A0A]/10 py-16 px-8 text-center">
-            <div className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#B8890A] mb-4">
+            <div className="font-mono text-[11px] tracking-widest md:tracking-[0.25em] uppercase text-[#B8890A] mb-4">
               PORTFOLIO — IN PREPARATION
             </div>
             <p className="text-[#0A0A0A]/60 text-[17px] font-medium max-w-md mx-auto leading-relaxed">

@@ -88,7 +88,7 @@ export function Header() {
           <div className="flex-1 flex justify-end">
             <a
               href="#contact"
-              className="hidden md:inline-block group relative overflow-hidden bg-white/10 text-white border border-white/20 px-8 py-3 text-[13px] font-bold tracking-wide transition-all hover:border-[#F5B400]"
+              className="hidden md:inline-block group relative overflow-hidden bg-white/10 text-white border border-white/20 px-8 py-3 text-[13px] lg:text-[14px] font-bold tracking-wide transition-all hover:border-[#F5B400]"
             >
               <span className="relative z-10 group-hover:text-[#0A0A0A] transition-colors duration-300">בואו נדבר</span>
               <div className="absolute inset-0 bg-[#F5B400] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right" />
@@ -124,7 +124,7 @@ export function Header() {
             >
               {/* Drawer header */}
               <div className="flex items-center justify-between px-8 pt-7 pb-6 border-b border-white/10 flex-none">
-                <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-white/40">
+                <span className="font-mono text-[13px] md:text-[11px] tracking-[0.3em] uppercase text-white/40">
                   MENU
                 </span>
                 <button
@@ -151,13 +151,13 @@ export function Header() {
                         onClick={() => setMenuOpen(false)}
                         className="group flex items-center gap-5 py-4 border-b border-white/10 hover:border-[#F5B400]/60 transition-colors"
                       >
-                        <span className="font-mono text-[12px] text-[#F5B400] tabular-nums flex-none">
+                        <span className="font-mono text-[14px] md:text-[12px] text-[#F5B400] tabular-nums flex-none whitespace-nowrap">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span className="text-[22px] font-black text-white/80 group-hover:text-white transition-colors leading-none">
                           {label}
                         </span>
-                        <span className="mr-auto font-mono text-[9px] tracking-[0.2em] uppercase text-white/25 group-hover:text-[#F5B400] transition-colors flex-none">
+                        <span className="mr-auto font-mono text-[11px] md:text-[9px] tracking-[0.2em] uppercase text-white/25 group-hover:text-[#F5B400] transition-colors flex-none whitespace-nowrap">
                           {en}
                         </span>
                       </motion.a>
@@ -176,7 +176,7 @@ export function Header() {
                     </a>
                   )}
                   {settings.email && (
-                    <a href={`mailto:${settings.email}`} className="flex items-center gap-3 text-white/60 hover:text-[#F5B400] transition-colors text-[14px] font-medium" dir="ltr">
+                    <a href={`mailto:${settings.email}`} className="flex items-center gap-3 text-white/60 hover:text-[#F5B400] transition-colors text-[14px] font-medium break-all" dir="ltr">
                       <Mail size={15} className="flex-none" />
                       <span className="font-mono tracking-wide">{settings.email}</span>
                     </a>
