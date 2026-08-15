@@ -339,7 +339,7 @@ function ProjectCard({
         onClick={onOpen}
         className="group block w-full text-right cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5B400]"
       >
-        <div className="relative overflow-hidden bg-[#141414] aspect-[4/3]">
+        <div className="relative overflow-hidden bg-[#141414] aspect-[4/3] border border-[#0A0A0A]/15 group-hover:border-[#F5B400] transition-colors duration-300">
           {cardImage ? (
             <img
               src={cardImage}
