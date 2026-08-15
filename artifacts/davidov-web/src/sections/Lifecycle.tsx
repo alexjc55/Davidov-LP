@@ -138,7 +138,7 @@ export function Lifecycle() {
               style={{ height: '100%' }}
             />
 
-            <div className="flex flex-col" ref={listRef}>
+            <div className="flex flex-col lg:pb-[45vh]" ref={listRef}>
               {steps.map((step, idx) => {
                 const isActive = activeStep === idx;
                 const isPast = activeStep > idx;
