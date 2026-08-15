@@ -88,7 +88,13 @@ export function Footer() {
           <span>{settings.copyrightText ?? `© ${year} ${settings.companyName}`}</span>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => {
+              // Drop any #section hash so the browser doesn't re-anchor to it.
+              if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             className="group inline-flex items-center gap-2 uppercase tracking-[0.25em] text-white/40 hover:text-[#F5B400] transition-colors cursor-pointer"
           >
             Back to top
