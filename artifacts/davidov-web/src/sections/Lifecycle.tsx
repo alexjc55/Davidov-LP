@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { useListLifecycleSteps } from '@workspace/api-client-react';
 import { DEFAULT_LIFECYCLE_STEPS } from '../data/lifecycle';
 
@@ -55,6 +55,29 @@ export function Lifecycle() {
   const [activeStep, setActiveStep] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  // Scroll-driven step switching, calibrated to the step LIST (not the whole
+  // section): switching starts only once the list is on screen and finishes
+  // while the sticky card is still fully pinned and readable.
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start 0.6', 'end 0.72'],
+  });
+
+  // A fresh manual (click) selection must not be overridden by scroll-sync.
+  const manualUntilRef = useRef(0);
+
+  useEffect(() => {
+    return scrollYProgress.on('change', (latest) => {
+      if (steps.length === 0) return;
+      if (Date.now() < manualUntilRef.current) return;
+      const stepIndex = Math.min(
+        Math.max(0, Math.floor(latest * steps.length)),
+        steps.length - 1,
+      );
+      setActiveStep((prev) => (prev === stepIndex ? prev : stepIndex));
+    });
+  }, [scrollYProgress, steps.length]);
 
   const activePhase = phaseOf(activeStep);
 
@@ -115,7 +138,7 @@ export function Lifecycle() {
               style={{ height: '100%' }}
             />
 
-            <div className="flex flex-col">
+            <div className="flex flex-col" ref={listRef}>
               {steps.map((step, idx) => {
                 const isActive = activeStep === idx;
                 const isPast = activeStep > idx;
@@ -141,7 +164,11 @@ export function Lifecycle() {
                       type="button"
                       aria-current={isActive ? 'step' : undefined}
                       className="relative py-4 cursor-pointer group lg:pr-16 text-right w-full focus-visible:outline-2 focus-visible:outline-[#F5B400]"
-                      onClick={() => setActiveStep(idx)}
+                      onClick={() => {
+                        // Manual selection wins over scroll-sync for a moment.
+                        manualUntilRef.current = Date.now() + 1200;
+                        setActiveStep(idx);
+                      }}
                     >
                       {/* Node */}
                       <div className={`absolute top-1/2 -translate-y-1/2 right-[21px] w-[9px] h-[9px] rotate-45 transition-all duration-500 hidden lg:block z-20 ${
