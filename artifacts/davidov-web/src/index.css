@@ -92,6 +92,11 @@
 section[id] {
   scroll-margin-top: 90px;
 }
-html {
-  scroll-behavior: smooth;
+/* Native smooth behavior is disabled — Lenis drives all scrolling. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }

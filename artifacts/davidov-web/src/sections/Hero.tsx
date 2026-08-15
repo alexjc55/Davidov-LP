@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 import { useGetHeroContent } from '@workspace/api-client-react';
 import { defaultHeroContent } from '../data/defaults';
 
@@ -14,6 +15,13 @@ export function Hero() {
   const { data = defaultHeroContent, isLoading } = useGetHeroContent();
   const [photoIndex, setPhotoIndex] = useState(0);
 
+  // Parallax: background drifts slower, content lifts and fades as you scroll away.
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+
   const advance = useCallback(() => {
     setPhotoIndex(i => (i + 1) % PHOTOS.length);
   }, []);
@@ -24,10 +32,10 @@ export function Hero() {
   }, [advance]);
 
   return (
-    <section className="relative min-h-[100dvh] w-full flex items-center bg-[#0A0A0A] overflow-hidden pt-20">
+    <section ref={sectionRef} className="relative min-h-[100dvh] w-full flex items-center bg-[#0A0A0A] overflow-hidden pt-20">
       
       {/* Background Images */}
-      <div className="absolute inset-0 z-0">
+      <motion.div style={{ y: bgY }} className="absolute inset-0 z-0 will-change-transform">
         <AnimatePresence initial={false}>
           <motion.div
             key={photoIndex}
@@ -49,10 +57,38 @@ export function Hero() {
         <div className="absolute inset-0 bg-black/60 z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent z-10 opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/80 via-transparent to-transparent z-10" />
-      </div>
+      </motion.div>
+
+      {/* Blueprint grid overlay — lines draw themselves on load */}
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 z-10 w-full h-full pointer-events-none opacity-[0.4]"
+        preserveAspectRatio="none"
+      >
+        {['25%', '50%', '75%'].map((x, i) => (
+          <motion.line
+            key={`v${x}`}
+            x1={x} y1="0" x2={x} y2="100%"
+            stroke="rgba(255,255,255,0.07)" strokeWidth="1"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+            transition={{ duration: 1.4, delay: 0.6 + i * 0.2, ease: 'easeOut' }}
+          />
+        ))}
+        <motion.line
+          x1="0" y1="82%" x2="100%" y2="82%"
+          stroke="rgba(245,180,0,0.14)" strokeWidth="1"
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+          transition={{ duration: 1.6, delay: 1.1, ease: 'easeOut' }}
+        />
+        {[['25%', '82%'], ['50%', '82%'], ['75%', '82%']].map(([x, y]) => (
+          <motion.g key={`c${x}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 2 }}>
+            <line x1={x} y1={`calc(${y} - 6px)`} x2={x} y2={`calc(${y} + 6px)`} stroke="rgba(245,180,0,0.5)" strokeWidth="1" />
+          </motion.g>
+        ))}
+      </svg>
 
       {/* Content Container */}
-      <div className="container relative z-20 mx-auto px-6 md:px-12 flex flex-col justify-center h-full pt-10 pb-24">
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-20 mx-auto px-6 md:px-12 flex flex-col justify-center h-full pt-10 pb-24 will-change-transform">
         
         {/* Section Marker */}
         <motion.div
@@ -104,21 +140,21 @@ export function Hero() {
 
           <div className="flex gap-10 border-r border-white/20 pr-8" dir="rtl">
             <div className="flex flex-col">
-              <span className="text-white text-2xl font-bold font-mono tabular-nums">5</span>
+              <AnimatedNumber value="5" className="text-white text-2xl font-bold font-mono tabular-nums" />
               <span className="text-white/40 text-xs font-mono tracking-wider">מתכננים מקצועיים</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-white text-2xl font-bold font-mono tabular-nums">4</span>
+              <AnimatedNumber value="4" className="text-white text-2xl font-bold font-mono tabular-nums" />
               <span className="text-white/40 text-xs font-mono tracking-wider">מפעלי ייצור</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-white text-2xl font-bold font-mono tabular-nums">6</span>
+              <AnimatedNumber value="6" className="text-white text-2xl font-bold font-mono tabular-nums" />
               <span className="text-white/40 text-xs font-mono tracking-wider">צוותי התקנה</span>
             </div>
           </div>
         </motion.div>
 
-      </div>
+      </motion.div>
 
       {/* Scroll Indicator */}
       <motion.div 

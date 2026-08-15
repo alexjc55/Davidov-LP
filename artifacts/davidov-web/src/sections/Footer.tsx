@@ -93,10 +93,13 @@ export function Footer() {
               if (window.location.hash) {
                 history.replaceState(null, '', window.location.pathname + window.location.search);
               }
-              // Native smooth scroll gets cancelled mid-way by in-view
-              // animations/layout shifts on this long page, so drive the
-              // scroll ourselves frame by frame.
-              document.documentElement.style.scrollBehavior = 'auto';
+              // Route through Lenis when active; otherwise drive the scroll
+              // frame by frame (native smooth scroll gets cancelled mid-way
+              // by in-view animations on this long page).
+              if (window.__lenis) {
+                window.__lenis.scrollTo(0, { duration: 1.1 });
+                return;
+              }
               const start = window.scrollY;
               const duration = 700;
               let t0: number | null = null;
@@ -106,7 +109,6 @@ export function Footer() {
                 const ease = 1 - Math.pow(1 - p, 3);
                 window.scrollTo(0, Math.round(start * (1 - ease)));
                 if (p < 1) requestAnimationFrame(step);
-                else document.documentElement.style.scrollBehavior = '';
               };
               requestAnimationFrame(step);
             }}

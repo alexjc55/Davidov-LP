@@ -7,6 +7,7 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
 import ProjectDetail from '@/pages/ProjectDetail';
 import AdminApp from '@/pages/admin/AdminApp';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import {
   Route,
   Switch,
@@ -38,9 +39,11 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
+        <SmoothScroll>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <Router />
+          </WouterRouter>
+        </SmoothScroll>
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

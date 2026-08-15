@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 import { useListCapabilityStats } from '@workspace/api-client-react';
 import type { CapabilityStat } from '@workspace/api-client-react';
 
@@ -22,9 +23,10 @@ function StatBlock({ stat, index }: { stat: CapabilityStat; index: number }) {
       </div>
 
       <div className="flex items-baseline gap-2 mb-3">
-        <span className="font-mono text-[56px] lg:text-[68px] font-bold text-[#0A0A0A] leading-none tracking-tight">
-          {stat.number}
-        </span>
+        <AnimatedNumber
+          value={stat.number}
+          className="font-mono text-[56px] lg:text-[68px] font-bold text-[#0A0A0A] leading-none tracking-tight"
+        />
         <span className="w-2 h-2 bg-[#B8890A] flex-none" aria-hidden="true" />
       </div>
 
