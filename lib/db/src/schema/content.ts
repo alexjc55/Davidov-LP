@@ -259,6 +259,14 @@ export const siteSettingsTable = pgTable("site_settings", {
   ctaButtonText: text("cta_button_text"),
   ctaSuccessMessage: text("cta_success_message"),
   ctaBackgroundImage: text("cta_background_image"),
+  seoTitle: text("seo_title"),
+  seoDescription: text("seo_description"),
+  seoOgImage: text("seo_og_image"),
+  seoSiteUrl: text("seo_site_url"),
+  seoKeywords: text("seo_keywords"),
+  gaMeasurementId: text("ga_measurement_id"),
+  fbPixelId: text("fb_pixel_id"),
+  headScripts: text("head_scripts"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 

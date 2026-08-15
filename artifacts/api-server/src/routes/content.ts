@@ -268,6 +268,14 @@ router.get("/settings", async (req, res) => {
       ctaButtonText: row.ctaButtonText ?? null,
       ctaSuccessMessage: row.ctaSuccessMessage ?? null,
       ctaBackgroundImage: row.ctaBackgroundImage ?? null,
+      seoTitle: row.seoTitle ?? null,
+      seoDescription: row.seoDescription ?? null,
+      seoOgImage: row.seoOgImage ?? null,
+      seoSiteUrl: row.seoSiteUrl ?? null,
+      seoKeywords: row.seoKeywords ?? null,
+      gaMeasurementId: row.gaMeasurementId ?? null,
+      fbPixelId: row.fbPixelId ?? null,
+      headScripts: row.headScripts ?? null,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to fetch site settings");

@@ -11,9 +11,12 @@ import { Preloader } from '../components/Preloader';
 import { CapabilitiesStrip } from '../components/CapabilitiesStrip';
 import { ContactStrip } from '../sections/ContactStrip';
 import { Footer } from '../sections/Footer';
+import { Seo } from '../components/Seo';
 
 export default function Home() {
   return (
+    <>
+      <Seo />
     <div className="bg-[#0A0A0A] min-h-screen font-sans text-[#F5F5F3] selection:bg-[#F5B400] selection:text-[#0A0A0A]">
       <Preloader />
       <Header />
@@ -31,5 +34,6 @@ export default function Home() {
         <Footer />
       </main>
     </div>
+    </>
   );
 }

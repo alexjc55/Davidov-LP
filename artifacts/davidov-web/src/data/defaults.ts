@@ -21,6 +21,15 @@ export const defaultSiteSettings: SiteSettings = {
   ctaButtonText: null,
   ctaSuccessMessage: null,
   ctaBackgroundImage: null,
+  seoTitle: 'DAVIDOV & CO LTD — עבודות מתכת קלה: מעקות, מדרגות ומרפסות',
+  seoDescription:
+    'DAVIDOV & CO LTD — חברת הנדסה וייצור עבודות מתכת קלה: מעקות, גרמי מדרגות, מרפסות ופרגולות. תכנון, ייצור והתקנה תחת קורת גג אחת.',
+  seoOgImage: null,
+  seoSiteUrl: null,
+  seoKeywords: null,
+  gaMeasurementId: null,
+  fbPixelId: null,
+  headScripts: null,
 };
 
 export const defaultHeroContent: HeroContent = {

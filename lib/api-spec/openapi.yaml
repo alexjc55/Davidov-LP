@@ -557,6 +557,22 @@ components:
             required:
               - label
               - url
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        seoOgImage:
+          type: ["string", "null"]
+        seoSiteUrl:
+          type: ["string", "null"]
+        seoKeywords:
+          type: ["string", "null"]
+        gaMeasurementId:
+          type: ["string", "null"]
+        fbPixelId:
+          type: ["string", "null"]
+        headScripts:
+          type: ["string", "null"]
         showPrivacyPolicy:
           type: boolean
         showTerms:

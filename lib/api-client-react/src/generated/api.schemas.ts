@@ -192,6 +192,22 @@ export interface SiteSettings {
   /** @nullable */
   copyrightText?: string | null;
   socialLinks: SiteSettingsSocialLinksItem[];
+  /** @nullable */
+  seoTitle?: string | null;
+  /** @nullable */
+  seoDescription?: string | null;
+  /** @nullable */
+  seoOgImage?: string | null;
+  /** @nullable */
+  seoSiteUrl?: string | null;
+  /** @nullable */
+  seoKeywords?: string | null;
+  /** @nullable */
+  gaMeasurementId?: string | null;
+  /** @nullable */
+  fbPixelId?: string | null;
+  /** @nullable */
+  headScripts?: string | null;
   showPrivacyPolicy: boolean;
   showTerms: boolean;
   showSocialLinks: boolean;

@@ -219,6 +219,26 @@ export const settingsGroups: { key: string; title: string; fields: Field[] }[] =
     ],
   },
   {
+    key: 'seo',
+    title: 'SEO / קידום',
+    fields: [
+      { name: 'seoTitle', label: 'כותרת האתר (Title)', type: 'text', nullable: true, hint: 'מוצג בגוגל ובכרטיסיית הדפדפן. מומלץ עד 60 תווים' },
+      { name: 'seoDescription', label: 'תיאור האתר (Description)', type: 'textarea', nullable: true, hint: 'מוצג בתוצאות חיפוש. מומלץ עד 155 תווים' },
+      { name: 'seoKeywords', label: 'מילות מפתח', type: 'text', nullable: true, hint: 'מופרדות בפסיקים' },
+      { name: 'seoOgImage', label: 'תמונת שיתוף (OG Image)', type: 'image', nullable: true, hint: 'מוצגת בשיתוף בוואטסאפ / פייסבוק. מומלץ 1200×630' },
+      { name: 'seoSiteUrl', label: 'כתובת האתר המלאה', type: 'text', nullable: true, hint: 'למשל https://davidov-k.co.il — משמש ל-canonical ולנתונים מובנים' },
+    ],
+  },
+  {
+    key: 'analytics',
+    title: 'אנליטיקס ומעקב',
+    fields: [
+      { name: 'gaMeasurementId', label: 'Google Analytics ID', type: 'text', nullable: true, hint: 'למשל G-XXXXXXXXXX' },
+      { name: 'fbPixelId', label: 'Facebook Pixel ID', type: 'text', nullable: true },
+      { name: 'headScripts', label: 'קוד מעקב נוסף (HTML)', type: 'textarea', nullable: true, hint: 'קוד סקריפט מלא של כל שירות אחר — יוזרק ל-<head>' },
+    ],
+  },
+  {
     key: 'site',
     title: 'הגדרות אתר',
     fields: [
