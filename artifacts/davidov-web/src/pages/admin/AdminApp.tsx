@@ -36,6 +36,8 @@ const NAV: NavGroup[] = [
       { id: 'settings:contact', label: 'פרטי קשר' },
       { id: 'settings:cta', label: 'CTA / טופס' },
       { id: 'settings:footer', label: 'Footer' },
+      { id: 'settings:seo', label: 'SEO / קידום' },
+      { id: 'settings:analytics', label: 'אנליטיקס ומעקב' },
       { id: 'settings:site', label: 'הגדרות אתר' },
       { id: 'col:lead-project-types', label: 'סוגי פרויקט' },
     ],
@@ -243,6 +245,9 @@ function EntityForm({
             </label>
           )}
           <FieldInput field={f} value={values[f.name]} onChange={(v) => setValues((s) => ({ ...s, [f.name]: v }))} />
+          {f.hint && f.type !== 'json' && (
+            <div className="text-black/45 text-[12px] mt-1">{f.hint}</div>
+          )}
         </div>
       ))}
       {errors.length > 0 && (

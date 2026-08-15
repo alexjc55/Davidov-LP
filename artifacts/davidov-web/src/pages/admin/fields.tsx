@@ -126,6 +126,14 @@ export function FieldInput({
           onChange={(e) => onChange(e.target.value.split('\n').map((s) => s.trim()).filter(Boolean))}
         />
       );
+    case 'pairlist':
+      return (
+        <PairListInput
+          value={Array.isArray(value) ? (value as Record<string, string>[]) : []}
+          onChange={onChange}
+          pairs={field.pairs ?? { keys: ['label', 'value'], labels: ['שם', 'ערך'] }}
+        />
+      );
     case 'json':
       return <JsonInput value={value} onChange={onChange} hint={field.hint} />;
     case 'imagelist':
@@ -280,6 +288,53 @@ function DrawingListInput({ value, onChange }: { value: Drawing[]; onChange: (v:
   );
 }
 
+function PairListInput({
+  value,
+  onChange,
+  pairs,
+}: {
+  value: Record<string, string>[];
+  onChange: (v: Record<string, string>[]) => void;
+  pairs: NonNullable<Field['pairs']>;
+}) {
+  const [k1, k2] = pairs.keys;
+  const [l1, l2] = pairs.labels;
+  const [p1, p2] = pairs.placeholders ?? ['', ''];
+  const update = (i: number, key: string, v: string) =>
+    onChange(value.map((row, k) => (k === i ? { ...row, [key]: v } : row)));
+  const move = (i: number, dir: -1 | 1) => {
+    const j = i + dir;
+    if (j < 0 || j >= value.length) return;
+    const next = [...value];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  return (
+    <div className="space-y-2">
+      {value.map((row, i) => (
+        <div key={i} className="flex items-center gap-2 border border-black/10 p-2">
+          <div className="flex-1 grid grid-cols-2 gap-2">
+            <div>
+              <div className="text-[11px] text-black/40 mb-0.5">{l1}</div>
+              <input className={inputCls} value={row[k1] ?? ''} placeholder={p1} onChange={(e) => update(i, k1, e.target.value)} />
+            </div>
+            <div>
+              <div className="text-[11px] text-black/40 mb-0.5">{l2}</div>
+              <input className={inputCls} value={row[k2] ?? ''} placeholder={p2} onChange={(e) => update(i, k2, e.target.value)} />
+            </div>
+          </div>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title="למעלה">↑</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title="למטה">↓</button>
+          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>הסרה</button>
+        </div>
+      ))}
+      <button type="button" className={btnGhostCls} onClick={() => onChange([...value, { [k1]: '', [k2]: '' }])}>
+        + הוספה
+      </button>
+    </div>
+  );
+}
+
 function JsonInput({ value, onChange, hint }: { value: unknown; onChange: (v: unknown) => void; hint?: string }) {
   const [text, setText] = useState(() => JSON.stringify(value ?? [], null, 1));
   const [invalid, setInvalid] = useState(false);
@@ -312,6 +367,12 @@ export function prepareValues(fields: Field[], values: FormValues): { data: Form
   for (const f of fields) {
     let v = values[f.name];
     if (typeof v === 'string') v = v.trim();
+    // Drop pairlist rows the operator left completely empty.
+    if (f.type === 'pairlist' && Array.isArray(v)) {
+      v = (v as Record<string, string>[]).filter((row) =>
+        Object.values(row).some((s) => String(s ?? '').trim() !== '')
+      );
+    }
     if ((v === '' || v === undefined) && f.nullable) v = null;
     if (f.required && (v === '' || v === null || v === undefined)) {
       errors.push(`שדה חובה: ${f.label}`);

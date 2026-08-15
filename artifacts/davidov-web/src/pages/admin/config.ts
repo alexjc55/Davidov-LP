@@ -10,6 +10,7 @@ export type FieldType =
   | 'imagelist' // string[] of image URLs, upload + remove + reorder per item
   | 'drawinglist' // technical drawings: {title,url,type,preview}[] with uploads
   | 'file' // string URL + upload button (pdf/images)
+  | 'pairlist' // array of two-key objects edited as rows of two inputs
   | 'json'; // raw JSON textarea for structured fields
 
 export type Field = {
@@ -19,6 +20,8 @@ export type Field = {
   required?: boolean;
   nullable?: boolean; // empty string → null
   hint?: string;
+  // For type 'pairlist': the two object keys and their user-facing labels.
+  pairs?: { keys: [string, string]; labels: [string, string]; placeholders?: [string, string] };
 };
 
 export type CollectionConfig = {
@@ -91,7 +94,12 @@ export const collections: CollectionConfig[] = [
       { name: 'emphasis', label: 'הדגשה', type: 'textarea', nullable: true },
       { name: 'accentLabel', label: 'תווית (EN)', type: 'text', required: true },
       { name: 'image', label: 'תמונה', type: 'image', nullable: true },
-      { name: 'statistics', label: 'סטטיסטיקות (JSON)', type: 'json', hint: '[{"value":"5","label":"..."}]' },
+      {
+        name: 'statistics',
+        label: 'נתונים מספריים',
+        type: 'pairlist',
+        pairs: { keys: ['value', 'label'], labels: ['ערך', 'תיאור'], placeholders: ['למשל: 120+', 'למשל: פרויקטים שהושלמו'] },
+      },
       publishedField(),
     ],
   },
@@ -116,7 +124,7 @@ export const collections: CollectionConfig[] = [
     hasPublished: 'published',
     canDelete: true,
     fields: [
-      { name: 'stage', label: 'שלב (drawing / 3d / production / finished)', type: 'text', required: true },
+      { name: 'stage', label: 'שלב', type: 'text', required: true, hint: 'ערך טכני שקובע את האייקון — אחד מ: drawing, 3d, production, finished. לא לשנות בפריטים קיימים' },
       { name: 'title', label: 'כותרת', type: 'text', required: true },
       { name: 'description', label: 'תיאור', type: 'textarea', required: true },
       publishedField(),
@@ -138,7 +146,7 @@ export const collections: CollectionConfig[] = [
     canDelete: true,
     fields: [
       { name: 'title', label: 'שם הפרויקט', type: 'text', required: true },
-      { name: 'slug', label: 'Slug (אנגלית, מקפים)', type: 'text', required: true },
+      { name: 'slug', label: 'מזהה באנגלית (Slug)', type: 'text', required: true, hint: 'אותיות אנגליות קטנות ומקפים בלבד, למשל: penthouse-tlv. חייב להיות ייחודי' },
       { name: 'category', label: 'סוג העבודה', type: 'text', required: true },
       { name: 'projectType', label: 'סוג מבנה', type: 'text', nullable: true },
       { name: 'location', label: 'מיקום', type: 'text', nullable: true },
@@ -217,7 +225,12 @@ export const settingsGroups: { key: string; title: string; fields: Field[] }[] =
     fields: [
       { name: 'footerDescription', label: 'תיאור קצר', type: 'textarea', nullable: true },
       { name: 'copyrightText', label: 'טקסט זכויות יוצרים', type: 'text', nullable: true },
-      { name: 'socialLinks', label: 'רשתות חברתיות (JSON)', type: 'json', hint: '[{"label":"Instagram","url":"https://..."}]' },
+      {
+        name: 'socialLinks',
+        label: 'רשתות חברתיות',
+        type: 'pairlist',
+        pairs: { keys: ['label', 'url'], labels: ['שם', 'קישור'], placeholders: ['Instagram', 'https://instagram.com/...'] },
+      },
       { name: 'showSocialLinks', label: 'להציג רשתות חברתיות', type: 'boolean' },
     ],
   },
