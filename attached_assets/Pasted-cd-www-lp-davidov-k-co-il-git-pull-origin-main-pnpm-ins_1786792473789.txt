@@ -1,0 +1,56 @@
+cd ~/www/lp.davidov-k.co.il
+git pull origin main
+pnpm install
+pnpm --filter @workspace/api-server run build
+PORT=10001 BASE_PATH=/ pnpm --filter @workspace/lp-davidov run build
+pm2 restart lp-davidov --update-env
+From https://github.com/alexjc55/Davidov-LP
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+. preinstall$ sh -c 'rm -f package-lock.json yarn.lock; case "$npm_config_use…
+└─ Done in 56ms
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: esbuild@0.27.3
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+. preinstall$ sh -c 'rm -f package-lock.json yarn.lock; case "$npm_config_use…
+└─ Done in 49ms
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: esbuild@0.27.3
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+[ERROR] Command failed with exit code 1: /usr/bin/node /var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/bin/pnpm.mjs install
+
+pnpm: Command failed with exit code 1: /usr/bin/node /var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/bin/pnpm.mjs install
+    at getFinalError (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:36339:14)
+    at makeError (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:38646:21)
+    at getSyncResult (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:40490:10)
+    at spawnSubprocessSync (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:40450:14)
+    at execaCoreSync (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:40380:23)
+    at callBoundExeca (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:42908:23)
+    at boundExeca (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:42885:49)
+    at sync (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:43044:10)
+    at runPnpmCli (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:247663:5)
+    at runDepsStatusCheck (file:///var/www/ordis_co_il_usr/data/.cache/node/corepack/v1/pnpm/11.10.0/dist/pnpm.mjs:249406:7)
+No projects matched the filters in "/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il"
+[PM2] Applying action restartProcessId on app [lp-davidov](ids: [ 8 ])
+[PM2] [lp-davidov](8) ✓
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 1  │ api.clini          │ fork     │ 1    │ online    │ 0%       │ 39.5mb   │
+│ 5  │ delisher           │ fork     │ 2    │ online    │ 0%       │ 33.4mb   │
+│ 2  │ demo               │ fork     │ 3    │ online    │ 7.1%     │ 84.2mb   │
+│ 3  │ dk                 │ fork     │ 3    │ online    │ 0%       │ 31.6mb   │
+│ 4  │ dvizh              │ fork     │ 5    │ online    │ 0%       │ 33.6mb   │
+│ 0  │ edahouse           │ fork     │ 14   │ online    │ 0%       │ 213.7mb  │
+│ 7  │ erp-davidov        │ fork     │ 69   │ online    │ 0%       │ 132.1mb  │
+│ 8  │ lp-davidov         │ fork     │ 68   │ online    │ 0%       │ 15.9mb   │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+ordis_co_il_usr@ordis:~/www/lp.davidov-k.co.il$
