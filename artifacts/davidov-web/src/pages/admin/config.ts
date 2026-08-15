@@ -117,8 +117,6 @@ export const collections: CollectionConfig[] = [
       { name: 'stage', label: 'שלב (drawing / 3d / production / finished)', type: 'text', required: true },
       { name: 'title', label: 'כותרת', type: 'text', required: true },
       { name: 'description', label: 'תיאור', type: 'textarea', required: true },
-      { name: 'image', label: 'תמונה', type: 'image', nullable: true },
-      { name: 'technicalFile', label: 'קובץ טכני', type: 'file', nullable: true },
       publishedField(),
     ],
   },
