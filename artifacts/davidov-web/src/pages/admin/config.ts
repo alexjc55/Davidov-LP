@@ -8,6 +8,7 @@ export type FieldType =
   | 'stringlist' // string[] edited as one item per line
   | 'image' // string URL + upload button (images)
   | 'imagelist' // string[] of image URLs, upload + remove + reorder per item
+  | 'drawinglist' // technical drawings: {title,url,type,preview}[] with uploads
   | 'file' // string URL + upload button (pdf/images)
   | 'json'; // raw JSON textarea for structured fields
 
@@ -145,12 +146,12 @@ export const collections: CollectionConfig[] = [
       { name: 'shortDescription', label: 'תיאור קצר', type: 'textarea', nullable: true },
       { name: 'description', label: 'תיאור מלא', type: 'textarea', nullable: true },
       { name: 'coverImage', label: 'תמונה ראשית', type: 'image', nullable: true },
-      { name: 'gallery', label: 'גלריה (URL בכל שורה)', type: 'stringlist' },
+      { name: 'gallery', label: 'גלריית תמונות', type: 'imagelist' },
       {
         name: 'technicalDrawings',
-        label: 'שרטוטים טכניים (JSON)',
-        type: 'json',
-        hint: '[{"title":"...","url":"/api/media/...","type":"pdf","preview":"..."}]',
+        label: 'שרטוטים טכניים',
+        type: 'drawinglist',
+        hint: 'העלו PDF או תמונה — תצוגה מקדימה ל-PDF נוצרת אוטומטית',
       },
       { name: 'scope', label: 'היקף', type: 'text', nullable: true },
       { name: 'featured', label: 'מודגש (Featured)', type: 'boolean' },

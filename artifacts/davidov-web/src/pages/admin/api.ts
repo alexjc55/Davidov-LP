@@ -43,9 +43,9 @@ export const adminApi = {
   leads: () => request<Record<string, unknown>[]>('/leads'),
   leadStatus: (id: number, status: string) =>
     request<Record<string, unknown>>(`/leads/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
-  upload: async (file: File): Promise<{ url: string; contentType: string }> => {
+  upload: async (file: File): Promise<{ url: string; contentType: string; previewUrl?: string | null }> => {
     const fd = new FormData();
     fd.append('file', file);
-    return request<{ url: string; contentType: string }>('/upload', { method: 'POST', body: fd });
+    return request<{ url: string; contentType: string; previewUrl?: string | null }>('/upload', { method: 'POST', body: fd });
   },
 };

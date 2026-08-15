@@ -130,6 +130,8 @@ export function FieldInput({
       return <JsonInput value={value} onChange={onChange} hint={field.hint} />;
     case 'imagelist':
       return <ImageListInput value={Array.isArray(value) ? (value as string[]) : []} onChange={onChange} />;
+    case 'drawinglist':
+      return <DrawingListInput value={Array.isArray(value) ? (value as Drawing[]) : []} onChange={onChange} />;
     case 'image':
       return <UploadControl value={String(value ?? '')} accept=".jpg,.jpeg,.png,.webp" onChange={onChange} />;
     case 'file':
@@ -187,6 +189,87 @@ function ImageListInput({ value, onChange }: { value: string[]; onChange: (v: st
             onChange([...value, ...urls]);
           } catch {
             setError('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP) וגודל (עד 15MB).');
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+      {error && <div className="text-red-600 text-[12px]">{error}</div>}
+    </div>
+  );
+}
+
+type Drawing = { title: string; url: string; type: 'pdf' | 'image'; preview?: string };
+
+function DrawingListInput({ value, onChange }: { value: Drawing[]; onChange: (v: Drawing[]) => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const update = (i: number, patch: Partial<Drawing>) =>
+    onChange(value.map((d, k) => (k === i ? { ...d, ...patch } : d)));
+  const move = (i: number, dir: -1 | 1) => {
+    const j = i + dir;
+    if (j < 0 || j >= value.length) return;
+    const next = [...value];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  return (
+    <div className="space-y-2">
+      {value.map((d, i) => (
+        <div key={`${d.url}-${i}`} className="flex items-center gap-2 border border-black/10 p-2">
+          {(d.preview || d.type === 'image') && (
+            <img src={d.preview || d.url} alt="" className="h-16 w-14 object-cover object-top border border-black/10 shrink-0 bg-white" />
+          )}
+          {!d.preview && d.type === 'pdf' && (
+            <span className="h-16 w-14 shrink-0 border border-black/10 flex items-center justify-center text-[10px] font-mono text-black/40">PDF</span>
+          )}
+          <div className="flex-1 min-w-0">
+            <input
+              className={inputCls}
+              value={d.title}
+              placeholder="שם השרטוט (למשל: תוכנית מעקה — קומה 2)"
+              onChange={(e) => update(i, { title: e.target.value })}
+            />
+            <a href={d.url} target="_blank" rel="noreferrer" className="block mt-1 text-[11px] font-mono text-[#B8890A] underline truncate" dir="ltr">
+              {d.url}
+            </a>
+          </div>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title="למעלה">↑</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title="למטה">↓</button>
+          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>הסרה</button>
+        </div>
+      ))}
+      <button type="button" className={btnGhostCls} disabled={busy} onClick={() => ref.current?.click()}>
+        {busy ? 'מעלה…' : '+ הוספת שרטוט (PDF / תמונה)'}
+      </button>
+      <input
+        ref={ref}
+        type="file"
+        accept=".pdf,.jpg,.jpeg,.png,.webp"
+        multiple
+        className="hidden"
+        onChange={async (e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = '';
+          if (!files.length) return;
+          setBusy(true);
+          setError(null);
+          try {
+            const added: Drawing[] = [];
+            for (const f of files) {
+              const { url, contentType, previewUrl } = await adminApi.upload(f);
+              const isPdf = contentType === 'application/pdf';
+              added.push({
+                title: f.name.replace(/\.[^.]+$/, ''),
+                url,
+                type: isPdf ? 'pdf' : 'image',
+                ...(isPdf && previewUrl ? { preview: previewUrl } : {}),
+              });
+            }
+            onChange([...value, ...added]);
+          } catch {
+            setError('העלאה נכשלה — בדקו סוג קובץ (PDF/JPG/PNG/WEBP) וגודל (עד 15MB).');
           } finally {
             setBusy(false);
           }

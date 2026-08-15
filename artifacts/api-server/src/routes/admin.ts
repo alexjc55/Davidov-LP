@@ -1,5 +1,12 @@
 import { Router, type IRouter, type Request, type Response, type NextFunction } from "express";
 import { createHmac, timingSafeEqual, randomUUID } from "crypto";
+import { execFile } from "child_process";
+import { promisify } from "util";
+import { writeFile, readFile, unlink } from "fs/promises";
+import { tmpdir } from "os";
+import { join } from "path";
+
+const execFileAsync = promisify(execFile);
 import multer from "multer";
 import { z } from "zod";
 import { asc, eq } from "drizzle-orm";
@@ -578,7 +585,35 @@ router.post("/upload", (req, res) => {
           metadata: { metadata: { originalName: encodeURIComponent(file.originalname) } },
           resumable: false,
         });
-      return res.status(201).json({ url: `/api/media/${filePath}`, contentType });
+      // For PDFs, render a first-page preview image so the site can show a
+      // thumbnail without a PDF viewer. Best-effort: if pdftoppm is missing
+      // (e.g. some production images), the upload still succeeds without it.
+      let previewUrl: string | null = null;
+      if (contentType === "application/pdf") {
+        const tmpBase = join(tmpdir(), `pdfprev-${randomUUID()}`);
+        try {
+          await writeFile(`${tmpBase}.pdf`, file.buffer);
+          await execFileAsync(
+            "pdftoppm",
+            ["-png", "-f", "1", "-singlefile", "-r", "100", `${tmpBase}.pdf`, tmpBase],
+            { timeout: 15_000 }
+          );
+          const png = await readFile(`${tmpBase}.png`);
+          const previewPath = `media/${randomUUID()}-preview.png`;
+          // objectName = <public prefix>/<filePath>; keep the same prefix.
+          const objectPrefix = objectName.slice(0, objectName.length - filePath.length);
+          await objectStorageClient
+            .bucket(bucketName)
+            .file(`${objectPrefix}${previewPath}`)
+            .save(png, { contentType: "image/png", resumable: false });
+          previewUrl = `/api/media/${previewPath}`;
+        } catch (previewErr) {
+          req.log.warn({ err: previewErr }, "pdf preview generation failed");
+        } finally {
+          await Promise.allSettled([unlink(`${tmpBase}.pdf`), unlink(`${tmpBase}.png`)]);
+        }
+      }
+      return res.status(201).json({ url: `/api/media/${filePath}`, contentType, previewUrl });
     } catch (err) {
       req.log.error({ err }, "admin upload failed");
       return res.status(500).json({ error: "internal" });
