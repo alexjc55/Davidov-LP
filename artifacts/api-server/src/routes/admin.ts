@@ -25,7 +25,11 @@ import {
   positioningContentTable,
   siteSettingsTable,
 } from "@workspace/db";
-import { ObjectStorageService, objectStorageClient } from "../lib/objectStorage";
+import {
+  savePublicFile,
+  openPrivateFile,
+  FileNotFoundError,
+} from "../lib/fileStorage";
 
 const router: IRouter = Router();
 
@@ -512,20 +516,27 @@ router.get("/leads/:id/attachment", async (req, res) => {
   try {
     const [lead] = await db.select().from(leadsTable).where(eq(leadsTable.id, id)).limit(1);
     if (!lead?.attachment) return res.status(404).json({ error: "not_found" });
-    const svc = new ObjectStorageService();
-    const file = await svc.getObjectEntityFile(lead.attachment);
-    const response = await svc.downloadObject(file, 60);
+    // Attachment is stored as "/objects/leads/<id>" — maps to private uploads dir.
+    if (!lead.attachment.startsWith("/objects/")) return res.status(404).json({ error: "not_found" });
+    const relPath = lead.attachment.slice("/objects/".length);
+    const file = await openPrivateFile(relPath);
     res.status(200);
-    response.headers.forEach((v, k) => res.setHeader(k, v));
-    const reader = response.body?.getReader();
-    if (!reader) return res.end();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      res.write(Buffer.from(value));
+    res.setHeader("Content-Type", file.contentType);
+    res.setHeader("Content-Length", String(file.size));
+    res.setHeader("Cache-Control", "private, max-age=60");
+    if (file.originalName) {
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename*=UTF-8''${file.originalName}`,
+      );
     }
-    return res.end();
+    file.stream.on("error", (streamErr) => {
+      req.log.error({ err: streamErr }, "lead attachment stream failed");
+      res.destroy(streamErr);
+    });
+    return file.stream.pipe(res);
   } catch (err) {
+    if (err instanceof FileNotFoundError) return res.status(404).json({ error: "not_found" });
     req.log.error({ err }, "admin lead attachment failed");
     return res.status(500).json({ error: "internal" });
   }
@@ -570,23 +581,8 @@ router.post("/upload", (req, res) => {
       if (!contentType || !EXT_BY_TYPE[contentType]) {
         return res.status(400).json({ error: "invalid_file_type" });
       }
-      const svc = new ObjectStorageService();
-      const publicPaths = svc.getPublicObjectSearchPaths();
-      if (publicPaths.length === 0) return res.status(503).json({ error: "storage_not_configured" });
       const filePath = `media/${randomUUID()}.${EXT_BY_TYPE[contentType]}`;
-      const fullPath = `${publicPaths[0].replace(/\/$/, "")}/${filePath}`;
-      const clean = fullPath.startsWith("/") ? fullPath.slice(1) : fullPath;
-      const slash = clean.indexOf("/");
-      const bucketName = clean.slice(0, slash);
-      const objectName = clean.slice(slash + 1);
-      await objectStorageClient
-        .bucket(bucketName)
-        .file(objectName)
-        .save(file.buffer, {
-          contentType,
-          metadata: { metadata: { originalName: encodeURIComponent(file.originalname) } },
-          resumable: false,
-        });
+      await savePublicFile(filePath, file.buffer);
       // For PDFs, render a first-page preview image so the site can show a
       // thumbnail without a PDF viewer. Best-effort: if pdftoppm is missing
       // (e.g. some production images), the upload still succeeds without it.
@@ -602,12 +598,7 @@ router.post("/upload", (req, res) => {
           );
           const png = await readFile(`${tmpBase}.png`);
           const previewPath = `media/${randomUUID()}-preview.png`;
-          // objectName = <public prefix>/<filePath>; keep the same prefix.
-          const objectPrefix = objectName.slice(0, objectName.length - filePath.length);
-          await objectStorageClient
-            .bucket(bucketName)
-            .file(`${objectPrefix}${previewPath}`)
-            .save(png, { contentType: "image/png", resumable: false });
+          await savePublicFile(previewPath, png);
           previewUrl = `/api/media/${previewPath}`;
         } catch (previewErr) {
           req.log.warn({ err: previewErr }, "pdf preview generation failed");

@@ -26,7 +26,7 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- File uploads (admin media, PDF previews, lead attachments) are stored on local disk under `UPLOADS_DIR` (default `artifacts/api-server/data/uploads`), not Replit Object Storage — chosen for portability to the client's own server (FastPanel). Public files served at `/api/media/*`, private lead attachments via admin-only download. One-time migration script: `artifacts/api-server/scripts/migrate-from-object-storage.mjs`.
 
 ## Product
 

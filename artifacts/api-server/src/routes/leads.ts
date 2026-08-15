@@ -4,7 +4,7 @@ import { randomUUID } from "crypto";
 import { z } from "zod";
 import { eq, and } from "drizzle-orm";
 import { db, leadsTable, leadProjectTypesTable, siteSettingsTable } from "@workspace/db";
-import { ObjectStorageService } from "../lib/objectStorage";
+import { savePrivateFile } from "../lib/fileStorage";
 
 const router: IRouter = Router();
 
@@ -129,19 +129,10 @@ router.post("/", (req, res) => {
         if (!sniffed || !ALLOWED_MIME.has(sniffed) || !ALLOWED_MIME.has(file.mimetype)) {
           return res.status(400).json({ error: "invalid_file_type" });
         }
-        const svc = new ObjectStorageService();
-        const privateDir = svc.getPrivateObjectDir().replace(/\/$/, "");
         const objectId = randomUUID();
-        const fullPath = `${privateDir}/leads/${objectId}`;
-        const { bucketName, objectName } = parseObjectPath(fullPath);
-        const { objectStorageClient } = await import("../lib/objectStorage");
-        const gcsFile = objectStorageClient.bucket(bucketName).file(objectName);
-        await gcsFile.save(file.buffer, {
-          contentType: sniffContentType(file.buffer) ?? "application/octet-stream",
-          metadata: {
-            metadata: { originalName: encodeURIComponent(file.originalname) },
-          },
-          resumable: false,
+        await savePrivateFile(`leads/${objectId}`, file.buffer, {
+          contentType: sniffed,
+          originalName: encodeURIComponent(file.originalname),
         });
         attachmentPath = `/objects/leads/${objectId}`;
       }
@@ -182,13 +173,5 @@ router.post("/", (req, res) => {
     }
   });
 });
-
-function parseObjectPath(path: string): { bucketName: string; objectName: string } {
-  if (!path.startsWith("/")) path = `/${path}`;
-  const parts = path.split("/");
-  const bucketName = parts[1];
-  const objectName = parts.slice(2).join("/");
-  return { bucketName, objectName };
-}
 
 export default router;
