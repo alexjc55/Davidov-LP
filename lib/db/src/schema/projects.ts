@@ -44,6 +44,7 @@ export const projectsTable = pgTable("projects", {
   logistics: text("logistics"),
   installation: text("installation"),
   scope: text("scope"),
+  featured: boolean("featured").notNull().default(false),
   order: integer("order").notNull().default(0),
   published: boolean("published").notNull().default(false),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

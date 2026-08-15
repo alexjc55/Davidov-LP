@@ -168,6 +168,7 @@ export const ListProjectsResponseItem = zod.object({
   "logistics": zod.string().nullish(),
   "installation": zod.string().nullish(),
   "scope": zod.string().nullish(),
+  "featured": zod.boolean().optional(),
   "order": zod.number()
 })
 export const ListProjectsResponse = zod.array(ListProjectsResponseItem)
@@ -204,6 +205,7 @@ export const GetProjectBySlugResponse = zod.object({
   "logistics": zod.string().nullish(),
   "installation": zod.string().nullish(),
   "scope": zod.string().nullish(),
+  "featured": zod.boolean().optional(),
   "order": zod.number()
 })
 

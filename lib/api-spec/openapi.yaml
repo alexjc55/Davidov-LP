@@ -350,6 +350,8 @@ components:
         scope:
           type: string
           nullable: true
+        featured:
+          type: boolean
         order:
           type: number
       required:

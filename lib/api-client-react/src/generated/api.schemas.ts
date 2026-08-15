@@ -92,6 +92,7 @@ export interface Project {
   logistics?: string | null;
   installation?: string | null;
   scope?: string | null;
+  featured?: boolean;
   order: number;
 }
 

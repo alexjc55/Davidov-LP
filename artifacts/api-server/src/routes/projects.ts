@@ -24,6 +24,7 @@ function toApi(row: typeof projectsTable.$inferSelect) {
     logistics: row.logistics,
     installation: row.installation,
     scope: row.scope,
+    featured: row.featured,
     order: row.order,
   };
 }
