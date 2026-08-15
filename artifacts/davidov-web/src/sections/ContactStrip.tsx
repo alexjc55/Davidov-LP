@@ -85,10 +85,10 @@ export function ContactStrip() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
           >
-            <div className="font-mono text-sm tracking-[0.3em] text-white/40 mb-6 flex items-center gap-4 uppercase">
+            <div className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase">
               <span>{'{ 09 }'}</span>
-              <span className="w-12 h-px bg-white/20" />
-              <span>CONTACT</span>
+              <span className="w-12 h-px bg-[#F5B400]/50" />
+              <span className="text-white/70">CONTACT</span>
             </div>
             <h2 className="text-[42px] md:text-[56px] font-black text-white leading-[1.05] tracking-tight text-metallic">
               יש לכם פרויקט?
