@@ -93,7 +93,22 @@ export function Footer() {
               if (window.location.hash) {
                 history.replaceState(null, '', window.location.pathname + window.location.search);
               }
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              // Native smooth scroll gets cancelled mid-way by in-view
+              // animations/layout shifts on this long page, so drive the
+              // scroll ourselves frame by frame.
+              document.documentElement.style.scrollBehavior = 'auto';
+              const start = window.scrollY;
+              const duration = 700;
+              let t0: number | null = null;
+              const step = (t: number) => {
+                if (t0 === null) t0 = t;
+                const p = Math.min((t - t0) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                window.scrollTo(0, Math.round(start * (1 - ease)));
+                if (p < 1) requestAnimationFrame(step);
+                else document.documentElement.style.scrollBehavior = '';
+              };
+              requestAnimationFrame(step);
             }}
             className="group inline-flex items-center gap-2 uppercase tracking-[0.25em] text-white/40 hover:text-[#F5B400] transition-colors cursor-pointer"
           >
