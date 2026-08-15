@@ -16,7 +16,7 @@ export function Footer() {
             <img
               src="/logos/logo-light.png"
               alt={settings.companyName}
-              className="h-8 w-auto object-contain brightness-0 invert opacity-80"
+              className="h-12 md:h-14 w-auto object-contain"
             />
             <p className="font-mono text-[10px] tracking-[0.25em] text-white/30 uppercase mt-3">
               {settings.companyTagline}
