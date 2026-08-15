@@ -3,10 +3,39 @@ import multer from "multer";
 import { randomUUID } from "crypto";
 import { z } from "zod";
 import { eq, and } from "drizzle-orm";
-import { db, leadsTable, leadProjectTypesTable } from "@workspace/db";
+import { db, leadsTable, leadProjectTypesTable, siteSettingsTable } from "@workspace/db";
 import { ObjectStorageService } from "../lib/objectStorage";
 
 const router: IRouter = Router();
+
+// POSTs lead data to the operator-configured webhook URL (if enabled in
+// site settings). Best-effort: errors are logged, never surfaced to the client.
+async function notifyLeadWebhook(
+  log: { info: (o: object, m: string) => void; warn: (o: object, m: string) => void },
+  payload: Record<string, unknown>
+): Promise<void> {
+  try {
+    const [settings] = await db.select().from(siteSettingsTable).limit(1);
+    if (!settings?.leadWebhookEnabled || !settings.leadWebhookUrl) return;
+    const url = settings.leadWebhookUrl;
+    if (!/^https?:\/\//i.test(url)) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    try {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: "lead.created", lead: payload }),
+        signal: controller.signal,
+      });
+      log.info({ leadId: payload.id, status: resp.status }, "Lead webhook delivered");
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch (err) {
+    log.warn({ err, leadId: payload.id }, "Lead webhook delivery failed");
+  }
+}
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 const ALLOWED_MIME = new Set([
@@ -132,6 +161,20 @@ router.post("/", (req, res) => {
         .returning({ id: leadsTable.id });
 
       req.log.info({ leadId: row.id, hasAttachment: !!attachmentPath }, "New lead received");
+
+      // Fire-and-forget webhook: never blocks or fails the lead submission.
+      void notifyLeadWebhook(req.log, {
+        id: row.id,
+        name: parsed.data.name,
+        company: parsed.data.company || null,
+        phone: parsed.data.phone,
+        email: parsed.data.email,
+        projectType: parsed.data.projectType,
+        message: parsed.data.message || null,
+        hasAttachment: !!attachmentPath,
+        createdAt: new Date().toISOString(),
+      });
+
       return res.status(201).json({ id: row.id });
     } catch (err) {
       req.log.error({ err }, "Failed to create lead");

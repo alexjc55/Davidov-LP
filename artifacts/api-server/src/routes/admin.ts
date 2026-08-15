@@ -418,6 +418,8 @@ const singletons = {
       showTerms: z.boolean().optional(),
       showSocialLinks: z.boolean().optional(),
       preloaderLabel: z.string().nullable().optional(),
+      leadWebhookEnabled: z.boolean().optional(),
+      leadWebhookUrl: z.string().url().nullable().optional().or(z.literal("").transform(() => null)),
       ctaHeadline: z.string().nullable().optional(),
       ctaDescription: z.string().nullable().optional(),
       ctaButtonText: z.string().nullable().optional(),

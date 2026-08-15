@@ -255,6 +255,8 @@ export const siteSettingsTable = pgTable("site_settings", {
   showTerms: boolean("show_terms").notNull().default(false),
   showSocialLinks: boolean("show_social_links").notNull().default(false),
   preloaderLabel: text("preloader_label"),
+  leadWebhookEnabled: boolean("lead_webhook_enabled").notNull().default(false),
+  leadWebhookUrl: text("lead_webhook_url"),
   ctaHeadline: text("cta_headline"),
   ctaDescription: text("cta_description"),
   ctaButtonText: text("cta_button_text"),

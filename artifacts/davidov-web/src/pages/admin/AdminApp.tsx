@@ -37,6 +37,7 @@ const NAV: NavGroup[] = [
       { id: 'settings:cta', label: 'CTA / טופס' },
       { id: 'settings:footer', label: 'Footer' },
       { id: 'settings:seo', label: 'SEO / קידום' },
+      { id: 'settings:leads-webhook', label: 'וובהוק לפניות' },
       { id: 'settings:analytics', label: 'אנליטיקס ומעקב' },
       { id: 'settings:site', label: 'הגדרות אתר' },
       { id: 'col:lead-project-types', label: 'סוגי פרויקט' },

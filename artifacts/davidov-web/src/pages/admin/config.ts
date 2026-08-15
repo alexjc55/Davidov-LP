@@ -255,6 +255,20 @@ export const settingsGroups: { key: string; title: string; fields: Field[] }[] =
     ],
   },
   {
+    key: 'leads-webhook',
+    title: 'וובהוק לפניות',
+    fields: [
+      { name: 'leadWebhookEnabled', label: 'שליחת פניות לוובהוק פעילה', type: 'boolean' },
+      {
+        name: 'leadWebhookUrl',
+        label: 'כתובת הוובהוק (URL)',
+        type: 'text',
+        nullable: true,
+        hint: 'כל פנייה חדשה תישלח לכתובת זו כבקשת POST עם פרטי הפנייה (JSON). למשל: חיבור ל-Zapier / Make / מערכת CRM',
+      },
+    ],
+  },
+  {
     key: 'site',
     title: 'הגדרות אתר',
     fields: [
