@@ -26,7 +26,7 @@ export function Positioning() {
   }, [emblaApi]);
 
   return (
-    <section className="bg-[#F5F5F3] border-b border-black/5 relative overflow-hidden" id="method">
+    <section className="bg-[#1B1D1F] bg-noise border-b border-white/5 relative overflow-hidden" id="method">
       
       <div className="container mx-auto px-6 md:px-12 py-24 md:py-32">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
@@ -38,11 +38,11 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-sm tracking-[0.3em] text-[#B8890A] mb-8 flex items-center gap-4 uppercase"
+              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-8 flex items-center gap-4 uppercase"
             >
               <span>{'{ 02 }'}</span>
-              <span className="w-12 h-px bg-[#B8890A]/50" />
-              <span className="text-[#0A0A0A]/60">OUR APPROACH</span>
+              <span className="w-12 h-px bg-[#F5B400]/50" />
+              <span className="text-white/70">OUR APPROACH</span>
             </motion.div>
 
             <motion.h2
@@ -50,7 +50,7 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="text-[40px] md:text-[50px] lg:text-[60px] font-black text-[#0A0A0A] mb-2 leading-[1.05] tracking-tight"
+              className="text-[40px] md:text-[50px] lg:text-[60px] font-black text-white mb-2 leading-[1.05] tracking-tight"
             >
               {data.headline}
             </motion.h2>
@@ -60,7 +60,7 @@ export function Positioning() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
-              className="text-[32px] md:text-[42px] lg:text-[50px] font-black text-metallic-dark leading-[1.1] mb-10 tracking-tight"
+              className="text-[32px] md:text-[42px] lg:text-[50px] font-black text-metallic leading-[1.1] mb-10 tracking-tight"
             >
               {data.subheadline}
             </motion.h3>
@@ -70,9 +70,9 @@ export function Positioning() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative pl-6 border-r-2 border-[#B8890A]/50 mb-12"
+              className="relative pl-6 border-r-2 border-[#F5B400]/40 mb-12"
             >
-              <p className="text-[18px] md:text-[20px] text-[#0A0A0A]/70 leading-relaxed font-medium">
+              <p className="text-[18px] md:text-[20px] text-white/60 leading-relaxed font-medium">
                 {data.tagline}
               </p>
             </motion.div>
@@ -91,9 +91,9 @@ export function Positioning() {
                 { num: '04', title: 'מסירת פרויקט', desc: 'בקרת איכות ותיק מתקן מפורט.' },
               ].map((item) => (
                 <div key={item.num} className="group">
-                  <div className="font-mono text-xs text-[#B8890A] mb-2">{item.num}</div>
-                  <h4 className="text-[#0A0A0A] font-bold text-lg mb-1">{item.title}</h4>
-                  <p className="text-[#0A0A0A]/50 text-sm">{item.desc}</p>
+                  <div className="font-mono text-xs text-[#F5B400] mb-2">{item.num}</div>
+                  <h4 className="text-white font-bold text-lg mb-1">{item.title}</h4>
+                  <p className="text-white/40 text-sm">{item.desc}</p>
                 </div>
               ))}
             </motion.div>
@@ -113,7 +113,7 @@ export function Positioning() {
               <div className="flex touch-pan-y">
                 {PROJECT_PHOTOS.map((src, index) => (
                   <div key={index} className="flex-[0_0_100%] min-w-0 pl-4 relative">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-black/5 group">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-white/5 group">
                       <img 
                         src={src} 
                         alt={`Project details ${index + 1}`} 
@@ -130,7 +130,7 @@ export function Positioning() {
             </div>
 
             {/* Carousel Controls */}
-            <div className="absolute -bottom-6 left-4 flex items-center gap-2 bg-[#0A0A0A] p-2 z-10 border border-white/10">
+            <div className="absolute -bottom-6 left-4 flex items-center gap-2 bg-[#1B1D1F] p-2 z-10 border border-white/10">
               <button 
                 onClick={scrollPrev}
                 className="w-12 h-12 flex items-center justify-center bg-white/5 text-white hover:bg-[#F5B400] hover:text-[#0A0A0A] transition-colors"
