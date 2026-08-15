@@ -139,18 +139,18 @@ export function Hero() {
             <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right" />
           </a>
 
-          <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 border-t sm:border-t-0 sm:border-r border-white/20 pt-6 sm:pt-0 sm:pr-8 mt-6 sm:mt-0 w-full sm:w-auto" dir="rtl">
+          <div className="flex flex-row gap-4 sm:gap-10 border-t sm:border-t-0 sm:border-r border-white/20 pt-6 sm:pt-0 sm:pr-8 mt-6 sm:mt-0 w-full sm:w-auto justify-between sm:justify-start" dir="rtl">
             <div className="flex flex-col">
               <AnimatedNumber value="5" className="text-white text-2xl font-bold font-mono tabular-nums" />
-              <span className="text-white/40 text-[13px] md:text-xs font-mono tracking-wider whitespace-nowrap">מתכננים מקצועיים</span>
+              <span className="text-white/40 text-[11px] sm:text-xs font-mono tracking-wide sm:tracking-wider whitespace-nowrap">מתכננים מקצועיים</span>
             </div>
             <div className="flex flex-col">
               <AnimatedNumber value="4" className="text-white text-2xl font-bold font-mono tabular-nums" />
-              <span className="text-white/40 text-[13px] md:text-xs font-mono tracking-wider whitespace-nowrap">מפעלי ייצור</span>
+              <span className="text-white/40 text-[11px] sm:text-xs font-mono tracking-wide sm:tracking-wider whitespace-nowrap">מפעלי ייצור</span>
             </div>
             <div className="flex flex-col">
               <AnimatedNumber value="6" className="text-white text-2xl font-bold font-mono tabular-nums" />
-              <span className="text-white/40 text-[13px] md:text-xs font-mono tracking-wider whitespace-nowrap">צוותי התקנה</span>
+              <span className="text-white/40 text-[11px] sm:text-xs font-mono tracking-wide sm:tracking-wider whitespace-nowrap">צוותי התקנה</span>
             </div>
           </div>
         </motion.div>

@@ -179,16 +179,18 @@
 /* ── MOBILE: 2 columns, photo top / content bottom ── */
 @media (max-width: 767px) {
   .caps-meta {
-    padding: 12px 20px;
+    padding: 14px 20px;
     font-size: 9px;
-    letter-spacing: 0.14em;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    letter-spacing: 0.16em;
   }
 
   .caps-meta span {
     white-space: nowrap;
+  }
+
+  /* Keep the strip a clean single row on phones: hide the long middle item */
+  .caps-meta-spec {
+    display: none;
   }
 
   .caps-grid {

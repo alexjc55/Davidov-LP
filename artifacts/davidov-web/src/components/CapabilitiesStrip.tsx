@@ -63,7 +63,7 @@ export function CapabilitiesStrip() {
       {/* Metadata */}
       <div className="caps-meta">
         <span>UNITS 08</span>
-        <span>DAVIDOV — SPEC. NO. 0248</span>
+        <span className="caps-meta-spec">DAVIDOV — SPEC. NO. 0248</span>
         <span>FULL-CYCLE / מחזור מלא</span>
       </div>
 
