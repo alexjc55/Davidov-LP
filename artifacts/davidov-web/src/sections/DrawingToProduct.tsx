@@ -23,7 +23,7 @@ const ICON_URLS: Record<string, string> = {
 function StageIcon({ stage, title }: { stage: string; title: string }) {
   const url = ICON_URLS[stage];
   if (!url) return null;
-  return <img src={url} alt={title} className="h-16 w-auto max-w-[120px] object-contain object-right" loading="lazy" />;
+  return <img src={url} alt={title} className="h-12 w-auto max-w-[96px] object-contain object-right" loading="lazy" />;
 }
 
 export function DrawingToProduct() {

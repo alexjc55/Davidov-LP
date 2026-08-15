@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useListLifecycleSteps } from '@workspace/api-client-react';
 import { DEFAULT_LIFECYCLE_STEPS } from '../data/lifecycle';
 
@@ -55,25 +55,6 @@ export function Lifecycle() {
   const [activeStep, setActiveStep] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start center", "end center"]
-  });
-
-  // While a manual (click) selection is fresh, scroll-sync must not override it.
-  const manualUntilRef = useRef(0);
-
-  useEffect(() => {
-    return scrollYProgress.on("change", (latest) => {
-      if (steps.length === 0) return;
-      if (Date.now() < manualUntilRef.current) return;
-      const stepIndex = Math.min(
-        Math.max(0, Math.floor(latest * steps.length)),
-        steps.length - 1
-      );
-      setActiveStep(prev => (prev === stepIndex ? prev : stepIndex));
-    });
-  }, [scrollYProgress, steps.length]);
 
   const activePhase = phaseOf(activeStep);
 
@@ -129,10 +110,12 @@ export function Lifecycle() {
             <div className="absolute top-0 bottom-0 right-[25px] w-px bg-white/10 hidden lg:block" />
             <motion.div
               className="absolute top-0 right-[25px] w-px bg-[#F5B400] origin-top hidden lg:block z-10"
-              style={{ scaleY: scrollYProgress, height: '100%' }}
+              animate={{ scaleY: steps.length > 0 ? (activeStep + 1) / steps.length : 0 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              style={{ height: '100%' }}
             />
 
-            <div className="flex flex-col pb-[25vh]">
+            <div className="flex flex-col">
               {steps.map((step, idx) => {
                 const isActive = activeStep === idx;
                 const isPast = activeStep > idx;
@@ -158,11 +141,7 @@ export function Lifecycle() {
                       type="button"
                       aria-current={isActive ? 'step' : undefined}
                       className="relative py-4 cursor-pointer group lg:pr-16 text-right w-full focus-visible:outline-2 focus-visible:outline-[#F5B400]"
-                      onClick={() => {
-                        // Manual selection: update the card immediately, no scrolling.
-                        manualUntilRef.current = Date.now() + 1500;
-                        setActiveStep(idx);
-                      }}
+                      onClick={() => setActiveStep(idx)}
                     >
                       {/* Node */}
                       <div className={`absolute top-1/2 -translate-y-1/2 right-[21px] w-[9px] h-[9px] rotate-45 transition-all duration-500 hidden lg:block z-20 ${

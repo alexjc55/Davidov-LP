@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 96">
 <!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
   <style type="text/css">.cls-0 {fill:#9C9B9B;}
-.cls-1 {fill:none;stroke:#F5E167;stroke-width:0.4;stroke-miterlimit:10;}
+.cls-1 {fill:none;stroke:#F5E167;stroke-width:1.2;stroke-miterlimit:10;}
 .cls-2 {fill:#F5E168;}
-.cls-3 {fill:none;stroke:#F5E167;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
-.cls-4 {fill:none;stroke:#F5E167;stroke-width:0.3;}</style>
+.cls-3 {fill:none;stroke:#F5E167;stroke-width:1.0;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+.cls-4 {fill:none;stroke:#F5E167;stroke-width:1.0;}</style>
   <path class="cls-1" d="m21.5 19.6v2h97.1v-2c0-0.1-97.1-0.1-97.1 0zm94.7 8.1h-92.5v1.6h92.6-0.1v-1.6zm-92.5 41.5h92.5l0.1 1.7h-92.6v-1.7z"/>
   <polyline class="cls-1" points="29.5 21.7 29.5 23.9 30.6 23.9 30.6 76"/>
   <polygon class="cls-1" points="27.1 76.1 27.1 77.2 32.3 77.2 32.2 76.1"/>
