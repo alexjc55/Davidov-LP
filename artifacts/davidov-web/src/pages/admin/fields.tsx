@@ -128,6 +128,8 @@ export function FieldInput({
       );
     case 'json':
       return <JsonInput value={value} onChange={onChange} hint={field.hint} />;
+    case 'imagelist':
+      return <ImageListInput value={Array.isArray(value) ? (value as string[]) : []} onChange={onChange} />;
     case 'image':
       return <UploadControl value={String(value ?? '')} accept=".jpg,.jpeg,.png,.webp" onChange={onChange} />;
     case 'file':
@@ -137,6 +139,62 @@ export function FieldInput({
         <input className={inputCls} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />
       );
   }
+}
+
+function ImageListInput({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const move = (i: number, dir: -1 | 1) => {
+    const j = i + dir;
+    if (j < 0 || j >= value.length) return;
+    const next = [...value];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  return (
+    <div className="space-y-2">
+      {value.map((url, i) => (
+        <div key={`${url}-${i}`} className="flex items-center gap-2 border border-black/10 p-2">
+          <img src={url} alt="" className="h-14 w-20 object-cover border border-black/10 shrink-0" />
+          <span className="flex-1 text-[11px] font-mono text-black/50 break-all" dir="ltr">{url}</span>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, -1)} disabled={i === 0} title="למעלה">↑</button>
+          <button type="button" className={btnGhostCls} onClick={() => move(i, 1)} disabled={i === value.length - 1} title="למטה">↓</button>
+          <button type="button" className={btnGhostCls} onClick={() => onChange(value.filter((_, k) => k !== i))}>הסרה</button>
+        </div>
+      ))}
+      <button type="button" className={btnGhostCls} disabled={busy} onClick={() => ref.current?.click()}>
+        {busy ? 'מעלה…' : '+ הוספת תמונה'}
+      </button>
+      <input
+        ref={ref}
+        type="file"
+        accept=".jpg,.jpeg,.png,.webp"
+        multiple
+        className="hidden"
+        onChange={async (e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = '';
+          if (!files.length) return;
+          setBusy(true);
+          setError(null);
+          try {
+            const urls: string[] = [];
+            for (const f of files) {
+              const { url } = await adminApi.upload(f);
+              urls.push(url);
+            }
+            onChange([...value, ...urls]);
+          } catch {
+            setError('העלאה נכשלה — בדקו סוג קובץ (JPG/PNG/WEBP) וגודל (עד 15MB).');
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+      {error && <div className="text-red-600 text-[12px]">{error}</div>}
+    </div>
+  );
 }
 
 function JsonInput({ value, onChange, hint }: { value: unknown; onChange: (v: unknown) => void; hint?: string }) {

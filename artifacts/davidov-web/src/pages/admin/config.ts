@@ -7,6 +7,7 @@ export type FieldType =
   | 'boolean'
   | 'stringlist' // string[] edited as one item per line
   | 'image' // string URL + upload button (images)
+  | 'imagelist' // string[] of image URLs, upload + remove + reorder per item
   | 'file' // string URL + upload button (pdf/images)
   | 'json'; // raw JSON textarea for structured fields
 
@@ -170,6 +171,7 @@ export const singletons: SingletonConfig[] = [
       { name: 'subheadline', label: 'כותרת משנה', type: 'textarea', required: true },
       { name: 'primaryCtaLabel', label: 'כפתור ראשי — טקסט', type: 'text', required: true },
       { name: 'primaryCtaLink', label: 'כפתור ראשי — קישור', type: 'text', nullable: true },
+      { name: 'slideImages', label: 'תמונות רקע (מצגת)', type: 'imagelist', hint: 'התמונות מתחלפות אוטומטית כל 6 שניות. אם הרשימה ריקה — יוצגו תמונות ברירת המחדל' },
     ],
   },
   {

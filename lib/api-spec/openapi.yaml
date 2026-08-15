@@ -431,6 +431,10 @@ components:
           type: ["string", "null"]
         backgroundImage:
           type: ["string", "null"]
+        slideImages:
+          type: array
+          items:
+            type: string
         statusIndicators:
           type: array
           items:

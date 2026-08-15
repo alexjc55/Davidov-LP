@@ -31,6 +31,7 @@ export const GetHeroContentResponse = zod.object({
   "primaryCtaLink": zod.string().nullish(),
   "secondaryCtaLink": zod.string().nullish(),
   "backgroundImage": zod.string().nullish(),
+  "slideImages": zod.array(zod.string()).optional(),
   "statusIndicators": zod.array(zod.object({
   "stage": zod.string().describe('Stage name in English'),
   "status": zod.string().describe('Status text'),

@@ -4,7 +4,7 @@ import { AnimatedNumber } from '../components/AnimatedNumber';
 import { useGetHeroContent } from '@workspace/api-client-react';
 import { defaultHeroContent } from '../data/defaults';
 
-const PHOTOS = [
+const DEFAULT_PHOTOS = [
   '/photos/IMG_0003_1786734296539.JPG',
   '/photos/IMG_0138_1786734296539.JPG',
   '/photos/IMG_0175_1786734296539.JPG',
@@ -13,6 +13,7 @@ const PHOTOS = [
 
 export function Hero() {
   const { data = defaultHeroContent, isLoading } = useGetHeroContent();
+  const photos = data.slideImages?.length ? data.slideImages : DEFAULT_PHOTOS;
   const [photoIndex, setPhotoIndex] = useState(0);
 
   // Parallax: background drifts slower, content lifts and fades as you scroll away.
@@ -23,8 +24,8 @@ export function Hero() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   const advance = useCallback(() => {
-    setPhotoIndex(i => (i + 1) % PHOTOS.length);
-  }, []);
+    setPhotoIndex(i => (i + 1) % photos.length);
+  }, [photos.length]);
 
   useEffect(() => {
     const id = setInterval(advance, 6000);
@@ -46,7 +47,7 @@ export function Hero() {
             className="absolute inset-0"
           >
             <img
-              src={PHOTOS[photoIndex]}
+              src={photos[photoIndex % photos.length]}
               alt="Davidov Project"
               className="w-full h-full object-cover"
             />

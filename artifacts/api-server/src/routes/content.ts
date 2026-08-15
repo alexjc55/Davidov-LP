@@ -35,6 +35,7 @@ router.get("/hero", async (req, res) => {
       primaryCtaLink: row.primaryCtaLink ?? null,
       secondaryCtaLink: row.secondaryCtaLink ?? null,
       backgroundImage: row.backgroundImage ?? null,
+      slideImages: row.slideImages ?? [],
     });
   } catch (err) {
     req.log.error({ err }, "Failed to fetch hero content");

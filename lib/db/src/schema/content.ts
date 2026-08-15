@@ -22,6 +22,7 @@ export const heroContentTable = pgTable("hero_content", {
   secondaryCtaLabel: text("secondary_cta_label").notNull(),
   secondaryCtaLink: text("secondary_cta_link"),
   backgroundImage: text("background_image"),
+  slideImages: jsonb("slide_images").notNull().$type<string[]>().default([]),
   published: boolean("published").notNull().default(true),
   projectBadge: text("project_badge"),
   statusIndicators: jsonb("status_indicators")

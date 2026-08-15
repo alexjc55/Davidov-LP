@@ -373,6 +373,7 @@ const singletons = {
       secondaryCtaLabel: z.string().trim().min(1).optional(),
       secondaryCtaLink: z.string().nullable().optional(),
       backgroundImage: z.string().nullable().optional(),
+      slideImages: z.array(z.string()).optional(),
       published: z.boolean().optional(),
       projectBadge: z.string().nullable().optional(),
       statusIndicators: z

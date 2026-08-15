@@ -128,6 +128,7 @@ export interface HeroContent {
   secondaryCtaLink?: string | null;
   /** @nullable */
   backgroundImage?: string | null;
+  slideImages?: string[];
   statusIndicators: StatusIndicator[];
 }
 
