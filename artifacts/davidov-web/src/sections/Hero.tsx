@@ -162,7 +162,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-3"
       >
         <span className="font-mono text-[12px] md:text-[10px] text-white/40 tracking-[0.3em] uppercase rotate-90 mb-6">Scroll</span>
         <div className="w-[1px] h-16 bg-white/10 relative overflow-hidden">
