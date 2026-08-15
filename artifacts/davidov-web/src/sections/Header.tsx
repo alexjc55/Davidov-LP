@@ -71,14 +71,6 @@ export function Header() {
             >
               <Menu size={28} />
             </button>
-            <nav className="hidden md:flex items-center gap-10">
-              <a href="#method" className="text-[13px] font-bold text-white/70 hover:text-[#F5B400] tracking-wide transition-colors uppercase">
-                שיטת העבודה
-              </a>
-              <a href="#projects" className="text-[13px] font-bold text-white/70 hover:text-[#F5B400] tracking-wide transition-colors uppercase">
-                פרויקטים
-              </a>
-            </nav>
           </div>
 
           {/* Center: Logo */}
