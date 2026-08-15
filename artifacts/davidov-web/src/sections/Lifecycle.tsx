@@ -86,7 +86,7 @@ export function Lifecycle() {
       <div className="container mx-auto px-6 md:px-12 py-32 md:py-44 relative z-10">
 
         {/* Section Header */}
-        <div className="mb-20 md:mb-28 flex flex-col md:flex-row justify-between items-end gap-10" dir="rtl">
+        <div className="mb-20 md:mb-28 flex flex-col md:flex-row justify-between items-start md:items-end gap-10" dir="rtl">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
