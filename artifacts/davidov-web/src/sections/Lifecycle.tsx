@@ -174,7 +174,7 @@ export function Lifecycle() {
   const activePhase = phaseOf(activeStep);
 
   return (
-    <section className="bg-[#F5F5F3] relative" id="lifecycle" ref={containerRef}>
+    <section className="bg-[#0A0A0A] bg-noise relative" id="lifecycle" ref={containerRef}>
       <div className="container mx-auto px-6 md:px-12 py-32 md:py-44 relative z-10">
 
         {/* Section Header */}
@@ -185,11 +185,11 @@ export function Lifecycle() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6 }}
-              className="font-mono text-sm tracking-[0.3em] text-[#0A0A0A]/50 mb-6 flex items-center gap-4 uppercase"
+              className="font-mono text-sm tracking-[0.3em] text-[#F5B400] mb-6 flex items-center gap-4 uppercase"
             >
               <span>{'{ 05 }'}</span>
-              <span className="w-12 h-px bg-[#0A0A0A]/20" />
-              <span className="text-[#0A0A0A]/60">LIFECYCLE</span>
+              <span className="w-12 h-px bg-[#F5B400]/50" />
+              <span className="text-white/60">LIFECYCLE</span>
             </motion.div>
 
             <motion.h2
@@ -197,7 +197,7 @@ export function Lifecycle() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-[42px] md:text-[60px] lg:text-[72px] font-black text-[#0A0A0A] leading-[1.05] tracking-tight max-w-3xl text-metallic-dark"
+              className="text-[42px] md:text-[60px] lg:text-[72px] font-black text-white leading-[1.05] tracking-tight max-w-3xl text-metallic"
             >
               מחזור חיי פרויקט
             </motion.h2>
@@ -210,8 +210,8 @@ export function Lifecycle() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="w-full md:w-auto max-w-sm"
           >
-            <p className="text-[18px] md:text-[20px] text-[#0A0A0A]/70 font-medium">
-              כל פרויקט עובר <strong className="text-[#0A0A0A]">{steps.length} שלבים</strong> בשלוש פאזות — משלב התכנון ועד למסירה בשטח.
+            <p className="text-[18px] md:text-[20px] text-white/70 font-medium">
+              כל פרויקט עובר <strong className="text-white">{steps.length} שלבים</strong> בשלוש פאזות — משלב התכנון ועד למסירה בשטח.
             </p>
           </motion.div>
         </div>
@@ -222,7 +222,7 @@ export function Lifecycle() {
           {/* Right Column (DOM First in RTL) - Step List */}
           <div className="w-full lg:w-[45%] relative">
             {/* Timeline line */}
-            <div className="absolute top-0 bottom-0 right-[25px] w-px bg-[#0A0A0A]/10 hidden lg:block" />
+            <div className="absolute top-0 bottom-0 right-[25px] w-px bg-white/10 hidden lg:block" />
             <motion.div
               className="absolute top-0 right-[25px] w-px bg-[#F5B400] origin-top hidden lg:block z-10"
               style={{ scaleY: scrollYProgress, height: '100%' }}
@@ -243,10 +243,10 @@ export function Lifecycle() {
                         <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold">
                           {phase.en}
                         </span>
-                        <span className="text-[15px] font-black text-[#0A0A0A]">
+                        <span className="text-[15px] font-black text-white">
                           {phase.title}
                         </span>
-                        <span className="flex-1 h-px bg-[#0A0A0A]/10" />
+                        <span className="flex-1 h-px bg-white/10" />
                       </div>
                     )}
 
@@ -267,15 +267,15 @@ export function Lifecycle() {
                       {/* Node */}
                       <div className={`absolute top-1/2 -translate-y-1/2 right-[21px] w-[9px] h-[9px] rotate-45 transition-all duration-500 hidden lg:block z-20 ${
                         isActive ? 'bg-[#F5B400] scale-125' :
-                        isPast ? 'bg-[#0A0A0A]/60' : 'bg-[#F5F5F3] border border-[#0A0A0A]/25 group-hover:border-[#0A0A0A]/50'
+                        isPast ? 'bg-white/60' : 'bg-[#0A0A0A] border border-white/25 group-hover:border-white/50'
                       }`} />
 
                       <div className="flex flex-col">
                         <div className="flex items-center gap-5">
-                          <div className={`font-mono text-base md:text-lg transition-colors duration-500 tabular-nums leading-none ${isActive ? 'text-[#F5B400] font-bold' : 'text-[#0A0A0A]/30 group-hover:text-[#0A0A0A]/60'}`}>
+                          <div className={`font-mono text-base md:text-lg transition-colors duration-500 tabular-nums leading-none ${isActive ? 'text-[#F5B400] font-bold' : 'text-white/30 group-hover:text-white/60'}`}>
                             {String(step.order).padStart(2, '0')}
                           </div>
-                          <h4 className={`text-xl md:text-2xl transition-colors duration-500 leading-none ${isActive ? 'text-[#0A0A0A] font-black' : 'text-[#0A0A0A]/45 font-bold group-hover:text-[#0A0A0A]/70'}`}>
+                          <h4 className={`text-xl md:text-2xl transition-colors duration-500 leading-none ${isActive ? 'text-white font-black' : 'text-white/45 font-bold group-hover:text-white/70'}`}>
                             {step.labelHe}
                           </h4>
                         </div>
@@ -292,14 +292,14 @@ export function Lifecycle() {
                               >
                                 <div className="pt-3 pb-1 space-y-2.5">
                                   {step.paragraphs.map((p, i) => (
-                                    <p key={i} className="text-[#0A0A0A]/70 text-[15px] leading-relaxed font-medium">
+                                    <p key={i} className="text-white/70 text-[15px] leading-relaxed font-medium">
                                       {p}
                                     </p>
                                   ))}
                                   {step.bullets && (
                                     <ul className="space-y-1.5">
                                       {step.bullets.map((b, i) => (
-                                        <li key={i} className="flex items-start gap-2.5 text-[#0A0A0A]/70 text-[14px] font-medium leading-relaxed">
+                                        <li key={i} className="flex items-start gap-2.5 text-white/70 text-[14px] font-medium leading-relaxed">
                                           <span className="mt-[8px] w-[5px] h-[5px] rotate-45 bg-[#F5B400] flex-none" aria-hidden="true" />
                                           <span>{b}</span>
                                         </li>
@@ -307,7 +307,7 @@ export function Lifecycle() {
                                     </ul>
                                   )}
                                   {step.closing && (
-                                    <p className="text-[#0A0A0A] text-[15px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-3">
+                                    <p className="text-white text-[15px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-3">
                                       {step.closing}
                                     </p>
                                   )}
@@ -326,7 +326,7 @@ export function Lifecycle() {
 
           {/* Left Column - Detail Panel (Desktop Sticky) — light, calm card */}
           <div className="hidden lg:block w-[55%] sticky top-[28vh] h-[46vh] max-h-[480px]">
-            <div className="relative h-full bg-white border border-[#0A0A0A]/10 overflow-hidden">
+            <div className="relative h-full bg-[#111213] border border-white/10 overflow-hidden">
               {/* Thematic phase photo — soft background, fades toward the text side */}
               <AnimatePresence mode="wait">
                 <motion.div
@@ -343,12 +343,12 @@ export function Lifecycle() {
                     alt=""
                     className="w-full h-full object-cover opacity-[0.16] grayscale"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-l from-white via-white/75 to-white/25" />
+                  <div className="absolute inset-0 bg-gradient-to-l from-[#111213] via-[#111213]/75 to-[#111213]/25" />
                 </motion.div>
               </AnimatePresence>
 
               {/* Yellow phase progress bar on top */}
-              <div className="absolute top-0 right-0 left-0 h-[3px] bg-[#0A0A0A]/5">
+              <div className="absolute top-0 right-0 left-0 h-[3px] bg-white/10">
                 <motion.div
                   className="h-full bg-[#F5B400] origin-right"
                   animate={{ scaleX: (activeStep + 1) / steps.length }}
@@ -367,7 +367,7 @@ export function Lifecycle() {
                   className="relative z-10 h-full p-12 xl:p-16 flex flex-col justify-between"
                 >
                   {/* Big quiet number */}
-                  <div className="absolute -bottom-8 left-8 text-[180px] font-black text-[#0A0A0A]/[0.04] leading-none tabular-nums font-mono select-none pointer-events-none">
+                  <div className="absolute -bottom-8 left-8 text-[180px] font-black text-white/[0.05] leading-none tabular-nums font-mono select-none pointer-events-none">
                     {String(steps[activeStep]?.order ?? 1).padStart(2, '0')}
                   </div>
 
@@ -376,26 +376,26 @@ export function Lifecycle() {
                       <span className="font-mono text-[11px] text-[#F5B400] tracking-[0.25em] uppercase font-bold">
                         {activePhase.en}
                       </span>
-                      <span className="w-8 h-px bg-[#0A0A0A]/15" />
-                      <span className="font-mono text-[11px] text-[#0A0A0A]/40 tracking-[0.25em] uppercase">
+                      <span className="w-8 h-px bg-white/15" />
+                      <span className="font-mono text-[11px] text-white/40 tracking-[0.25em] uppercase">
                         {steps[activeStep]?.labelEn}
                       </span>
                     </div>
 
-                    <h3 className="flex-none text-[32px] xl:text-[38px] font-black text-[#0A0A0A] mb-5 leading-[1.1]">
+                    <h3 className="flex-none text-[32px] xl:text-[38px] font-black text-white mb-5 leading-[1.1]">
                       {steps[activeStep]?.labelHe}
                     </h3>
 
                     <div className="max-w-xl space-y-3 flex-1 min-h-0 overflow-y-auto pl-2">
                       {steps[activeStep]?.paragraphs.map((p, i) => (
-                        <p key={i} className="text-[15px] xl:text-[16px] text-[#0A0A0A]/65 leading-relaxed font-medium">
+                        <p key={i} className="text-[15px] xl:text-[16px] text-white/65 leading-relaxed font-medium">
                           {p}
                         </p>
                       ))}
                       {steps[activeStep]?.bullets && (
                         <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
                           {steps[activeStep].bullets!.map((b, i) => (
-                            <li key={i} className="flex items-start gap-2.5 text-[#0A0A0A]/65 text-[14px] xl:text-[15px] font-medium leading-relaxed">
+                            <li key={i} className="flex items-start gap-2.5 text-white/65 text-[14px] xl:text-[15px] font-medium leading-relaxed">
                               <span className="mt-[8px] w-[5px] h-[5px] rotate-45 bg-[#F5B400] flex-none" aria-hidden="true" />
                               <span>{b}</span>
                             </li>
@@ -403,18 +403,18 @@ export function Lifecycle() {
                         </ul>
                       )}
                       {steps[activeStep]?.closing && (
-                        <p className="text-[#0A0A0A] text-[15px] xl:text-[16px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-3">
+                        <p className="text-white text-[15px] xl:text-[16px] font-bold leading-relaxed border-r-2 border-[#F5B400] pr-3">
                           {steps[activeStep].closing}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between mt-auto pt-8 border-t border-[#0A0A0A]/10 relative z-10">
-                    <span className="text-[#0A0A0A]/40 font-mono text-xs tracking-widest uppercase">
+                  <div className="flex items-center justify-between mt-auto pt-8 border-t border-white/10 relative z-10">
+                    <span className="text-white/40 font-mono text-xs tracking-widest uppercase">
                       שלב {String(steps[activeStep]?.order ?? 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
                     </span>
-                    <span className="text-[#0A0A0A] font-black text-sm">
+                    <span className="text-white font-black text-sm">
                       {activePhase.title}
                     </span>
                   </div>
@@ -431,16 +431,16 @@ export function Lifecycle() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7 }}
-          className="mt-20 lg:mt-28 border border-[#0A0A0A]/10 bg-white"
+          className="mt-20 lg:mt-28 border border-white/10 bg-[#111213]"
         >
           <div className="px-6 md:px-10 pt-8 pb-2 flex items-center gap-4">
             <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#F5B400] font-bold">
               DIGITAL LAYER
             </span>
-            <span className="text-[15px] font-black text-[#0A0A0A]">
+            <span className="text-[15px] font-black text-white">
               מערכת דיגיטלית אחת מחברת את כל השלבים
             </span>
-            <span className="flex-1 h-px bg-[#0A0A0A]/10" />
+            <span className="flex-1 h-px bg-white/10" />
           </div>
           <div className="px-6 md:px-10 pb-8 pt-4 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8">
             {DIGITAL_LAYER.map((item, i) => (
@@ -449,10 +449,10 @@ export function Lifecycle() {
                 {i < DIGITAL_LAYER.length - 1 && (
                   <span className="hidden xl:block absolute top-1/2 left-0 w-3 h-px bg-[#F5B400]/50" aria-hidden="true" />
                 )}
-                <div className="font-mono text-[12px] tracking-[0.15em] text-[#0A0A0A] font-bold">
+                <div className="font-mono text-[12px] tracking-[0.15em] text-white font-bold">
                   {item.en}
                 </div>
-                <div className="text-[13px] text-[#0A0A0A]/55 font-medium mt-1">
+                <div className="text-[13px] text-white/55 font-medium mt-1">
                   {item.he}
                 </div>
               </div>
@@ -466,7 +466,7 @@ export function Lifecycle() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-14 text-center text-[24px] md:text-[32px] font-black text-[#0A0A0A] leading-tight"
+          className="mt-14 text-center text-[24px] md:text-[32px] font-black text-white leading-tight"
         >
           כל שלבי הפרויקט. <span className="text-[#F5B400]">מערכת אחת.</span> אחריות אחת.
         </motion.p>

@@ -143,7 +143,7 @@ export function DrawingToProduct() {
   return (
     <section
       id="drawing-to-product"
-      className="bg-[#0A0A0A] bg-noise border-b border-white/5 relative overflow-hidden"
+      className="bg-[#F5F5F3] border-b border-black/5 relative overflow-hidden"
       dir="rtl"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
@@ -155,17 +155,17 @@ export function DrawingToProduct() {
           transition={{ duration: 0.7 }}
           className="mb-12 lg:mb-16"
         >
-          <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#F5B400] tracking-[0.2em]">
+          <div className="flex items-center gap-4 mb-6 font-mono text-sm text-[#B8890A] tracking-[0.2em]">
             <span>{'{ 06 }'}</span>
-            <span className="w-12 h-px bg-[#F5B400]" />
-            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">
+            <span className="w-12 h-px bg-[#B8890A]" />
+            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0A0A0A]/50">
               DRAWING → 3D → PRODUCTION → PRODUCT
             </span>
           </div>
-          <h2 className="text-[32px] md:text-[46px] font-black text-white leading-[1.05] max-w-3xl">
+          <h2 className="text-[32px] md:text-[46px] font-black text-[#0A0A0A] leading-[1.05] max-w-3xl">
             מהשרטוט למוצר
           </h2>
-          <p className="mt-5 text-white/55 text-[16px] md:text-[18px] font-medium max-w-2xl leading-relaxed">
+          <p className="mt-5 text-[#0A0A0A]/65 text-[16px] md:text-[18px] font-medium max-w-2xl leading-relaxed">
             כל מוצר מתחיל בתכנון מדויק
           </p>
         </motion.div>
@@ -175,7 +175,7 @@ export function DrawingToProduct() {
             {/* Stage navigation + text */}
             <div>
               {/* Stage selector */}
-              <div className="border-t border-white/10" aria-label="שלבי התהליך">
+              <div className="border-t border-[#0A0A0A]/10" aria-label="שלבי התהליך">
                 {stages.map((s, i) => {
                   const isActive = i === activeIdx;
                   return (
@@ -186,27 +186,27 @@ export function DrawingToProduct() {
                       onClick={() => setActiveIdx(i)}
                       className={`w-full flex items-center gap-4 py-4 border-b text-right transition-colors duration-300 cursor-pointer ${
                         isActive
-                          ? 'border-[#F5B400]/60'
-                          : 'border-white/10 hover:border-white/25'
+                          ? 'border-[#B8890A]/70'
+                          : 'border-[#0A0A0A]/10 hover:border-[#0A0A0A]/30'
                       }`}
                     >
                       <span
                         className={`font-mono text-[13px] tracking-[0.2em] transition-colors duration-300 ${
-                          isActive ? 'text-[#F5B400]' : 'text-white/30'
+                          isActive ? 'text-[#B8890A]' : 'text-[#0A0A0A]/35'
                         }`}
                       >
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={`text-[16px] md:text-[17px] font-bold transition-colors duration-300 ${
-                          isActive ? 'text-white' : 'text-white/45'
+                          isActive ? 'text-[#0A0A0A]' : 'text-[#0A0A0A]/50'
                         }`}
                       >
                         {s.title}
                       </span>
                       <span
                         className={`mr-auto font-mono text-[10px] tracking-[0.25em] uppercase transition-colors duration-300 ${
-                          isActive ? 'text-[#F5B400]' : 'text-white/25'
+                          isActive ? 'text-[#B8890A]' : 'text-[#0A0A0A]/30'
                         }`}
                       >
                         {STAGE_LABELS[s.stage] ?? s.stage}
@@ -226,7 +226,7 @@ export function DrawingToProduct() {
                   transition={{ duration: 0.35 }}
                   className="pt-7"
                 >
-                  <p className="text-white/65 text-[15px] md:text-[16px] leading-relaxed max-w-xl whitespace-pre-line">
+                  <p className="text-[#0A0A0A]/70 text-[15px] md:text-[16px] leading-relaxed max-w-xl whitespace-pre-line">
                     {active.description}
                   </p>
 
@@ -234,7 +234,7 @@ export function DrawingToProduct() {
                     <button
                       type="button"
                       onClick={() => setViewerOpen(true)}
-                      className="mt-6 inline-flex h-11 items-center gap-3 border border-white/20 px-5 font-mono text-[11px] tracking-[0.2em] uppercase text-white/80 hover:border-[#F5B400] hover:text-[#F5B400] transition-colors cursor-pointer"
+                      className="mt-6 inline-flex h-11 items-center gap-3 border border-[#0A0A0A]/25 px-5 font-mono text-[11px] tracking-[0.2em] uppercase text-[#0A0A0A]/80 hover:border-[#B8890A] hover:text-[#B8890A] transition-colors cursor-pointer"
                     >
                       צפייה בשרטוט
                       <span aria-hidden="true">↗</span>
@@ -245,7 +245,7 @@ export function DrawingToProduct() {
 
               {/* Closing message */}
               <div className="mt-10 border-r-2 border-[#F5B400] pr-4">
-                <p className="text-white/85 text-[15px] font-bold leading-relaxed">
+                <p className="text-[#0A0A0A] text-[15px] font-bold leading-relaxed">
                   הדיוק מתחיל הרבה לפני הייצור.
                 </p>
               </div>
@@ -253,7 +253,7 @@ export function DrawingToProduct() {
 
             {/* Main image — sticky on desktop, swaps per stage */}
             <div className="lg:sticky lg:top-24">
-              <div className="relative aspect-[16/11] bg-[#111111] border border-white/8 overflow-hidden">
+              <div className="relative aspect-[16/11] bg-[#111111] border border-[#0A0A0A]/10 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}
@@ -277,7 +277,7 @@ export function DrawingToProduct() {
                   <span
                     key={s.id}
                     className={`h-[3px] flex-1 transition-colors duration-500 ${
-                      i <= activeIdx ? 'bg-[#F5B400]' : 'bg-white/10'
+                      i <= activeIdx ? 'bg-[#F5B400]' : 'bg-[#0A0A0A]/10'
                     }`}
                   />
                 ))}
