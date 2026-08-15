@@ -1,0 +1,74 @@
+cd ~/www/lp.davidov-k.co.il
+git pull origin main
+pnpm approve-builds
+remote: Enumerating objects: 8, done.
+remote: Counting objects: 100% (8/8), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 5 (delta 3), reused 5 (delta 3), pack-reused 0 (from 0)
+Unpacking objects: 100% (5/5), 1.94 KiB | 661.00 KiB/s, done.
+From https://github.com/alexjc55/Davidov-LP
+ * branch            main       -> FETCH_HEAD
+   d12b9f5..339fc09  main       -> origin/main
+Updating d12b9f5..339fc09
+Fast-forward
+ ...git-pull-origin-main-pnpm-ins_1786792931939.txt | 94 ++++++++++++++++++++++
+ package.json                                       |  7 +-
+ 2 files changed, 95 insertions(+), 6 deletions(-)
+ create mode 100644 attached_assets/Pasted-cd-www-lp-davidov-k-co-il-git-pull-origin-main-pnpm-ins_1786792931939.txt
+✔ Choose which packages to build (Press <space> to select, <a> to toggle all, <i
+> to invert selection) esbuild
+✔ The next packages will now be built: esbuild.
+Do you approve? Yes
+node_modules/.pnpm/esbuild@0.27.3/node_modules/esbuild: Running postinstall script, done in 174ms
+ordis_co_il_usr@ordis:~/www/lp.davidov-k.co.il$ pnpm install
+pnpm --filter @workspace/api-server run build
+BASE_PATH=/ pnpm --filter @workspace/davidov-web run build
+pm2 restart lp-davidov --update-env
+Scope: all 9 workspace projects
+Already up to date
+Done in 1.4s using pnpm v11.10.0
+$ node ./build.mjs
+
+  dist/index.mjs                       2.6mb ⚠️
+  dist/pino-worker.mjs               153.4kb
+  dist/pino-file.mjs                 142.1kb
+  dist/pino-pretty.mjs               114.4kb
+  dist/thread-stream-worker.mjs        7.3kb
+  dist/index.mjs.map                   4.5mb
+  dist/pino-worker.mjs.map           256.9kb
+  dist/pino-file.mjs.map             229.1kb
+  dist/pino-pretty.mjs.map           203.6kb
+  dist/thread-stream-worker.mjs.map   12.0kb
+
+⚡ Done in 1415ms
+$ vite build --config vite.config.ts
+failed to load config from /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/artifacts/davidov-web/vite.config.ts
+error during build:
+Error: PORT environment variable is required but was not provided.
+    at file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/artifacts/davidov-web/node_modules/.vite-temp/vite.config.ts.timestamp-1786793089417-1d5bf0adf0e578.mjs:10:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async loadConfigFromBundledFile (file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/node_modules/.pnpm/vite@7.3.6_@types+node@25.9.5_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/config.js:35996:12)
+    at async bundleAndLoadConfigFile (file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/node_modules/.pnpm/vite@7.3.6_@types+node@25.9.5_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/config.js:35884:17)
+    at async loadConfigFromFile (file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/node_modules/.pnpm/vite@7.3.6_@types+node@25.9.5_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/config.js:35851:42)
+    at async resolveConfig (file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/node_modules/.pnpm/vite@7.3.6_@types+node@25.9.5_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/config.js:35500:22)
+    at async createBuilder (file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/node_modules/.pnpm/vite@7.3.6_@types+node@25.9.5_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.1_yaml@2.9.0/node_modules/vite/dist/node/chunks/config.js:33955:19)
+    at async CAC.<anonymous> (file:///var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/node_modules/.pnpm/vite@7.3.6_@types+node@25.9.5_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.1_yaml@2.9.0/node_modules/vite/dist/node/cli.js:629:10)
+/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/artifacts/davidov-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @workspace/davidov-web@0.0.0 build: `vite build --config vite.config.ts`
+Exit status 1
+[PM2] Applying action restartProcessId on app [lp-davidov](ids: [ 8 ])
+[PM2] [lp-davidov](8) ✓
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 1  │ api.clini          │ fork     │ 1    │ online    │ 0%       │ 39.5mb   │
+│ 5  │ delisher           │ fork     │ 2    │ online    │ 0%       │ 33.4mb   │
+│ 2  │ demo               │ fork     │ 3    │ online    │ 0%       │ 84.4mb   │
+│ 3  │ dk                 │ fork     │ 3    │ online    │ 0%       │ 31.6mb   │
+│ 4  │ dvizh              │ fork     │ 5    │ online    │ 0%       │ 33.6mb   │
+│ 0  │ edahouse           │ fork     │ 14   │ online    │ 0%       │ 214.0mb  │
+│ 7  │ erp-davidov        │ fork     │ 69   │ online    │ 0%       │ 132.1mb  │
+│ 8  │ lp-davidov         │ fork     │ 224  │ online    │ 0%       │ 25.7mb   │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+ordis_co_il_usr@ordis:~/www/lp.davidov-k.co.il$
