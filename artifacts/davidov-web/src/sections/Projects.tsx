@@ -323,10 +323,11 @@ function ProjectCard({
   onOpen: () => void;
 }) {
   // drawingsFirst: the drawing preview is the primary card visual (fallback to photo).
-  const drawingPreview = project.technicalDrawings?.find((d) => d.preview)?.preview;
-  const cardImage = project.drawingsFirst
-    ? drawingPreview || project.coverImage
-    : project.coverImage || drawingPreview;
+  const drawingPreview = project.technicalDrawings
+    ?.map((d) => d.preview || (d.type === 'image' ? d.url : null))
+    .find(Boolean) ?? undefined;
+  const photo = project.coverImage || project.gallery?.[0];
+  const cardImage = project.drawingsFirst ? drawingPreview || photo : photo || drawingPreview;
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}

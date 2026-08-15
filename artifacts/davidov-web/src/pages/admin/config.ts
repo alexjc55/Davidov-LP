@@ -153,7 +153,7 @@ export const collections: CollectionConfig[] = [
       { name: 'year', label: 'שנה', type: 'number', nullable: true },
       { name: 'shortDescription', label: 'תיאור קצר', type: 'textarea', nullable: true },
       { name: 'description', label: 'תיאור מלא', type: 'textarea', nullable: true },
-      { name: 'coverImage', label: 'תמונה ראשית', type: 'image', nullable: true },
+      { name: 'coverImage', label: 'תמונה ראשית', type: 'image', nullable: true, hint: 'לא חובה — אם ריק, הכרטיס ישתמש בתמונה הראשונה מהגלריה או בתצוגה המקדימה של השרטוט הראשון' },
       { name: 'gallery', label: 'גלריית תמונות', type: 'imagelist' },
       {
         name: 'technicalDrawings',
