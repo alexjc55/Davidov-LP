@@ -8,10 +8,6 @@ import { ContactStrip } from '../sections/ContactStrip';
 
 // Case-study page for a single portfolio project.
 
-// Placeholder titles ("פרויקט NN") are never shown as the main title —
-// the project type (category) is shown instead. No invented content.
-const PLACEHOLDER_TITLE = /^פרויקט\s*\d+$/;
-
 type Drawing = Project['technicalDrawings'][number];
 
 function SectionLabel({ num, en, he }: { num: string; en: string; he: string }) {
@@ -172,7 +168,7 @@ export default function ProjectDetail() {
                 <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-white/40">{project.category}</span>
               </div>
               <h1 className="text-[36px] md:text-[56px] font-black text-white leading-[1.05] max-w-4xl">
-                {PLACEHOLDER_TITLE.test(project.title.trim()) ? project.category : project.title}
+                {project.title}
               </h1>
               {/* 02 — Short description */}
               {project.shortDescription && (
