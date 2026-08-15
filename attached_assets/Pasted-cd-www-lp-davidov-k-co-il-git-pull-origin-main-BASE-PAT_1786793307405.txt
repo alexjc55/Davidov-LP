@@ -1,0 +1,46 @@
+cd ~/www/lp.davidov-k.co.il
+git pull origin main
+BASE_PATH=/ pnpm --filter @workspace/davidov-web run build
+pm2 restart lp-davidov --update-env
+remote: Enumerating objects: 12, done.
+remote: Counting objects: 100% (12/12), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 7 (delta 4), reused 7 (delta 4), pack-reused 0 (from 0)
+Unpacking objects: 100% (7/7), 2.39 KiB | 613.00 KiB/s, done.
+From https://github.com/alexjc55/Davidov-LP
+ * branch            main       -> FETCH_HEAD
+   339fc09..5d86662  main       -> origin/main
+Updating 339fc09..5d86662
+Fast-forward
+ artifacts/davidov-web/vite.config.ts               |  9 +--
+ ...git-pull-origin-main-pnpm-app_1786793111590.txt | 74 ++++++++++++++++++++++
+ 2 files changed, 76 insertions(+), 7 deletions(-)
+ create mode 100644 attached_assets/Pasted-cd-www-lp-davidov-k-co-il-git-pull-origin-main-pnpm-app_1786793111590.txt
+$ vite build --config vite.config.ts
+vite v7.3.6 building client environment for production...
+src/components/ui/tooltip.tsx (2:0): Error when using sourcemap for reporting an error: Can't resolve original location of error.
+✓ 2205 modules transformed.
+dist/public/index.html                   2.13 kB │ gzip:   0.72 kB
+dist/public/assets/index-V2ynzTJQ.css  122.87 kB │ gzip:  20.93 kB
+dist/public/assets/index-Oj_ozG4t.js   663.67 kB │ gzip: 206.05 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 15.30s
+[PM2] Applying action restartProcessId on app [lp-davidov](ids: [ 8 ])
+[PM2] [lp-davidov](8) ✓
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 1  │ api.clini          │ fork     │ 1    │ online    │ 0%       │ 39.5mb   │
+│ 5  │ delisher           │ fork     │ 2    │ online    │ 0%       │ 33.3mb   │
+│ 2  │ demo               │ fork     │ 3    │ online    │ 0%       │ 84.4mb   │
+│ 3  │ dk                 │ fork     │ 3    │ online    │ 0%       │ 31.7mb   │
+│ 4  │ dvizh              │ fork     │ 5    │ online    │ 0%       │ 33.5mb   │
+│ 0  │ edahouse           │ fork     │ 14   │ online    │ 0%       │ 213.5mb  │
+│ 7  │ erp-davidov        │ fork     │ 69   │ online    │ 0%       │ 117.1mb  │
+│ 8  │ lp-davidov         │ fork     │ 319  │ online    │ 0%       │ 4.0kb    │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+ordis_co_il_usr@ordis:~/www/lp.davidov-k.co.il$
