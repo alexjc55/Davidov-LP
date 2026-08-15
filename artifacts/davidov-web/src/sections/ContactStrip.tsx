@@ -75,7 +75,7 @@ export function ContactStrip() {
   };
 
   return (
-    <section id="contact" className="bg-[#0A0A0A] bg-noise border-t-4 border-[#F5B400] scroll-mt-24" dir="rtl">
+    <section id="contact" className="bg-[#1B1D1F] bg-noise border-t-4 border-[#F5B400] scroll-mt-24" dir="rtl">
       <div className="container mx-auto px-6 md:px-12 py-24 md:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Right (RTL first): title + text + contact details */}
