@@ -60,9 +60,13 @@ export function Lifecycle() {
     offset: ["start center", "end center"]
   });
 
+  // While a manual (click) selection is fresh, scroll-sync must not override it.
+  const manualUntilRef = useRef(0);
+
   useEffect(() => {
     return scrollYProgress.on("change", (latest) => {
       if (steps.length === 0) return;
+      if (Date.now() < manualUntilRef.current) return;
       const stepIndex = Math.min(
         Math.max(0, Math.floor(latest * steps.length)),
         steps.length - 1
@@ -155,12 +159,8 @@ export function Lifecycle() {
                       aria-current={isActive ? 'step' : undefined}
                       className="relative py-4 cursor-pointer group lg:pr-16 text-right w-full focus-visible:outline-2 focus-visible:outline-[#F5B400]"
                       onClick={() => {
-                        if (containerRef.current) {
-                          const rect = containerRef.current.getBoundingClientRect();
-                          const scrollY = window.scrollY;
-                          const targetY = scrollY + rect.top + (rect.height * (idx / steps.length));
-                          window.scrollTo({ top: targetY - window.innerHeight / 3, behavior: 'smooth' });
-                        }
+                        // Manual selection: update the card immediately, no scrolling.
+                        manualUntilRef.current = Date.now() + 1500;
                         setActiveStep(idx);
                       }}
                     >

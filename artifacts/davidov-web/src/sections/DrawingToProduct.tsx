@@ -12,57 +12,18 @@ const STAGE_LABELS: Record<string, string> = {
   finished: 'RESULT',
 };
 
-// Technical blueprint-style line icons, one per stage.
-function StageIcon({ stage }: { stage: string }) {
-  const common = {
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.5,
-    vectorEffect: 'non-scaling-stroke' as const,
-  };
-  switch (stage) {
-    case 'drawing':
-      return (
-        <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
-          <rect x="6" y="8" width="36" height="30" {...common} />
-          <path d="M6 16h36M14 8v30" {...common} />
-          <path d="M20 24l6 8 5-6 6 8" {...common} />
-          <circle cx="34" cy="22" r="3" {...common} />
-        </svg>
-      );
-    case '3d':
-      return (
-        <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
-          <path d="M24 6l16 9v18l-16 9-16-9V15z" {...common} />
-          <path d="M24 6v18m0 0l16-9M24 24L8 15M24 42V24" {...common} />
-        </svg>
-      );
-    case 'production':
-      return (
-        <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
-          <circle cx="24" cy="24" r="7" {...common} />
-          <circle cx="24" cy="24" r="2.5" {...common} />
-          <path
-            d="M24 10v5M24 33v5M38 24h-5M15 24h-5M34 14l-3.5 3.5M17.5 30.5L14 34M34 34l-3.5-3.5M17.5 17.5L14 14"
-            {...common}
-          />
-        </svg>
-      );
-    case 'finished':
-      return (
-        <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
-          <rect x="8" y="20" width="32" height="18" {...common} />
-          <path d="M8 20l4-8h24l4 8M24 12v8" {...common} />
-          <path d="M17 29l5 5 9-9" {...common} />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 48 48" className="w-10 h-10" aria-hidden="true">
-          <rect x="10" y="10" width="28" height="28" {...common} />
-        </svg>
-      );
-  }
+// AI-generated brand line icons (public/icons/journey-*.svg), one per stage.
+const ICON_URLS: Record<string, string> = {
+  drawing: '/icons/journey-drawing.svg',
+  '3d': '/icons/journey-3d.svg',
+  production: '/icons/journey-production.svg',
+  finished: '/icons/journey-finished.svg',
+};
+
+function StageIcon({ stage, title }: { stage: string; title: string }) {
+  const url = ICON_URLS[stage];
+  if (!url) return null;
+  return <img src={url} alt={title} className="h-16 w-auto max-w-[120px] object-contain object-right" loading="lazy" />;
 }
 
 export function DrawingToProduct() {
@@ -125,7 +86,7 @@ export function DrawingToProduct() {
               <div className="relative">
                 <div className="flex items-start justify-between mb-6">
                   <span className="text-[#F5B400] group-hover:scale-110 transition-transform duration-300 origin-center">
-                    <StageIcon stage={s.stage} />
+                    <StageIcon stage={s.stage} title={s.title} />
                   </span>
                   <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/35 pt-1">
                     {String(i + 1).padStart(2, '0')} / {STAGE_LABELS[s.stage] ?? s.stage}
