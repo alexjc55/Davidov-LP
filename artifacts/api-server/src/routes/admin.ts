@@ -2,9 +2,9 @@ import { Router, type IRouter, type Request, type Response, type NextFunction } 
 import { createHmac, timingSafeEqual, randomUUID } from "crypto";
 import { execFile } from "child_process";
 import { promisify } from "util";
-import { writeFile, readFile, unlink } from "fs/promises";
+import { writeFile, readFile, unlink, readdir } from "fs/promises";
 import { tmpdir } from "os";
-import { join } from "path";
+import { join, relative } from "path";
 
 const execFileAsync = promisify(execFile);
 import multer from "multer";
@@ -28,6 +28,9 @@ import {
 import {
   savePublicFile,
   openPrivateFile,
+  deletePrivateFile,
+  deletePublicFile,
+  publicUploadsDir,
   FileNotFoundError,
 } from "../lib/fileStorage";
 
@@ -509,6 +512,31 @@ router.patch("/leads/:id/status", async (req, res) => {
   }
 });
 
+// Delete a lead (and its attachment from disk)
+router.delete("/leads/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: "invalid_id" });
+  try {
+    const [lead] = await db.select().from(leadsTable).where(eq(leadsTable.id, id)).limit(1);
+    if (!lead) return res.status(404).json({ error: "not_found" });
+    // Remove from DB first so the record is gone even if file deletion fails.
+    await db.delete(leadsTable).where(eq(leadsTable.id, id));
+    // Clean up attachment from disk (best-effort — log but don't fail the response).
+    if (lead.attachment?.startsWith("/objects/")) {
+      const relPath = lead.attachment.slice("/objects/".length);
+      try {
+        await deletePrivateFile(relPath);
+      } catch (fileErr) {
+        req.log.warn({ err: fileErr, relPath }, "lead attachment delete failed");
+      }
+    }
+    return res.json({ ok: true });
+  } catch (err) {
+    req.log.error({ err }, "admin lead delete failed");
+    return res.status(500).json({ error: "internal" });
+  }
+});
+
 // Download a lead attachment (private object) — admin only
 router.get("/leads/:id/attachment", async (req, res) => {
   const id = Number(req.params.id);
@@ -612,6 +640,145 @@ router.post("/upload", (req, res) => {
       return res.status(500).json({ error: "internal" });
     }
   });
+});
+
+// ---------------------------------------------------------------------------
+// Media cleanup — delete public media files not referenced in the DB
+// ---------------------------------------------------------------------------
+
+/** Recursively collect absolute paths of every file under `dir`. */
+async function walkDir(dir: string): Promise<string[]> {
+  let results: string[] = [];
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return results; // directory doesn't exist yet — nothing to clean up
+  }
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results = results.concat(await walkDir(full));
+    } else if (entry.isFile()) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+/**
+ * POST /admin/media/cleanup
+ * Scans the public uploads directory and deletes any file whose URL
+ * (/api/media/<relPath>) is not referenced by any DB record.
+ * Returns { ok, deleted, errors }.
+ */
+router.post("/media/cleanup", async (req, res) => {
+  try {
+    // ---- Collect every /api/media/* URL that is referenced in the DB --------
+    const usedUrls = new Set<string>();
+    const addUrl = (url: string | null | undefined) => {
+      if (url?.startsWith("/api/media/")) usedUrls.add(url);
+    };
+    const addUrls = (urls: string[] | null | undefined) => {
+      if (Array.isArray(urls)) urls.forEach(addUrl);
+    };
+
+    const [heroes, positionings, caps, domains, journeys, projs, settings] =
+      await Promise.all([
+        db
+          .select({
+            backgroundImage: heroContentTable.backgroundImage,
+            slideImages: heroContentTable.slideImages,
+          })
+          .from(heroContentTable),
+        db
+          .select({ image: positioningContentTable.image })
+          .from(positioningContentTable),
+        db
+          .select({ image: capabilitiesTable.image })
+          .from(capabilitiesTable),
+        db
+          .select({ image: coreDomainsTable.image })
+          .from(coreDomainsTable),
+        db
+          .select({
+            image: productJourneyStagesTable.image,
+            technicalFile: productJourneyStagesTable.technicalFile,
+          })
+          .from(productJourneyStagesTable),
+        db
+          .select({
+            coverImage: projectsTable.coverImage,
+            gallery: projectsTable.gallery,
+            technicalDrawings: projectsTable.technicalDrawings,
+          })
+          .from(projectsTable),
+        db
+          .select({
+            logoUrl: siteSettingsTable.logoUrl,
+            ctaBackgroundImage: siteSettingsTable.ctaBackgroundImage,
+            seoOgImage: siteSettingsTable.seoOgImage,
+          })
+          .from(siteSettingsTable),
+      ]);
+
+    for (const r of heroes) {
+      addUrl(r.backgroundImage);
+      addUrls(r.slideImages);
+    }
+    for (const r of positionings) addUrl(r.image);
+    for (const r of caps) addUrl(r.image);
+    for (const r of domains) addUrl(r.image);
+    for (const r of journeys) {
+      addUrl(r.image);
+      addUrl(r.technicalFile);
+    }
+    for (const r of projs) {
+      addUrl(r.coverImage);
+      addUrls(r.gallery);
+      if (Array.isArray(r.technicalDrawings)) {
+        for (const d of r.technicalDrawings as Array<{
+          url?: string;
+          preview?: string;
+        }>) {
+          addUrl(d.url);
+          addUrl(d.preview);
+        }
+      }
+    }
+    for (const r of settings) {
+      addUrl(r.logoUrl);
+      addUrl(r.ctaBackgroundImage);
+      addUrl(r.seoOgImage);
+    }
+
+    // ---- Walk public uploads dir and delete orphans -------------------------
+    const publicDir = publicUploadsDir();
+    const allFiles = await walkDir(publicDir);
+    let deleted = 0;
+    const errors: string[] = [];
+
+    for (const absPath of allFiles) {
+      const relPath = relative(publicDir, absPath);
+      // Normalise path separators (Windows safety, though we run on Linux)
+      const urlPath = relPath.split("\\").join("/");
+      const url = `/api/media/${urlPath}`;
+      if (!usedUrls.has(url)) {
+        try {
+          await deletePublicFile(relPath);
+          deleted++;
+        } catch (fileErr) {
+          errors.push(relPath);
+          req.log.warn({ err: fileErr, relPath }, "media cleanup delete failed");
+        }
+      }
+    }
+
+    return res.json({ ok: true, deleted, errors });
+  } catch (err) {
+    req.log.error({ err }, "admin media cleanup failed");
+    return res.status(500).json({ error: "internal" });
+  }
 });
 
 export default router;

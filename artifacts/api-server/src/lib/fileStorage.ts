@@ -1,5 +1,5 @@
 import { createReadStream, type ReadStream } from "fs";
-import { mkdir, writeFile, readFile, stat } from "fs/promises";
+import { mkdir, writeFile, readFile, stat, unlink } from "fs/promises";
 import path from "path";
 
 /**
@@ -77,6 +77,19 @@ export async function savePublicFile(
   await writeFile(filePath, buffer);
 }
 
+/**
+ * Delete a file from the public uploads directory.
+ * Silently ignores ENOENT (file already absent).
+ */
+export async function deletePublicFile(relPath: string): Promise<void> {
+  try {
+    const filePath = safeJoin(publicUploadsDir(), relPath);
+    await unlink(filePath);
+  } catch (err: unknown) {
+    if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+  }
+}
+
 export async function openPublicFile(relPath: string): Promise<StoredFile> {
   const filePath = safeJoin(publicUploadsDir(), relPath);
   let info;
@@ -107,6 +120,22 @@ export async function savePrivateFile(
   await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, buffer);
   await writeFile(`${filePath}.meta.json`, JSON.stringify(meta));
+}
+
+/**
+ * Delete a file from the private uploads directory, along with its
+ * `.meta.json` sidecar. Silently ignores ENOENT for either file.
+ */
+export async function deletePrivateFile(relPath: string): Promise<void> {
+  const filePath = safeJoin(privateUploadsDir(), relPath);
+  await Promise.allSettled([
+    unlink(filePath).catch((err: unknown) => {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    }),
+    unlink(`${filePath}.meta.json`).catch((err: unknown) => {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    }),
+  ]);
 }
 
 export async function openPrivateFile(relPath: string): Promise<StoredFile> {
