@@ -1,84 +1,106 @@
 import { useGetSiteSettings } from '@workspace/api-client-react';
 import { defaultSiteSettings } from '../data/defaults';
 
-// Minimal footer. Contact details come from site_settings (DB / Admin-ready);
-// current values are placeholders until real data is provided.
+// Technical-grid footer: bordered cells like a drawing title block,
+// giant wordmark strip at the bottom. Contact details come from
+// site_settings (Admin-managed).
 
 export function Footer() {
   const { data: settings = defaultSiteSettings } = useGetSiteSettings();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0A0A0A] border-t border-white/10" dir="rtl">
-      <div className="container mx-auto px-6 md:px-12 py-12">
-        <div className="flex flex-col md:flex-row justify-between gap-10">
-          <div>
+    <footer className="bg-[#0A0A0A] border-t border-white/10 relative overflow-hidden" dir="rtl">
+      {/* Grid cells */}
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 border-b border-white/10 md:divide-x md:divide-x-reverse md:divide-white/10">
+          {/* Logo cell */}
+          <div className="py-10 md:py-12 md:pl-10 border-b border-white/10 md:border-b-0">
             <img
               src={settings.logoUrl ?? '/logos/logo-light.png'}
               alt={settings.companyName}
               className="h-12 md:h-14 w-auto object-contain"
             />
-            <p className="font-mono text-[10px] tracking-[0.25em] text-white/30 uppercase mt-3">
-              {settings.companyTagline}
-            </p>
             {settings.footerDescription && (
-              <p className="text-[13px] text-white/40 mt-3 max-w-xs leading-relaxed">
+              <p className="text-[13px] text-white/40 mt-4 max-w-xs leading-relaxed">
                 {settings.footerDescription}
               </p>
             )}
           </div>
 
-          <nav aria-label="ניווט תחתון" className="flex flex-col gap-2 text-[14px] font-bold">
-            <a href="#contact" className="text-white/60 hover:text-[#F5B400] transition-colors">
-              בואו נדבר
-            </a>
-            <a href="#projects" className="text-white/60 hover:text-[#F5B400] transition-colors">
-              פרויקטים
-            </a>
-            <a href="#lifecycle" className="text-white/60 hover:text-[#F5B400] transition-colors">
-              מחזור חיי פרויקט
-            </a>
-          </nav>
+          {/* Navigation cell */}
+          <div className="py-10 md:py-12 md:px-10 border-b border-white/10 md:border-b-0">
+            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#F5B400] block mb-5">
+              / Navigation
+            </span>
+            <nav aria-label="ניווט תחתון" className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] font-bold">
+              <a href="#method" className="text-white/60 hover:text-[#F5B400] transition-colors">שיטת העבודה</a>
+              <a href="#core-domains" className="text-white/60 hover:text-[#F5B400] transition-colors">תחומי ליבה</a>
+              <a href="#lifecycle" className="text-white/60 hover:text-[#F5B400] transition-colors">מחזור חיי פרויקט</a>
+              <a href="#advantages" className="text-white/60 hover:text-[#F5B400] transition-colors">היתרונות שלנו</a>
+              <a href="#projects" className="text-white/60 hover:text-[#F5B400] transition-colors">פרויקטים</a>
+              <a href="#contact" className="text-white/60 hover:text-[#F5B400] transition-colors">בואו נדבר</a>
+            </nav>
+          </div>
 
-          <div className="flex flex-col gap-2 text-[14px]">
-            <a href={`tel:${settings.phone}`} className="text-white/60 hover:text-[#F5B400] transition-colors font-bold tabular-nums" dir="ltr">
-              {settings.phone}
-            </a>
-            <a href={`mailto:${settings.email}`} className="text-white/60 hover:text-[#F5B400] transition-colors font-bold" dir="ltr">
-              {settings.email}
-            </a>
-            {settings.whatsapp && (
-              <a
-                href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-white/60 hover:text-[#F5B400] transition-colors font-bold"
-                dir="ltr"
-              >
-                WhatsApp
+          {/* Contact cell */}
+          <div className="py-10 md:py-12 md:pr-10">
+            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#F5B400] block mb-5">
+              / Contact
+            </span>
+            <div className="flex flex-col gap-2.5 text-[14px]">
+              <a href={`tel:${settings.phone?.replace(/[^+\d]/g, '')}`} className="text-white hover:text-[#F5B400] transition-colors font-black text-[18px] tabular-nums font-mono" dir="ltr">
+                {settings.phone}
               </a>
-            )}
-            {settings.address && <span className="text-white/40">{settings.address}</span>}
-            {settings.showSocialLinks &&
-              settings.socialLinks.map((s) => (
+              <a href={`mailto:${settings.email}`} className="text-white/60 hover:text-[#F5B400] transition-colors font-bold" dir="ltr">
+                {settings.email}
+              </a>
+              {settings.whatsapp && (
                 <a
-                  key={s.url}
-                  href={s.url}
+                  href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white/60 hover:text-[#F5B400] transition-colors font-bold"
+                  className="inline-flex w-fit items-center gap-2 mt-1 border border-white/15 px-4 py-2 font-mono text-[11px] tracking-[0.2em] uppercase text-white/70 hover:border-[#F5B400] hover:text-[#F5B400] transition-colors"
+                  dir="ltr"
                 >
-                  {s.label}
+                  WhatsApp ↗
                 </a>
-              ))}
+              )}
+              {settings.address && <span className="text-white/40">{settings.address}</span>}
+              {settings.showSocialLinks &&
+                settings.socialLinks.map((s) => (
+                  <a
+                    key={s.url}
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-white/60 hover:text-[#F5B400] transition-colors font-bold"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between gap-3 font-mono text-[10.5px] text-white/25 tracking-wider">
-          <span>
-            {settings.copyrightText ?? `© ${year} ${settings.companyName}`}
-          </span>
-          <span className="uppercase">{settings.preloaderLabel ?? 'ENGINEERING / FABRICATION / EXECUTION'}</span>
+        {/* Bottom bar */}
+        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10.5px] text-white/25 tracking-wider">
+          <span>{settings.copyrightText ?? `© ${year} ${settings.companyName}`}</span>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="group inline-flex items-center gap-2 uppercase tracking-[0.25em] text-white/40 hover:text-[#F5B400] transition-colors cursor-pointer"
+          >
+            Back to top
+            <span className="w-8 h-8 border border-white/15 group-hover:border-[#F5B400] flex items-center justify-center transition-colors">↑</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Giant wordmark strip */}
+      <div aria-hidden="true" className="relative select-none pointer-events-none overflow-hidden" dir="ltr">
+        <div className="text-[13vw] leading-[0.78] font-black tracking-tight text-transparent whitespace-nowrap text-center translate-y-[10%] [-webkit-text-stroke:1px_rgba(255,255,255,0.08)]">
+          DAVIDOV&nbsp;&amp;&nbsp;CO
         </div>
       </div>
     </footer>
