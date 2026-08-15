@@ -89,7 +89,7 @@ export function Hero() {
       </svg>
 
       {/* Content Container */}
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-20 mx-auto px-6 md:px-12 flex flex-col justify-center h-full pt-16 sm:pt-10 pb-20 sm:pb-24 will-change-transform">
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-20 mx-auto px-6 md:px-12 flex flex-col justify-center h-full pt-16 sm:pt-10 pb-36 sm:pb-24 will-change-transform">
         
         {/* Section Marker */}
         <motion.div
@@ -162,10 +162,10 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-3"
+        className="absolute bottom-4 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 sm:gap-3"
       >
-        <span className="font-mono text-[12px] md:text-[10px] text-white/40 tracking-[0.3em] uppercase rotate-90 mb-6">Scroll</span>
-        <div className="w-[1px] h-16 bg-white/10 relative overflow-hidden">
+        <span className="font-mono text-[10px] md:text-[10px] text-white/40 tracking-[0.3em] uppercase rotate-90 mb-5 sm:mb-6">Scroll</span>
+        <div className="w-[1px] h-10 sm:h-16 bg-white/10 relative overflow-hidden">
           <motion.div 
             animate={{ y: ['-100%', '100%'] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
