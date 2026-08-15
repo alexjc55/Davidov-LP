@@ -1,0 +1,220 @@
+
+ordis_co_il_usr@ordis:~/www/lp.davidov-k.co.il$ pm2 logs lp-davidov --lines 20~
+[TAILING] Tailing last 20 lines for [lp-davidov] process (change the value with --lines option)
+/var/www/ordis_co_il_usr/data/.pm2/logs/lp-davidov-error.log last 20 lines:
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+8|lp-david | [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
+
+/var/www/ordis_co_il_usr/data/.pm2/logs/lp-davidov-out.log last 20 lines:
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+8|lp-david | [ERR_PNPM_NO_SCRIPT_OR_SERVER] Missing script start or file server.js
+
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+^[8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+^[8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+^[8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+rnal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+^[^[^[8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+^[
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+8|lp-davidov  | /var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8
+8|lp-davidov  |   throw new Error(
+8|lp-davidov  |         ^
+8|lp-davidov  | Error: DATABASE_URL must be set. Did you forget to provision a database?
+8|lp-davidov  |     at <anonymous> (/var/www/ordis_co_il_usr/data/www/lp.davidov-k.co.il/lib/db/src/index.ts:8:9)
+8|lp-davidov  |     at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+8|lp-davidov  |     at async node:internal/modules/esm/loader:643:26
+8|lp-davidov  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+8|lp-davidov  | Node.js v24.18.0
+8|lp-davidov  | [ELIFECYCLE] Command failed with exit code 1.
+8|lp-davidov  | $ node --enable-source-maps artifacts/api-server/dist/index.mjs
+^C
+ordis_co_il_usr@ordis:~/www/lp.davidov-k.co.il$
