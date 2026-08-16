@@ -112,7 +112,7 @@ export function Advantages() {
       <div className="container mx-auto px-6 md:px-12 py-20 md:py-36">
 
         {/* Section Header */}
-        <div className="mb-16 md:mb-20 flex flex-col md:flex-row justify-between items-end gap-10">
+        <div className="mb-16 md:mb-20 flex flex-col md:flex-row justify-between items-start md:items-end gap-10" dir="rtl">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
