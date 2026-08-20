@@ -31,7 +31,7 @@ export function Positioning() {
     const schedule = () => {
       pause();
       if (document.hidden) return;
-      timer = window.setTimeout(() => emblaApi.scrollNext(), 5000);
+      timer = window.setTimeout(() => emblaApi.scrollNext(), 2800);
     };
     const onVisibilityChange = () => {
       if (document.hidden) pause();
