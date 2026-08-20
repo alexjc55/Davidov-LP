@@ -113,6 +113,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
+    const previousBodyOverflow = document.body.style.overflow;
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -142,7 +143,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousBodyOverflow;
       opener?.focus();
     };
   }, [images.length, onClose]);
@@ -211,7 +212,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 24 }}
         transition={{ duration: 0.25 }}
-        className="relative bg-[#0F0F0F] border border-white/10 w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+        className="relative bg-[#0F0F0F] border border-white/10 w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain"
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

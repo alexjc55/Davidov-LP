@@ -97,11 +97,16 @@ export function Footer() {
               // frame by frame (native smooth scroll gets cancelled mid-way
               // by in-view animations on this long page).
               if (window.__lenis) {
-                window.__lenis.scrollTo(0, { duration: 1.1 });
+                window.__lenis.scrollTo('top', {
+                  duration: 1.6,
+                  lerp: 0,
+                  lock: true,
+                  easing: (t) => 1 - Math.pow(1 - t, 4),
+                });
                 return;
               }
               const start = window.scrollY;
-              const duration = 700;
+              const duration = 1200;
               let t0: number | null = null;
               const step = (t: number) => {
                 if (t0 === null) t0 = t;

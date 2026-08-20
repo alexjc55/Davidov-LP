@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGetSiteSettings } from '@workspace/api-client-react';
 
@@ -7,10 +7,18 @@ export function Preloader() {
   const preloaderLabel = settings?.preloaderLabel ?? 'ENGINEERING / FABRICATION / EXECUTION';
   const [progress, setProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const previousOverflowRef = useRef<string | null>(null);
+
+  const releaseScrollLock = useCallback(() => {
+    if (previousOverflowRef.current === null) return;
+    document.body.style.overflow = previousOverflowRef.current;
+    previousOverflowRef.current = null;
+    requestAnimationFrame(() => window.__lenis?.resize());
+  }, []);
 
   useEffect(() => {
     // Disable scrolling while preloader is active
-    const prevOverflow = document.body.style.overflow;
+    previousOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     let current = 0;
@@ -22,7 +30,6 @@ export function Preloader() {
         clearInterval(interval);
         timeout = setTimeout(() => {
           setIsLoading(false);
-          document.body.style.overflow = prevOverflow;
         }, 500); // Hold at 100% briefly
       }
       setProgress(current);
@@ -31,18 +38,18 @@ export function Preloader() {
     return () => {
       clearInterval(interval);
       if (timeout) clearTimeout(timeout);
-      document.body.style.overflow = prevOverflow;
+      releaseScrollLock();
     };
-  }, []);
+  }, [releaseScrollLock]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={releaseScrollLock}>
       {isLoading && (
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ y: '-100%', opacity: 0 }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }} // Custom easing for premium feel
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
           className="fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col items-center justify-between p-10 bg-noise"
         >
           {/* Top marker */}

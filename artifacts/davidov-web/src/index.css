@@ -18,6 +18,7 @@
 }
 
 :root {
+  scrollbar-gutter: stable;
   --background: 60 11% 96%; /* #F5F5F3 */
   --foreground: 0 0% 4%; /* #0A0A0A */
   
@@ -52,9 +53,6 @@
   }
 }
 
-.bg-noise {
-  position: relative;
-}
 .bg-noise::before {
   content: "";
   position: absolute;

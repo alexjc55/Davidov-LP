@@ -82,7 +82,7 @@ export function Lifecycle() {
   const activePhase = phaseOf(activeStep);
 
   return (
-    <section className="bg-[#0A0A0A] bg-noise relative overflow-hidden" id="lifecycle" ref={containerRef}>
+    <section className="bg-[#0A0A0A] bg-noise relative overflow-x-clip" id="lifecycle" ref={containerRef}>
       <div className="container mx-auto px-6 md:px-12 py-32 md:py-44 relative z-10">
 
         {/* Section Header */}
@@ -292,7 +292,12 @@ export function Lifecycle() {
                       {steps[activeStep]?.labelHe}
                     </h3>
 
-                    <div className="max-w-xl space-y-3 flex-1 min-h-0 overflow-y-auto pl-2">
+                    <div
+                      className="max-w-xl space-y-3 flex-1 min-h-0 overflow-y-auto overscroll-contain pl-2"
+                      data-lenis-prevent
+                      tabIndex={0}
+                      aria-label="פרטי השלב"
+                    >
                       {steps[activeStep]?.paragraphs.map((p, i) => (
                         <p key={i} className="text-[15px] xl:text-[16px] text-white/65 leading-relaxed font-medium">
                           {p}
