@@ -98,20 +98,20 @@ export function Footer() {
               // by in-view animations on this long page).
               if (window.__lenis) {
                 window.__lenis.scrollTo('top', {
-                  duration: 1.6,
+                  duration: 3.8,
                   lerp: 0,
                   lock: true,
-                  easing: (t) => 1 - Math.pow(1 - t, 4),
+                  easing: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
                 });
                 return;
               }
               const start = window.scrollY;
-              const duration = 1200;
+              const duration = 3800;
               let t0: number | null = null;
               const step = (t: number) => {
                 if (t0 === null) t0 = t;
                 const p = Math.min((t - t0) / duration, 1);
-                const ease = 1 - Math.pow(1 - p, 3);
+                const ease = -(Math.cos(Math.PI * p) - 1) / 2;
                 window.scrollTo(0, Math.round(start * (1 - ease)));
                 if (p < 1) requestAnimationFrame(step);
               };
