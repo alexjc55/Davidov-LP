@@ -401,6 +401,7 @@ const singletons = {
       headline: z.string().trim().min(1).optional(),
       subheadline: z.string().trim().min(1).optional(),
       tagline: z.string().trim().min(1).optional(),
+      autoRotate: z.boolean().optional(),
       description: z.string().nullable().optional(),
       image: z.string().nullable().optional(),
       ctaLabel: z.string().nullable().optional(),

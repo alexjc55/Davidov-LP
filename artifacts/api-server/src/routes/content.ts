@@ -55,6 +55,7 @@ router.get("/positioning", async (req, res) => {
       headline: row.headline,
       subheadline: row.subheadline,
       tagline: row.tagline,
+      autoRotate: row.autoRotate,
       description: row.description ?? null,
       image: row.image ?? null,
       ctaLabel: row.ctaLabel ?? null,

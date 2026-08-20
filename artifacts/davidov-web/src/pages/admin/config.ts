@@ -190,6 +190,7 @@ export const singletons: SingletonConfig[] = [
       { name: 'headline', label: 'כותרת', type: 'textarea', required: true },
       { name: 'subheadline', label: 'כותרת משנה', type: 'textarea', required: true },
       { name: 'tagline', label: 'Tagline', type: 'text', required: true },
+      { name: 'autoRotate', label: 'החלפה אוטומטית של התמונות', type: 'boolean', hint: 'התמונות מתחלפות כל 5 שניות. ניתן עדיין לדפדף ידנית.' },
     ],
   },
 ];

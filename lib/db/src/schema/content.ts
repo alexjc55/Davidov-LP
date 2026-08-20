@@ -46,6 +46,7 @@ export const positioningContentTable = pgTable("positioning_content", {
   headline: text("headline").notNull(),
   subheadline: text("subheadline").notNull(),
   tagline: text("tagline").notNull(),
+  autoRotate: boolean("auto_rotate").notNull().default(true),
   description: text("description"),
   image: text("image"),
   ctaLabel: text("cta_label"),

@@ -231,7 +231,7 @@ export function Lifecycle() {
           </div>
 
           {/* Left Column - Detail Panel (Desktop Sticky) — light, calm card */}
-          <div className="hidden lg:block w-[55%] sticky top-[28vh] h-[46vh] max-h-[480px]">
+          <div className="hidden lg:block w-[55%] sticky top-[10vh] h-[74vh] min-h-[520px] max-h-[680px]">
             <div className="relative h-full bg-[#111213] border border-white/10 overflow-hidden">
               {/* Thematic phase photo — soft background, fades toward the text side */}
               <AnimatePresence mode="wait">
@@ -270,7 +270,7 @@ export function Lifecycle() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="relative z-10 h-full p-12 xl:p-16 flex flex-col justify-between"
+                  className="relative z-10 h-full p-10 xl:p-12 flex flex-col justify-between"
                 >
                   {/* Big quiet number */}
                   <div className="absolute -bottom-8 left-8 text-[180px] font-black text-white/[0.05] leading-none tabular-nums font-mono select-none pointer-events-none">

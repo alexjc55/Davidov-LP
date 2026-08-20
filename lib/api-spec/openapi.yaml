@@ -474,6 +474,9 @@ components:
         tagline:
           type: string
           description: Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.)
+        autoRotate:
+          type: boolean
+          description: Whether the section photo carousel advances automatically
         description:
           type: ["string", "null"]
         image:
@@ -486,6 +489,7 @@ components:
         - headline
         - subheadline
         - tagline
+        - autoRotate
 
     LifecycleStep:
       type: object

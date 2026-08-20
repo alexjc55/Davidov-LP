@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useGetPositioningContent } from '@workspace/api-client-react';
@@ -16,6 +16,44 @@ const PROJECT_PHOTOS = [
 export function Positioning() {
   const { data = defaultPositioningContent } = useGetPositioningContent();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, direction: 'rtl' });
+
+  useEffect(() => {
+    if (!emblaApi || !data.autoRotate || PROJECT_PHOTOS.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root = emblaApi.rootNode();
+    let timer: number | undefined;
+
+    const pause = () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const schedule = () => {
+      pause();
+      if (document.hidden) return;
+      timer = window.setTimeout(() => emblaApi.scrollNext(), 5000);
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) pause();
+      else schedule();
+    };
+
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('mouseleave', schedule);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    emblaApi.on('pointerDown', pause);
+    emblaApi.on('settle', schedule);
+    schedule();
+
+    return () => {
+      pause();
+      root.removeEventListener('mouseenter', pause);
+      root.removeEventListener('mouseleave', schedule);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      emblaApi.off('pointerDown', pause);
+      emblaApi.off('settle', schedule);
+    };
+  }, [emblaApi, data.autoRotate]);
   
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();

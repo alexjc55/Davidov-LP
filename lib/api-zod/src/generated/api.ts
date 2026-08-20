@@ -48,6 +48,7 @@ export const GetPositioningContentResponse = zod.object({
   "headline": zod.string().describe('Main Hebrew positioning headline'),
   "subheadline": zod.string().describe('Secondary Hebrew positioning statement'),
   "tagline": zod.string().describe('Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.)'),
+  "autoRotate": zod.boolean().describe('Whether the section photo carousel advances automatically'),
   "description": zod.string().nullish(),
   "image": zod.string().nullish(),
   "ctaLabel": zod.string().nullish(),

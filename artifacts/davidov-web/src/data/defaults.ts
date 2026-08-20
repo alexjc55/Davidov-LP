@@ -48,7 +48,8 @@ export const defaultHeroContent: HeroContent = {
 export const defaultPositioningContent: PositioningContent = {
   headline: "לא רק ספק מתכת.",
   subheadline: "שותף הנדסי שמנהל את הפרויקט מקצה לקצה.",
-  tagline: "מערכת אחת. צוות אחד. אחריות אחת."
+  tagline: "מערכת אחת. צוות אחד. אחריות אחת.",
+  autoRotate: true
 };
 
 export const defaultLifecycleSteps: LifecycleStep[] = [

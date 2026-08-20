@@ -13,6 +13,8 @@ export interface PositioningContent {
   subheadline: string;
   /** Short tagline (e.g. מערכת אחת. צוות אחד. אחריות אחת.) */
   tagline: string;
+  /** Whether the section photo carousel advances automatically */
+  autoRotate: boolean;
   /** @nullable */
   description?: string | null;
   /** @nullable */
